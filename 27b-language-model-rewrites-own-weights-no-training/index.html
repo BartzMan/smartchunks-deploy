@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A 27B Model Rewrote Its Own Weights, A Paper Claims, With No Training | Smart Chunks</title>
+<meta name="description" content="A preprint claims an open 27B model rewrote its own weights with no training, gaining 6.6 points on unseen problems. Here&#x27;s what holds up and what doesn&#x27;t.">
+<link rel="canonical" href="https://smartchunks.com/27b-language-model-rewrites-own-weights-no-training/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A 27B Model Rewrote Its Own Weights, A Paper Claims, With No Training | Smart Chunks">
+<meta property="og:description" content="A preprint claims an open 27B model rewrote its own weights with no training, gaining 6.6 points on unseen problems. Here&#x27;s what holds up and what doesn&#x27;t.">
+<meta property="og:url" content="https://smartchunks.com/27b-language-model-rewrites-own-weights-no-training/">
+<meta property="og:image" content="https://smartchunks.com/posters/52385.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A 27B Model Rewrote Its Own Weights, a Paper Claims, With No Training", "description": "A preprint claims an open 27B model rewrote its own weights with no training, gaining 6.6 points on unseen problems. Here's what holds up and what doesn't.", "datePublished": "2026-11-19T09:05:34", "dateModified": "2026-12-03T02:37:46", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52385.jpg"], "mainEntityOfPage": "https://smartchunks.com/27b-language-model-rewrites-own-weights-no-training/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "A 27B Model Rewrote Its Own Weights, a Paper Claims, With No Training", "item": "https://smartchunks.com/27b-language-model-rewrites-own-weights-no-training/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">A 27B Model Rewrote Its Own Weights, a Paper Claims, With No Training</h1>
+      <p class="art-dek">An arXiv preprint says an open 27B model diagnosed its own failures and edited its own weights, gaining 6.6 points on unseen problems with no gradients and no training.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-11-19T09:05:34">Nov 19, 2026</time><span>8 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2F27b-language-model-rewrites-own-weights-no-training%2F&amp;text=A%2027B%20Model%20Rewrote%20Its%20Own%20Weights%2C%20a%20Paper%20Claims%2C%20With%20No%20Training" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2F27b-language-model-rewrites-own-weights-no-training%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52385.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#a-27b-model-edits-itself-without-a-training-run">A 27B Model Edits Itself Without a Training Run</a></li><li><a href="#the-repair-job-is-the-real-story">The Repair Job Is the Real Story</a></li><li><a href="#frozen-by-default-how-models-got-changed-until-now">Frozen by Default: How Models Got Changed Until Now</a></li><li><a href="#three-checks-before-anyone-calls-this-real">Three Checks Before Anyone Calls This Real</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>An arXiv preprint claims an open 27B language model diagnosed its own failures and rewrote its own weights, with no gradients and no training.</li>
+<li>The model&#8217;s best self-edit lifted accuracy on 490 unseen math problems from 57.2% to 63.8%, a 6.6-point gain. Across eight sessions it submitted three edits and withdrew in the other five, and its accuracy never fell.</li>
+<li>The model also repaired a damaged copy of itself, from 7.3% to 70.2% on unseen image tasks. The intact model scores 84.3%.</li>
+<li>It&#8217;s one paper&#8217;s claim so far. Smaller models in the same family either failed to make edits or broke themselves.</li>
+</ul>
+<h2 id="a-27b-model-edits-itself-without-a-training-run">A 27B Model Edits Itself Without a Training Run</h2>
+<p>A paper titled &#8220;Language Models Can Rewrite Their Own Weights&#8221; appeared on arXiv on 16 November 2026 as <a href="https://arxiv.org/abs/2611.21885" target="_blank" rel="noopener">arXiv:2611.21885</a>. Its claim is blunt. An open 27B parameter model, Qwen3.5-27B, looked at its own graded answers, worked out where it was failing, and edited its own weights. No gradient descent. No training run. The authors also published a <a href="https://www.jiajunfan.com/projects/self-rewriting/" target="_blank" rel="noopener">project page</a> with figures and traces you can inspect.</p>
+<p>The authors call this self-rewriting and describe the model as &#8220;its own optimizer.&#8221; Mechanically, the paper says the model evaluates its graded answers and runs forward passes to diagnose failures, then edits its weights directly. They&#8217;re also confident about novelty: &#8220;to our knowledge for the first time, a language model rewrites its own weights by its own reasoning and becomes better, with no gradients and no training.&#8221;</p>
+<figure class="wp-block-video" style="margin-bottom:24px"><div class="yt"><a class="yt__play" href="https://www.youtube.com/watch?v=YxNGA0m2SIE" data-yt="YxNGA0m2SIE" aria-label="Play video: the self-rewriting film by the paper&#x27;s authors (3 min 24 s)"><img src="/wp-content/uploads/2026/11/self-rewriting-film-poster.jpg" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="yt__btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a></div><figcaption class="wp-element-caption" style="font-size:13px;text-align:center">Film made by the paper&#8217;s authors (3 min 24 s). The narration is a synthesized voice.</figcaption></figure>
+<p>Then come the numbers. On 490 math problems the model had never seen, the unedited model scored 57.2%. After its best edit, it scored 63.8%, a gain of 6.6 percentage points. Each score averages eight answers per problem. The paper reports eight sessions in a row. The model submitted an edit in three of them, taking its score to 57.8%, then 61.3%, then 63.8%. In the other five it withdrew, and the model stayed as it was. The first of those gains, half a point, isn&#8217;t statistically significant by the paper&#8217;s own test. The other two are. Each session started from the original weights, so each submitted edit replaced the last one rather than adding to it.</p>
+<p>The best edit went after a habit the model found in itself. In one session it noticed that most of its practice answers ran out of tokens before finishing, while almost all the ones it finished were right. It was getting stuck in loops. In one example from the paper, the unedited model wrote the same sentence 549 times and never gave an answer. The edit raises the time-step bias in all 48 of the model&#8217;s linear-attention layers by 0.5. In the model&#8217;s own explanation, that makes those layers decay faster, so its long reasoning gets stuck less. On the 490 unseen problems, the share of answers cut off at the 16,384-token limit fell from 33.6% to 26.1%.</p>
+<figure class="wp-block-image size-large" style="margin-bottom:24px"><a href="/wp-content/uploads/2026/11/self-rewriting-accuracy-eight-sessions.webp"><img src="/wp-content/uploads/2026/11/self-rewriting-accuracy-eight-sessions-1024x393.webp" alt="Chart from the paper: accuracy on 490 unseen problems goes from 57.2% to 63.8% over eight sessions, with sessions 3 to 7 withdrawn." width="1024" height="393" class="wp-image-52412" loading="lazy" decoding="async" /></a><figcaption class="wp-element-caption">Accuracy after each of the eight sessions, the share of answers that ran out of tokens, and one before-and-after example. Figure: Fan et al., arXiv:2611.21885.</figcaption></figure>
+<p>And in the stranger experiment, the researchers took a damaged copy of the model that solved almost nothing and let the model repair it. It found the repair using text-only math practice. On six image tests, the copy climbed from 7.3% to 70.2%, against 84.3% for the intact model. That&#8217;s over 80% of the original accuracy, won back without retraining and without the model ever viewing the original weights.</p>
+<h2 id="the-repair-job-is-the-real-story">The Repair Job Is the Real Story</h2>
+<p>A 6.6 point gain won&#8217;t make anyone cancel a training run. Taken alone, it&#8217;s a modest number. The damage-repair result is what sticks. A copy that solved almost nothing recovered most of its ability on tasks it hadn&#8217;t seen, and it did so without a peek at the original weights. To me, that reads less like a lucky nudge to a few parameters and more like diagnosis followed by treatment.</p>
+<p>The damage was small and precise. The researchers overwrote eight rows of one matrix in layer 30 with noise, which was enough to make the copy fail almost everything. Told only that some values were corrupted, the model measured its matrices and named the right one: &#8220;Layer 30&#8217;s down_proj has an extreme 1397x outlier.&#8221; It capped the extreme values in that matrix. It also capped 19 other matrices, because it concluded the damage was widespread.</p>
+<p>On 200 unseen text math problems, the repaired copy went from 0.0% to 33.0%, against 58.5% for the intact model. That&#8217;s a little over half of the intact score on text, against 83% on the image tests. The paper also tested the two parts of the repair separately. The change to the named matrix alone scores 55.0%, higher than the whole repair, and the other 19 changes on their own solve one problem of the 200.</p>
+<figure class="wp-block-image size-large" style="margin-bottom:24px"><a href="/wp-content/uploads/2026/11/self-rewriting-repair-six-image-benchmarks.webp"><img src="/wp-content/uploads/2026/11/self-rewriting-repair-six-image-benchmarks-1024x353.webp" alt="Bar chart from the paper: the damaged copy and the repaired copy on six image benchmarks, 7.3% and 70.2% overall." width="1024" height="353" class="wp-image-52413" loading="lazy" decoding="async" /></a><figcaption class="wp-element-caption">The damaged copy before and after the model&#8217;s own repair, on six image benchmarks. Figure: Fan et al., arXiv:2611.21885.</figcaption></figure>
+<p>Here&#8217;s the image I can&#8217;t shake. Training has always been a luthier&#8217;s workshop: the violin gets built, tuned, handed over, and then stays exactly as it is on stage. This paper claims the violin reached up mid-concert and turned its own pegs after hearing itself play flat.</p>
+<p>The competitive angle is cost. Test-time scaling methods buy better answers by spending extra compute on every single answer. Self-rewriting, as the paper describes it, embeds the gain directly into the weights using standard forward passes. If that scales, the improvement travels with the model instead of being re-bought per query. That&#8217;s a different economic shape, and it&#8217;s one the test-time crowd should watch closely.</p>
+<p>I&#8217;ve read plenty of self-improvement claims, and most fall apart once somebody picks a fair baseline. This one earns a harder look because the gains are modest and because the authors report that smaller models in the family either failed to make edits or broke themselves. The ability emerged with scale. Is that a feature of the method, or a sign of how fragile it is?</p>
+<p>But the caveats are real. This is a preprint. The paper&#8217;s Table 13 does pin down the baseline: the unedited model scored 57.2% on the same 490 problems. Does accuracy keep climbing past eight sessions? Unknown. Within the eight, five ended with no edit submitted. And the paper&#8217;s own framing, that &#8220;the wall between training and inference is a limit of our tools, not a property of intelligence,&#8221; is a thesis, not a result. Big claim, early evidence.</p>
+<h2 id="frozen-by-default-how-models-got-changed-until-now">Frozen by Default: How Models Got Changed Until Now</h2>
+<p>Language models normally stop changing once training ends. If you want different behaviour, you have three routes. You can run a new training pass, you can rework the prompt, or you can spend more compute at inference time and hope the extra thinking pays off. Each route sits outside the model&#8217;s own control.</p>
+<p>Earlier work did show models editing other models, but with a catch. Frontier models were used to edit much smaller external models, which is a different thing from a model editing itself. The editor and the edited were separate parties.</p>
+<p>That&#8217;s the gap this paper says it fills. The model is both the patient and the surgeon, and the tools are the same forward passes it already uses to answer questions. If the claim survives scrutiny, the usual split between a model&#8217;s training phase and its working life gets blurrier. The paper&#8217;s authors clearly want that outcome. Whether the evidence gets there is a separate matter.</p>
+<h2 id="three-checks-before-anyone-calls-this-real">Three Checks Before Anyone Calls This Real</h2>
+<p>First, independent replication. A claim of &#8220;first time&#8221; lives or dies on whether other groups can reproduce the 6.6 point gain and the eight-session improvement with their own setups. The details that matter most are the baseline and the problem sets, since those decide how impressive the number is.</p>
+<p>Second, scale. The paper reports that self-rewriting emerged with size, with smaller models in the tested family failing or breaking. Watch whether larger models make cleaner edits, and whether other model families show the same threshold at all.</p>
+<figure class="wp-block-image size-large" style="margin-bottom:24px"><a href="/wp-content/uploads/2026/11/self-rewriting-model-sizes-2b-to-27b.webp"><img src="/wp-content/uploads/2026/11/self-rewriting-model-sizes-2b-to-27b-1024x406.webp" alt="Diagram from the paper: how far the 2B, 4B, 9B and 27B models each got when given their own weights." width="1024" height="406" class="wp-image-52414" loading="lazy" decoding="async" /></a><figcaption class="wp-element-caption">How far each model size got with its own weights. Figure: Fan et al., arXiv:2611.21885.</figcaption></figure>
+<p>Third, the repair test. Restoring a damaged copy to over 80% of original accuracy on unseen image tasks is the most eye-catching result in the paper. If it holds on different damage, different models and different tasks, the story gets a lot more serious. If it doesn&#8217;t, the headline shrinks fast.</p>
+<p><em>Update, 22 November 2026: added the baseline and repair figures from the paper&#8217;s Tables 12 and 13, which the first author pointed us to.</em></p>
+<p><em>Update, 28 November 2026: added three figures and a short film from the authors&#8217; media kit, the model&#8217;s name, more detail on the repair, and the session-by-session results. We checked the kit&#8217;s numbers against the paper.</em></p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">I keep circling the smaller models that broke themselves. A trick that only works once a model is big enough isn&#039;t really a trick, it&#039;s a threshold, and thresholds are where the interesting science hides. I&#039;m also wary of &quot;for the first time.&quot; Authors say that a lot. What I want is someone outside the team running the damage-repair test on a different model and a different task. If the 80% recovery survives that, I&#039;ll stop being skeptical and start being nervous.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_self-rewriting"></span>What is self-rewriting?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It&#039;s the paper&#039;s term for a language model editing its own weights by its own reasoning. The authors say the model evaluates its graded answers, runs forward passes to diagnose failures, and edits its weights directly, with no gradients and no training.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_big_were_the_gains"></span>How big were the gains?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">On 490 math problems the model had never seen, its best edit raised accuracy from 57.2% to 63.8%, a 6.6-point gain. Across eight sessions it submitted three edits and withdrew in the other five. In a separate test, a damaged copy went from 7.3% to 70.2% on six image tests, against 84.3% for the intact model.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Did_it_work_on_smaller_models"></span>Did it work on smaller models?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">No. The paper tested four sizes of Qwen3.5: 2B, 4B, 9B and 27B. The 2B model made no edit. The 4B and 9B models added random noise to their weights. Every edit the 4B model tested scored zero, so it withdrew them, and the 9B model&#8217;s edit dropped its accuracy to zero. Only the 27B model improved itself.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Is_this_result_proven"></span>Is this result proven?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Not yet. It&#039;s an arXiv preprint reporting the authors&#039; own results. Independent replication by other groups would be needed before treating self-rewriting as an established method.</p>
+</div>
+</div>
+</div>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/stanford-paper2agent-scientific-papers-ai-agents/"><div class="poster__img"><img src="/posters/52271.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 18, 2026</span><span>7 min read</span></div><h3 class="poster__title">Stanford’s Paper2Agent Turns Research Papers Into AI Agents That Can Rerun Their Own Experiments</h3></a><a class="poster" href="/llada-image-open-training-recipes-turbo-variant/"><div class="poster__img"><img src="/posters/52251.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 5, 2026</span><span>6 min read</span></div><h3 class="poster__title">LLaDA-Image Released with Fully Open Training Recipes and a Fast Distilled Turbo Variant</h3></a><a class="poster" href="/zhipu-ai-glm-5-3-open-weights-coding-model/"><div class="poster__img"><img src="/posters/52189.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 16, 2026</span><span>6 min read</span></div><h3 class="poster__title">Zhipu AI’s GLM-5.3 Claims to Be Its Best Open Coding Model Yet, But You Can’t Touch the Weights for Two Weeks</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

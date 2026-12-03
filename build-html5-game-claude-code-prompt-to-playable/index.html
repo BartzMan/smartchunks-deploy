@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build A Simple HTML5 Game With Claude Code: Step-by-Step Guide</title>
+<meta name="description" content="Build a simple HTML5 game with Claude Code in 30 minutes to about 4 hours. Vanilla JavaScript and an HTML5 Canvas element, no game engine, no build process. The article walks the five-element game-spec prompt, the iteration loop from prompt to playable, art via Nano Banana Pro, sound via the Web Audio API, debugging the three failure modes that recur, and a deployment matrix across Cloudflare Pages, itch.io, GameDistribution, CrazyGames, and Poki with current 2026 revenue-share terms.">
+<link rel="canonical" href="https://smartchunks.com/build-html5-game-claude-code-prompt-to-playable/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build A Simple HTML5 Game With Claude Code: Step-by-Step Guide">
+<meta property="og:description" content="Build a simple HTML5 game with Claude Code in 30 minutes to about 4 hours. Vanilla JavaScript and an HTML5 Canvas element, no game engine, no build process. The article walks the five-element game-spec prompt, the iteration loop from prompt to playable, art via Nano Banana Pro, sound via the Web Audio API, debugging the three failure modes that recur, and a deployment matrix across Cloudflare Pages, itch.io, GameDistribution, CrazyGames, and Poki with current 2026 revenue-share terms.">
+<meta property="og:url" content="https://smartchunks.com/build-html5-game-claude-code-prompt-to-playable/">
+<meta property="og:image" content="https://smartchunks.com/posters/51390.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Build a Simple HTML5 Game with Claude Code: From Prompt to Playable", "item": "https://smartchunks.com/build-html5-game-claude-code-prompt-to-playable/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">How to Build a Simple HTML5 Game with Claude Code: From Prompt to Playable</h1>
+      <p class="art-dek">Build a simple HTML5 game with Claude Code in 30 minutes to about 4 hours. Vanilla JavaScript and an HTML5 Canvas element, no game engine, no build process. The article walks the five-element game-spec prompt, the iteration loop from prompt to playable, art via Nano Banana Pro, sound via the Web Audio API, debugging the three failure modes that recur, and a deployment matrix across Cloudflare Pages, itch.io, GameDistribution, CrazyGames, and Poki with current 2026 revenue-share terms.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-23T10:15:59">Apr 23, 2026</time><span>17 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fbuild-html5-game-claude-code-prompt-to-playable%2F&amp;text=How%20to%20Build%20a%20Simple%20HTML5%20Game%20with%20Claude%20Code%3A%20From%20Prompt%20to%20Playable" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fbuild-html5-game-claude-code-prompt-to-playable%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51390.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-afternoon-answer">The afternoon answer</a></li><li><a href="#which-games-actually-work-in-an-afternoon">Which games actually work in an afternoon</a></li><li><a href="#setting-up-claude-code-for-game-development">Setting up Claude Code for game development</a></li><li><a href="#the-game-specification-prompt">The game specification prompt</a></li><li><a href="#iteration-loop-from-prompt-to-playable">Iteration loop, from prompt to playable</a></li><li><a href="#adding-art-with-nano-banana-pro">Adding art with Nano Banana Pro</a></li><li><a href="#testing-and-debugging-with-claude">Testing and debugging with Claude</a></li><li><a href="#deploying-your-game">Deploying your game</a></li><li><a href="#monetization-honestly">Monetization, honestly</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>The HTML5 game you have been meaning to build has been thirty minutes of typing away the entire time. Open Claude Code, describe the game in plain English, and watch a working browser game appear in a single file you can drag onto a host. No engine. No build step. No app store review.</p>
+<h2 id="the-afternoon-answer">The afternoon answer</h2>
+<p>Build a simple HTML5 game with Claude Code in 30 minutes to about 4 hours, depending on complexity. Pick a single-screen arcade game like Pong, Snake, or Breakout for a 30-to-60 minute build, a side-scrolling shooter for the 1-to-4 hour range, or a simple platformer with jump physics and enemies for 4 to 8 hours. The stack is one HTML file with vanilla JavaScript and an HTML5 Canvas element, no game engine, no <code>package.json</code>, no build process. Deploy by uploading the file to a free static host like Cloudflare Pages or itch.io, or submit to a portal like CrazyGames or GameDistribution if the game is portal-shaped. The whole pipeline runs inside one terminal window.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Portal</th>
+<th>Audience reach</th>
+<th>Developer revenue share</th>
+<th>Submission terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>itch.io</strong></td>
+<td>Indie discovery, no traffic floor</td>
+<td>Developer-set: commonly 90% (10% to itch)</td>
+<td>Open upload, HTML5 accepted as URL or zipped build, non-exclusive</td>
+</tr>
+<tr>
+<td><strong>GameDistribution</strong></td>
+<td>~350M monthly users across 4,000+ partner portals</td>
+<td>33% of net ad revenue</td>
+<td>Non-exclusive accepted, EUR 100 payout threshold, paid 60 days after monthly report</td>
+</tr>
+<tr>
+<td><strong>CrazyGames</strong></td>
+<td>Large in-house portal</td>
+<td>Base undisclosed; +50% revenue-share boost if you take 2-month launch exclusivity, run their SDK, and let them syndicate</td>
+<td>Non-exclusive accepted; SDK + exclusivity unlocks the boost; EUR 100 monthly payout minimum</td>
+</tr>
+<tr>
+<td><strong>Poki</strong></td>
+<td>~1,500 curated titles across ~600 active developers</td>
+<td>50/50 on Poki-sourced traffic; 100% on developer-sourced traffic</td>
+<td>Curated, ~1 new game per day published; not an open-upload portal</td>
+</tr>
+</tbody>
+</table></div><figcaption>Game-portal terms for HTML5 games as of April 2026. itch.io is the only fully open submission path. CrazyGames keeps its base revenue share private and incentivises exclusivity. Poki is selective — closer to a publisher than a portal. Sources: itch.io creator FAQ, GameDistribution partnership page, CrazyGames developer docs, Poki SDK and developer pages.</figcaption></figure>
+<h2 id="which-games-actually-work-in-an-afternoon">Which games actually work in an afternoon</h2>
+<p>The game has to be small. That sentence is the entire planning phase.</p>
+<p>A single-screen arcade game (Pong, Snake, Breakout, asteroids in a fixed view) is the right starting point. One canvas. One game loop. Three or four entities on screen. No level design beyond the bricks-or-walls layout. MDN&#8217;s pure-JavaScript Breakout tutorial covers the entire mechanic set across ten lessons and asks for &#8220;basic to intermediate JavaScript knowledge.&#8221; With Claude Code typing, you supply the design judgement and Claude handles the math.</p>
+<p>A side-scrolling or top-down shooter is the next tier. Wave-based enemies, a player ship, a few power-ups. The Linuxbeast write-up of three browser games built in a single day landed each (a side-scrolling space shooter, a naval combat game, a drone game) in three to four hours. Total output across all three: roughly 1,950 lines of vanilla JavaScript, no engines, no build step.</p>
+<p>A simple 2D platformer is the difficulty cliff. The HermeticOrmus claude-code-game-development workflow guide pegs a complete platformer with multiple levels and enemies at four to eight hours. Jump physics, gravity, collision against arbitrary geometry, enemy AI, level loading: every one is a small problem Claude can solve, but the bug surface area goes up sharply. Build a one-screen platformer first if this is your first game.</p>
+<p>Anything beyond that, like simulation, multiplayer, isometric, RPG, or puzzle games with a hundred handcrafted levels, is a different project. Phaser, Three.js, Babylon, real game engines. Out of scope for this guide, which is about getting a real game running in one sitting.</p>
+<h2 id="setting-up-claude-code-for-game-development">Setting up Claude Code for game development</h2>
+<p>Claude Code is Anthropic&#8217;s agentic coding tool: &#8220;reads your codebase, edits files, runs commands, and integrates with your development tools. Available in your terminal, IDE, desktop app, and browser.&#8221; The VS Code extension, the JetBrains plugin (IntelliJ IDEA, PyCharm, WebStorm), the desktop app, the web client at claude.ai/code, and the Slack integration all run the same engine. For a one-file HTML5 game, the terminal CLI is the lowest-friction surface.</p>
+<p>Install once. macOS, Linux, or WSL: <code>curl -fsSL https://claude.ai/install.sh | bash</code>. Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code>. Make a project folder, <code>cd</code> into it, type <code>claude</code>. You are in.</p>
+<p>About Agent Teams. Anthropic released the feature on February 5, 2026 alongside Claude Opus 4.6, and the docs describe it as a way to &#8220;spawn multiple Claude Code agents that work on different parts of a task simultaneously,&#8221; with a lead agent coordinating subtasks and merging results. The subagents documentation draws the line: &#8220;subagents work within a single session; agent teams coordinate across separate sessions.&#8221; For a Pong build, you do not need a team of agents. One Claude Code session in a terminal is the right tool. Agent Teams matter when the project has genuinely parallel tracks (separate server, client, art pipeline) that benefit from independent context windows. Bookmark it for later.</p>
+<p>If you are weighing which Claude tier to subscribe to first, <a href="/top-frontier-ai-models-april-2026-real-ranking/">the real ranking of top frontier AI models for April 2026, beyond marketing headlines</a> covers the Sonnet 4.6 vs Opus 4.7 vs Haiku 4.5 trade-offs that decide what a Pro vs Max subscription actually buys you.</p>
+<figure class="wp-block-image"><img loading="lazy" decoding="async" style="width: 100%; height: auto; max-width: 800px; display: block; margin: 1.5em auto;" src="/wp-content/uploads/2026/04/10-time-to-playable-tiers.webp" alt="A horizontal bar chart titled 'Estimated time to playable, three HTML5 game tiers built with Claude Code'. Three bars from top to bottom. Single-screen arcade like Pong, Snake, or Breakout: half an hour to one hour. Side-scrolling or top-down 2D shooter: one to four hours. Simple 2D platformer with one level and basic jump physics: four to eight hours. The arcade tier sits comfortably inside an 'afternoon project' label drawn across the top half of the chart; the platformer tier extends past it. Sources cited at the bottom: HermeticOrmus claude-code-game-development workflow guide, Linuxbeast three-browser-games-in-a-day case study, Creator Economy retro space shooter tutorial." width="1600" height="1280" /><figcaption style="text-align: center; font-size: 0.9em; color: var(--muted);">Time-to-playable ranges across three HTML5 game complexity tiers, sourced from public Claude-Code-assisted build write-ups (HermeticOrmus repo, Linuxbeast, Creator Economy). Treat as directional ranges, not benchmarks. The single-screen arcade tier is the right starting point for a first build.</figcaption></figure>
+<h2 id="the-game-specification-prompt">The game specification prompt</h2>
+<p>The first prompt sets the ceiling. Vague gets you a generic Pong. Specific gets you the game you actually wanted to build.</p>
+<p>Five elements, in this order:</p>
+<p><strong>Game type and core mechanic.</strong> &#8220;Pong, two-player, paddles on left and right, ball bounces between them, first to seven points wins.&#8221; Not &#8220;a Pong game.&#8221; Name the game and its win condition in one sentence.</p>
+<p><strong>Canvas and rendering.</strong> &#8220;One HTML file. 800 by 600 canvas element. Vanilla JavaScript, no libraries, no build step. All graphics drawn directly to canvas with <code>fillRect</code>, <code>arc</code>, and <code>fillText</code> calls.&#8221; This closes off the framework rabbit hole before Claude gets curious.</p>
+<p><strong>Controls.</strong> &#8220;Player one uses W and S keys. Player two uses arrow up and arrow down. Both paddles only move when their key is held.&#8221;</p>
+<p><strong>State and feedback.</strong> &#8220;Score displayed at the top centre. When a player scores, the ball resets to centre and serves toward the loser. Game ends at seven; show a winner screen with restart on spacebar.&#8221;</p>
+<p><strong>Look and feel.</strong> &#8220;Black background, white paddles and ball, white text in a monospaced font. Retro arcade aesthetic. No animations beyond the ball motion.&#8221;</p>
+<p>That five-paragraph prompt produces a working Pong on the first run, in my experience and in the published case studies. Linuxbeast&#8217;s account of three browser games in a day has the strongest line on this: &#8220;The first prototype always worked. Every time I described a new game concept, Claude produced a working version on the first attempt.&#8221;</p>
+<p>The prompt is not a story. The prompt is a spec. Write it like one.</p>
+<h2 id="iteration-loop-from-prompt-to-playable">Iteration loop, from prompt to playable</h2>
+<p>After the first run, the loop tightens. Open the generated HTML file in a browser. Play it. Notice what feels off. Ask Claude to fix it. Repeat.</p>
+<p>A typical sequence for a single-screen arcade game runs eight to fifteen short turns; the Decrypt vibe-coding case study reports fourteen iterations to reach &#8220;something satisfactory.&#8221; The first turn fixes obvious bugs (ball goes through the paddle on fast hits). The middle turns tune feel (paddle accelerates from a stop, ball speed increases by 5% on each rebound, particle flash on collision). The last turns polish the failure modes (both keys held, window resizes, player tabs away and back).</p>
+<p>Two patterns make this loop fast. First, run the game in a real browser tab kept open in the background, not the Claude Code terminal. Each fix appears in the file on disk; a hard refresh (Cmd-Shift-R or Ctrl-Shift-R) reloads it. Second, write feedback in physical terms. &#8220;The ball feels heavy&#8221; is hard for Claude to act on. &#8220;The ball moves at 4 pixels per frame; double it&#8221; is unambiguous.</p>
+<p>If you have built <a href="/build-calculator-website-claude-ai-no-coding-guide/">a calculator website with Claude AI from prompt to deploy</a>, the loop is the same shape. Specify, render, test, refine. Calculators stabilise faster because the math is fixed; games stabilise slower because &#8220;feel&#8221; is subjective and only revealed through play. The blocker, almost always, is your ability to describe what is wrong. The code is the easy part now.</p>
+<h2 id="adding-art-with-nano-banana-pro">Adding art with Nano Banana Pro</h2>
+<p>Honest framing first. Nano Banana Pro is Google DeepMind&#8217;s image generation and editing model, built on Gemini 3 Pro and launched November 20, 2025. It runs at up to 4K, blends up to 14 reference images, and renders legible text in multiple languages. Excellent for stylised illustration, infographics, splash art, and editorial-quality images. Not the right tool for crisp 8-by-8 or 16-by-16 pixel sprite sheets. The model&#8217;s strengths skew toward photorealism and high-resolution composition; the smallest, most pixel-precise asset class is the wrong shape for it.</p>
+<p>Here is what to use it for in a game project:</p>
+<p><strong>Title screen and splash art.</strong> Generate a 1920-by-1080 hero image that captures the game&#8217;s tone, drop it in as a full-screen background on the start screen. One generation; one <code>&lt;img&gt;</code> tag.</p>
+<p><strong>Background layers.</strong> Generate two or three 1920-pixel-wide horizontal panoramas at different parallax depths. Translate them at different speeds in the canvas update loop. Instant depth.</p>
+<p><strong>Marketing art.</strong> Whatever you ship to itch.io&#8217;s listing page or social media wants a poster. Nano Banana Pro is sized for exactly this.</p>
+<p>For in-game sprites, draw geometric shapes directly to the canvas. Pong&#8217;s paddles are two rectangles. Snake is a column of squares and an apple. Breakout is a grid of rectangles and a ball. Most single-screen arcade games ship without a sprite asset at all. Platformers and shooters that need character sprites are best served by a dedicated pixel-art tool (Aseprite, Piskel, LibreSprite); Claude Code wires the resulting PNGs into the asset loader.</p>
+<p>For sound, the Web Audio API synthesises beeps, blips, and explosions in five lines of JavaScript. Ask Claude to add a <code>playBeep(frequency, duration)</code> helper and call it on collisions and scoring events.</p>
+<h2 id="testing-and-debugging-with-claude">Testing and debugging with Claude</h2>
+<p>The browser is the test environment. The console is the debugger. Claude does most of the work.</p>
+<p>When something breaks, paste the console error into Claude Code with a one-line note about what you were doing. Claude reads the file, locates the function, applies the fix. Bugs that look intimidating to a human (&#8220;the wave score resets before being captured, leaving players with zero currency,&#8221; from the GonzoML two-evening browser-game build) become two-minute fixes once Claude has full code context and the exact error.</p>
+<p>Three failure modes recur and are worth pre-empting:</p>
+<p><strong>Variable shadowing across the game loop.</strong> A <code>score</code> defined inside <code>requestAnimationFrame</code> does not persist between frames. The fix is to lift it to module scope. Ask Claude to audit for this after the first prototype.</p>
+<p><strong>Hidden integration bugs.</strong> The GonzoML build documented &#8220;15 dead flags&#8221; in pedestrian data that were never checked by code, and an aurora power-up that shared freeze logic with frost. Run an explicit audit prompt: &#8220;Read every state mutation in this file. List anything set but never read, or read but never set.&#8221; Claude is good at this; it just needs to be asked.</p>
+<p><strong>Off-by-one collision math.</strong> The ball goes through the paddle on a fast frame. The fix is continuous collision detection (sweep the ball&#8217;s path between frames) rather than instant collision (check at end of frame). Claude knows the technique; you tell it the symptom.</p>
+<p>If the bug refuses to die, give Claude permission to add <code>console.log</code> statements at every relevant step, run the game, and report what fired and what did not.</p>
+<h2 id="deploying-your-game">Deploying your game</h2>
+<p>Two paths. Pick by audience.</p>
+<p><strong>Path A: Cloudflare Pages, your own URL.</strong> Drop the <code>index.html</code> file into a Cloudflare Pages project, get a <code>https://yourgame.pages.dev</code> URL in under two minutes. The free tier ships unlimited bandwidth, 500 builds per month, up to 20,000 files per site at 25 MiB per file, and 100 custom domains per project. Best when you want the game on your own domain with full control over analytics, ads, or calls to action.</p>
+<p><strong>Path B: itch.io, the indie discovery layer.</strong> Sign up at itch.io, click &#8220;upload new project,&#8221; set the project type to &#8220;HTML5 game.&#8221; You can paste the URL of a game already hosted on Cloudflare Pages, or upload a zip of the HTML files directly. itch.io&#8217;s revenue model is open: you choose what percentage (commonly 10%, with 0% or 30% as alternative options) goes to the platform. Best when you want discovery on a real games marketplace without negotiating a contract.</p>
+<p>Submitting to GameDistribution, CrazyGames, or Poki is a separate motion. The portal table at the top of this guide is the short answer. The longer answer: portals want games that fit their audience and ad-monetisation model. Pong on a portal is unlikely to land; a polished one-screen casual game with sixty seconds of playable loop is exactly the shape they want.</p>
+<p>Furze&#8217;s Claude Code workflow notes apply to deployment too. Plain-English commands handle the boring parts: &#8220;Initialise a git repo, create a GitHub repository called my-new-site, and push the code.&#8221; His content-website build clocked in at exactly 23 minutes end-to-end, with most of those minutes on manual domain transfer rather than code.</p>
+<h2 id="monetization-honestly">Monetization, honestly</h2>
+<p>Three models. Each trades reach for revenue per player.</p>
+<p><strong>Portal display ads.</strong> Submit to GameDistribution, CrazyGames, or Poki. They run rewarded video ads and interstitials around your game and pay out a share of ad revenue. GameDistribution publishes its share at 33% of net. CrazyGames does not publish a base figure but documents a 50% revenue-share boost for developers who take a two-month launch exclusivity, run the CrazyGames SDK, and let CrazyGames syndicate. Poki splits revenue 50/50 on traffic from poki.com but lets developers keep 100% of revenue from users they bring themselves through bookmarks, search, or social. Best for casual, replayable games with strong session-length numbers.</p>
+<p><strong>itch.io paid downloads or pay-what-you-want.</strong> itch.io lets you sell directly, set your own price (or zero), and configure the platform&#8217;s cut. Common setting is 10% to itch.io, 90% to you. Best for games with personality that an indie audience will pay $3 to $10 to own.</p>
+<p><strong>Owned-domain ads or sponsorships.</strong> Host on your own URL via Cloudflare Pages, run AdSense or a direct sponsor. Revenue per thousand pageviews depends on traffic geography and session length more than on game quality. Best when you already have an audience to point at the game.</p>
+<p>What none of these tell you up front: getting traffic is the hard part. The game itself is the easy part now. itch.io has a discovery surface, but most uploads see zero traffic outside the developer&#8217;s own posts, and the better portals are selective. Pick a niche where you have a distribution edge (a community, a topical hook, a keyword nobody good has bothered to claim) before you spend a Saturday on the build.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3><span class="ez-toc-section" id="Do_I_need_a_game_engine_like_Phaser_Threejs_or_Babylon_for_an_HTML5_game"></span><strong>Do I need a game engine like Phaser, Three.js, or Babylon for an HTML5 game?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Not for the games this guide covers. Vanilla JavaScript with the HTML5 Canvas API handles single-screen arcade games, simple platformers, and basic shooters cleanly, with no dependencies, no build step, no <code>node_modules</code>. Phaser is worth reaching for once your game grows into multi-scene flows with a built-in physics engine, scene manager, and tween system; Three.js and Babylon are for 3D. Start vanilla. Switch when you actually hit the wall, not before.</p>
+<h3><span class="ez-toc-section" id="Will_my_HTML5_game_run_on_phones_and_tablets_without_an_app_store"></span><strong>Will my HTML5 game run on phones and tablets without an app store?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Yes. The Canvas API has Baseline Widely Available status per MDN and has worked across browsers since July 2015. Caniuse.com scores Canvas basic support at 100, spanning desktop Chrome, Edge, Firefox, Safari, Opera, and all modern mobile browsers. The game runs by URL on iPhone Safari, Android Chrome, iPad, desktop, and any browser shipped in the last decade. No App Store review, no Play Store fees.</p>
+<h3><span class="ez-toc-section" id="How_long_should_a_first_HTML5_game_build_actually_take"></span><strong>How long should a first HTML5 game build actually take?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Plan for 30 minutes to 1 hour for a single-screen arcade game (Pong, Snake, Breakout) and 1 to 4 hours for a side-scrolling shooter, per public Claude-Code case studies (HermeticOrmus repo, Linuxbeast three-games-in-a-day, Creator Economy retro shooter). A simple platformer pushes 4 to 8 hours. Halve those estimates by your second game.</p>
+<h3><span class="ez-toc-section" id="Do_I_need_Claude_Pro_or_Max_or_does_Free_work"></span><strong>Do I need Claude Pro or Max, or does Free work?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Claude Code requires Pro or Max as of April 2026. Free does not include it. Pro is the right tier for one or two games a month; Max is for heavier workloads. The Claude.ai web Artifacts feature works on Free for one-shot calculator-shaped projects, but a game iteration loop benefits from Claude Code&#8217;s file-editing-in-place workflow.</p>
+<h3><span class="ez-toc-section" id="Can_I_sell_the_game_I_make_this_way"></span><strong>Can I sell the game I make this way?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Yes. itch.io supports paid HTML5 games with a developer-set platform share. Steam supports HTML5 games via Electron wrappers. The portals (GameDistribution, CrazyGames, Poki) are ad-monetised rather than paid-download channels. Pick the storefront by your audience, not by your tooling.</p>
+<h3><span class="ez-toc-section" id="How_do_I_add_multiplayer_to_a_Claude-Code-built_HTML5_game"></span><strong>How do I add multiplayer to a Claude-Code-built HTML5 game?</strong><span class="ez-toc-section-end"></span></h3>
+<p>You will need a backend. The simplest path documented in public case studies is the SpacetimeDB Claude Code build that produced an agar.io-style multiplayer game in 30 minutes of prompting, using SpacetimeDB on the server and a Phaser+React client. For a vanilla Canvas game, WebSockets via a small Node or Bun server is the standard answer. Multiplayer doubles the project&#8217;s surface area; ship single-player first, then add the network layer.</p>
+<h3><span class="ez-toc-section" id="What_about_Agent_Teams_Should_I_use_them_for_a_game_build"></span><strong>What about Agent Teams? Should I use them for a game build?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Probably not, for a first game. Anthropic&#8217;s docs draw the line clearly: &#8220;subagents work within a single session; agent teams coordinate across separate sessions.&#8221; Agent Teams matter when the project has genuinely parallel tracks that benefit from independent context windows. A Pong file is one canvas and one game loop. Use a single Claude Code session for the first game; reach for Agent Teams when the project genuinely splits.</p>
+<p><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Build a Simple HTML5 Game with Claude Code: From Prompt to Playable","description":"Build a simple HTML5 game with Claude Code in 30 minutes to about 4 hours. Vanilla JavaScript and an HTML5 Canvas element, no game engine, no build process. The article walks the five-element game-spec prompt, the iteration loop from prompt to playable, art via Nano Banana Pro, sound via the Web Audio API, debugging the three failure modes that recur, and a deployment matrix across Cloudflare Pages, itch.io, GameDistribution, CrazyGames, and Poki with current 2026 revenue-share terms.","image":["https://smartchunks.com/wp-content/uploads/2026/04/10-html5-game.webp","https://smartchunks.com/wp-content/uploads/2026/04/10-time-to-playable-tiers.webp"],"datePublished":"2026-04-22T08:41:00.992Z","dateModified":"2026-04-22T08:41:01.005Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","Claude Code","HTML5 Game Development","Canvas API","Vanilla JavaScript","Static Hosting","AI Tools","Editorial","Web Development"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/build-html5-game-claude-code-prompt-to-playable/"}}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a game engine like Phaser, Three.js, or Babylon for an HTML5 game?","acceptedAnswer":{"@type":"Answer","text":"Not for the games this guide covers. Vanilla JavaScript with the HTML5 Canvas API handles single-screen arcade games, simple platformers, and basic shooters cleanly, with no dependencies, no build step, no `node_modules`. Phaser is worth reaching for once your game grows into multi-scene flows with a built-in physics engine, scene manager, and tween system; Three.js and Babylon are for 3D. Start vanilla. Switch when you actually hit the wall, not before."}},{"@type":"Question","name":"Will my HTML5 game run on phones and tablets without an app store?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Canvas API has Baseline Widely Available status per MDN and has worked across browsers since July 2015. Caniuse.com scores Canvas basic support at 100, spanning desktop Chrome, Edge, Firefox, Safari, Opera, and all modern mobile browsers. The game runs by URL on iPhone Safari, Android Chrome, iPad, desktop, and any browser shipped in the last decade. No App Store review, no Play Store fees."}},{"@type":"Question","name":"How long should a first HTML5 game build actually take?","acceptedAnswer":{"@type":"Answer","text":"Plan for 30 minutes to 1 hour for a single-screen arcade game (Pong, Snake, Breakout) and 1 to 4 hours for a side-scrolling shooter, per public Claude-Code case studies (HermeticOrmus repo, Linuxbeast three-games-in-a-day, Creator Economy retro shooter). A simple platformer pushes 4 to 8 hours. Halve those estimates by your second game."}},{"@type":"Question","name":"Do I need Claude Pro or Max, or does Free work?","acceptedAnswer":{"@type":"Answer","text":"Claude Code requires Pro or Max as of April 2026. Free does not include it. Pro is the right tier for one or two games a month; Max is for heavier workloads. The Claude.ai web Artifacts feature works on Free for one-shot calculator-shaped projects, but a game iteration loop benefits from Claude Code's file-editing-in-place workflow."}},{"@type":"Question","name":"Can I sell the game I make this way?","acceptedAnswer":{"@type":"Answer","text":"Yes. itch.io supports paid HTML5 games with a developer-set platform share. Steam supports HTML5 games via Electron wrappers. The portals (GameDistribution, CrazyGames, Poki) are ad-monetised rather than paid-download channels. Pick the storefront by your audience, not by your tooling."}},{"@type":"Question","name":"How do I add multiplayer to a Claude-Code-built HTML5 game?","acceptedAnswer":{"@type":"Answer","text":"You will need a backend. The simplest path documented in public case studies is the SpacetimeDB Claude Code build that produced an agar.io-style multiplayer game in 30 minutes of prompting, using SpacetimeDB on the server and a Phaser+React client. For a vanilla Canvas game, WebSockets via a small Node or Bun server is the standard answer. Multiplayer doubles the project's surface area; ship single-player first, then add the network layer."}},{"@type":"Question","name":"What about Agent Teams? Should I use them for a game build?","acceptedAnswer":{"@type":"Answer","text":"Probably not, for a first game. Anthropic's docs draw the line clearly: \"subagents work within a single session; agent teams coordinate across separate sessions.\" Agent Teams matter when the project has genuinely parallel tracks that benefit from independent context windows. A Pong file is one canvas and one game loop. Use a single Claude Code session for the first game; reach for Agent Teams when the project genuinely splits."}}]}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartchunks.com/category/guides/"},{"@type":"ListItem","position":3,"name":"How to Build a Simple HTML5 Game with Claude Code: From Prompt to Playable"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Agent Teams</span><span>Canvas Api</span><span>Claude Code</span><span>Game Development</span><span>Html5 Game</span><span>No Code</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/build-saas-mvp-with-claude-code-realistic-walkthrough/"><div class="poster__img"><img src="/posters/51422.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Apr 25, 2026</span><span>19 min read</span></div><h3 class="poster__title">How to Build a SaaS MVP with Claude Code: A Realistic Walkthrough</h3></a><a class="poster" href="/build-calculator-website-claude-ai-no-coding-guide/"><div class="poster__img"><img src="/posters/51383.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Apr 22, 2026</span><span>16 min read</span></div><h3 class="poster__title">How to Build a Calculator Website with Claude AI (No Coding, Start to Finish)</h3></a><a class="poster" href="/typefully-vs-hypefury-vs-buffer-x-threading-comparison/"><div class="poster__img"><img src="/posters/51687.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>May 16, 2026</span><span>27 min read</span></div><h3 class="poster__title">Typefully vs Hypefury vs Buffer 2026: Which to Buy at $10/$29/$6?</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

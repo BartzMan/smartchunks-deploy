@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Caching: How One Timestamp Made A Bot Cost More</title>
+<meta name="description" content="A worked prompt caching example: one hypothetical support bot, every number shown, a 73% cut to the bill, and the mistakes that make caching cost more.">
+<link rel="canonical" href="https://smartchunks.com/prompt-caching-worked-example-ai-bill/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prompt Caching: How One Timestamp Made A Bot Cost More">
+<meta property="og:description" content="A worked prompt caching example: one hypothetical support bot, every number shown, a 73% cut to the bill, and the mistakes that make caching cost more.">
+<meta property="og:url" content="https://smartchunks.com/prompt-caching-worked-example-ai-bill/">
+<meta property="og:image" content="https://smartchunks.com/wp-content/uploads/2026/10/prompt-caching-worked-example-ai-bill.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One Timestamp Turned a $422 Bot Bill Into $1,863", "description": "A worked prompt caching example: one hypothetical support bot, every number shown, a 73% cut to the bill, and the mistakes that make caching cost more.", "datePublished": "2026-10-21T07:00:10", "dateModified": "2026-10-21T07:00:10", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/wp-content/uploads/2026/10/prompt-caching-worked-example-ai-bill.webp"], "mainEntityOfPage": "https://smartchunks.com/prompt-caching-worked-example-ai-bill/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "One Timestamp Turned a $422 Bot Bill Into $1,863", "item": "https://smartchunks.com/prompt-caching-worked-example-ai-bill/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">One Timestamp Turned a $422 Bot Bill Into $1,863</h1>
+      <p class="art-dek">One hypothetical support bot, followed request by request, shows exactly when prompt caching cuts an AI bill by nearly three quarters, and when a single line of code turns it into a surcharge.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-10-21T07:00:10">Oct 21, 2026</time><span>12 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fprompt-caching-worked-example-ai-bill%2F&amp;text=One%20Timestamp%20Turned%20a%20%24422%20Bot%20Bill%20Into%20%241%2C863" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fprompt-caching-worked-example-ai-bill%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/wp-content/uploads/2026/10/prompt-caching-worked-example-ai-bill.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-setup-one-support-bot-1200-questions-a-day">The setup: one support bot, 1,200 questions a day</a></li><li><a href="#what-every-request-costs-before-caching">What every request costs before caching</a></li><li><a href="#how-prompt-caching-actually-changes-the-bill">How prompt caching actually changes the bill</a></li><li><a href="#request-two-pays-for-request-one">Request two pays for request one</a></li><li><a href="#a-full-month-with-the-cache-warm">A full month with the cache warm</a></li><li><a href="#the-timestamp-that-turned-caching-into-a-surcharge">The timestamp that turned caching into a surcharge</a></li><li><a href="#the-quiet-internal-tool-where-the-cache-keeps-going-cold">The quiet internal tool where the cache keeps going cold</a></li><li><a href="#when-the-output-is-the-bill-caching-barely-moves-it">When the output is the bill, caching barely moves it</a></li><li><a href="#where-the-cache-breakpoint-goes-in-code">Where the cache breakpoint goes, in code</a></li><li><a href="#how-to-prove-the-cache-is-actually-working">How to prove the cache is actually working</a></li><li><a href="#the-test-to-run-before-you-switch-it-on">The test to run before you switch it on</a></li></ol></details></nav>
+      <div data-view="full">
+        <div class="mode" data-mode="full" role="group" aria-label="Reading mode"><span class="mode__pill" aria-hidden="true"></span><button data-m="full" aria-pressed="true">Full article</button><button data-m="chunks" aria-pressed="false">Key chunks</button></div><div class="chunks"><ol><li><span><b>Same bot, three bills.</b> A support bot answering 1,200 questions a day costs about $1,539 a month uncached, $422 with prompt caching, and $1,863 with caching plus a timestamp at the top of the prompt.</span></li><li><span><b>It is a prefix match.</b> The cache only hits when the new prompt starts with exactly the same tokens. One changed character near the top breaks everything after it.</span></li><li><span><b>Two uses pays for it.</b> With writes at 1.25x and reads at 0.1x the input price, a prefix reused even twice inside the cache window already wins.</span></li><li><span><b>Match the cache to your traffic.</b> At one request every 24 minutes the five-minute cache costs 21% more; the one-hour cache cuts the same tool's bill by 68%.</span></li><li><span><b>Output-heavy jobs barely move.</b> Caching only discounts input, so a long-form writer saves about 8%.</span></li><li><span><b>Prove it before you trust it.</b> Send the same request twice and check that the second one reports cache-read tokens.</span></li></ol><p class="chunks__note">The points that matter, in about a minute. Switch back for the full article.</p></div>
+        <div class="prose">
+<p>Take a hypothetical small online store whose support bot answers 1,200 questions a day. One line in its prompt decides whether its bill shrinks or grows. At illustrative API prices, its model bill without prompt caching comes to about $1,539 a month. With prompt caching switched on correctly, the same traffic costs about $422. With caching switched on and one innocent-looking line added to the system prompt, it costs $1,863, more than having no cache at all.</p>
+<p>Same bot, same questions, same model. The only thing that changes is how the prompt is built. This article follows that one scenario end to end, with every number shown, so you can see exactly where the savings come from and exactly how they disappear.</p>
+<h2 id="the-setup-one-support-bot-1200-questions-a-day">The setup: one support bot, 1,200 questions a day</h2>
+<p>Meet Harbor &amp; Pine, a hypothetical online furniture store. Its support bot sends the model the same block of context on every request, plus whatever the customer just typed.</p>
+<p>Here is what goes into each request:</p>
+<ul>
+<li><strong>System instructions:</strong> about 1,500 tokens. Tone, escalation rules, what the bot must never promise.</li>
+<li><strong>Catalogue and policies:</strong> about 10,500 tokens. Product dimensions, delivery zones, the returns policy, warranty terms.</li>
+<li><strong>The variable part:</strong> the customer&#8217;s question plus a short conversation history, averaging 500 tokens.</li>
+<li><strong>The answer:</strong> about 350 output tokens.</li>
+</ul>
+<p>So every request carries a 12,000-token static block that never changes, and a 500-token tail that always does. That ratio, 24 parts identical to 1 part new, is the whole reason this example works. Hold onto it.</p>
+<p>For pricing, we&#8217;ll use a hypothetical mid-tier model at round numbers: $3 per million input tokens and $15 per million output tokens. These are illustrative, not any specific model&#8217;s price. For the caching multipliers, we&#8217;ll use the structure Anthropic publishes: a cache write costs 1.25x the base input price for a five-minute cache, and a cache read costs 0.1x. Anthropic&#8217;s newest flagship models bill cache reads even lower, at 0.05x or less, which only makes the savings below bigger.</p>
+<h2 id="what-every-request-costs-before-caching">What every request costs before caching</h2>
+<p>Without caching, the model reprocesses all 12,500 input tokens from scratch every time.</p>
+<ul>
+<li>Input: 12,500 tokens × $3 per million = $0.0375</li>
+<li>Output: 350 tokens × $15 per million = $0.00525</li>
+<li><strong>Total: $0.04275 per request</strong></li>
+</ul>
+<p>Four cents sounds like nothing. Multiply by 1,200 requests a day and you get $51.30 a day, or $1,539 over a 30-day month.</p>
+<p>Notice where the money goes. Input is $0.0375 of the $0.04275, about 88% of every request. And almost all of that input is the static block the model has already read a thousand times today. That&#8217;s the waste prompt caching targets.</p>
+<h2 id="how-prompt-caching-actually-changes-the-bill">How prompt caching actually changes the bill</h2>
+<p>When a model reads your prompt, it computes internal attention states for every token before it writes a single word of the answer. Prompt caching tells the provider to keep those computed states for the beginning of your prompt, so the next request that starts with the exact same tokens can skip that work. If you want the deeper picture of why that stored state is so valuable to serving costs, the coverage of <a href="/deepseek-v41-flash-552b-parameters-kv-cache-compression/">how DeepSeek compressed its KV cache down to 890 bytes</a> shows how seriously labs take this memory.</p>
+<p>Three rules govern everything that follows.</p>
+<p><strong>It&#8217;s a prefix match, not a similarity match.</strong> The cache hits only if your new prompt begins with exactly the same tokens as the cached one, in the same order. One changed character near the top breaks the match for everything after it.</p>
+<p><strong>The first request pays to write.</strong> On providers with explicit caching, storing the prefix costs a premium over normal input. That&#8217;s the 1.25x in our example.</p>
+<p><strong>The cache expires.</strong> On Anthropic&#8217;s default cache, the stored prefix lives for five minutes, and each hit resets that clock at no extra cost. Go quiet for longer than that and the next request writes the cache again from scratch.</p>
+<p>Not every provider works the same way, and the details keep moving. OpenAI caches long prompts automatically on supported models. Its older models charge nothing extra to write the cache, while its newest models (GPT-5.6 and later) bill writes at 1.25x and keep a prefix for 30 minutes after its last use. Google applies implicit caching by default on Gemini 2.5 and newer models, and offers explicit context caching, billed partly as an hourly storage fee, on some of them. The arithmetic below uses the write-premium model because it&#8217;s the one where mistakes actually cost money, but the prefix logic applies everywhere.</p>
+<h2 id="request-two-pays-for-request-one">Request two pays for request one</h2>
+<p>Run the Harbor &amp; Pine request through all three states: no cache, a cache write, and a cache read.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part of the request</th>
+<th>No cache</th>
+<th>Cache write (5 min)</th>
+<th>Cache read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static prefix, 12,000 tokens</td>
+<td>$0.0360</td>
+<td>$0.0450</td>
+<td>$0.0036</td>
+</tr>
+<tr>
+<td>Variable input, 500 tokens</td>
+<td>$0.0015</td>
+<td>$0.0015</td>
+<td>$0.0015</td>
+</tr>
+<tr>
+<td>Output, 350 tokens</td>
+<td>$0.00525</td>
+<td>$0.00525</td>
+<td>$0.00525</td>
+</tr>
+<tr>
+<td><strong>Total per request</strong></td>
+<td><strong>$0.04275</strong></td>
+<td><strong>$0.05175</strong></td>
+<td><strong>$0.01035</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>A cache read costs less than a quarter of an uncached request. The input portion alone falls from $0.0375 to $0.0051, an 86% cut.</p>
+<p>The write costs $0.009 more than an uncached request. Each read saves $0.0324. So the break-even is brutally simple: <strong>if the same prefix gets used even twice inside the cache window, caching wins.</strong> One read repays the write premium more than three times over.</p>
+<p>That ratio holds for any prefix size under these multipliers. You pay an extra 0.25x once and save 0.9x on every hit. Everything that follows in this article comes down to one question: does a second request arrive before the cache expires?</p>
+<h2 id="a-full-month-with-the-cache-warm">A full month with the cache warm</h2>
+<p>Harbor &amp; Pine&#8217;s traffic arrives mostly between 9am and 9pm. That&#8217;s 1,200 requests over 12 hours, an average of one every 36 seconds. With a five-minute window that resets on every hit, the cache stays warm most of the day.</p>
+<p>It doesn&#8217;t stay warm all day. Traffic is bursty. The first question each morning finds a cold cache. There are lulls mid-afternoon and late evening where five minutes pass without a customer. Assume 40 cold starts a day, each paying the write price, and 1,160 requests that hit the cache.</p>
+<ul>
+<li>Writes: 40 × $0.05175 = $2.07</li>
+<li>Reads: 1,160 × $0.01035 = $12.01</li>
+<li><strong>Daily total: $14.08</strong>, against $51.30 uncached</li>
+</ul>
+<p>Over 30 days, that&#8217;s about $422 against $1,539. A 73% cut on the whole bill, output included, from a change that touches no business logic.</p>
+<p>Is the 40-cold-starts assumption doing too much work? Stress-test it. Say traffic is much lumpier and 200 of the 1,200 daily requests land on a cold cache. That&#8217;s 200 × $0.05175 = $10.35 in writes plus 1,000 × $0.01035 = $10.35 in reads, so $20.70 a day, or $621 a month. Still a 60% saving. When the prefix is large and traffic is steady, the result barely cares how pessimistic you get.</p>
+<p>Caching also changes speed. Because the cached portion doesn&#8217;t need reprocessing, time to the first token of the answer drops, and the effect grows with prefix length. For a chat interface where a customer is watching a typing indicator, that matters as much as the invoice.</p>
+<figure class="sc-diagram"><svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Horizontal bar chart of monthly cost: no caching $1,539, caching with warm cache $422, caching with timestamp bug $1,863">
+<rect width="1200" height="675" fill="#ffffff"/>
+<text x="60" y="85" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#1a1a1a">Monthly bill, same bot, same traffic</text>
+<text x="60" y="170" font-family="system-ui, sans-serif" font-size="34" fill="#333333">No caching</text>
+<rect x="60" y="190" width="743" height="80" fill="#9aa0a6"/>
+<text x="823" y="245" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#1a1a1a">$1,539</text>
+<text x="60" y="345" font-family="system-ui, sans-serif" font-size="34" fill="#333333">Caching, prefix stable</text>
+<rect x="60" y="365" width="204" height="80" fill="#2e7d5b"/>
+<text x="284" y="420" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#2e7d5b">$422</text>
+<text x="60" y="520" font-family="system-ui, sans-serif" font-size="34" fill="#333333">Caching + timestamp at the top</text>
+<rect x="60" y="540" width="900" height="80" fill="#c0392b"/>
+<text x="980" y="595" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#c0392b">$1,863</text>
+</svg><figcaption>Hypothetical Harbor &amp; Pine support bot, 1,200 requests a day, 30 days, at illustrative prices of $3/$15 per million input/output tokens with 1.25x cache writes and 0.1x cache reads.</figcaption></figure>
+<h2 id="the-timestamp-that-turned-caching-into-a-surcharge">The timestamp that turned caching into a surcharge</h2>
+<p>Now the expensive version. A developer notices the bot sometimes gets confused about delivery cut-offs, so they add one helpful line at the very top of the system prompt:</p>
+<pre><code>Current date and time: 2026-10-15 14:03:22</code></pre>
+<p>Perfectly reasonable. It also changes the first tokens of the prompt on every single request. The prefix never matches. The cache never hits.</p>
+<p>Worse, on a provider with explicit cache writes, the code still marks the prefix for caching, so every request pays the write premium and gets nothing back:</p>
+<ul>
+<li>1,200 writes × $0.05175 = $62.10 a day</li>
+<li>Monthly: about $1,863</li>
+</ul>
+<p>That&#8217;s $324 a month more than not caching at all, and $1,441 a month more than the working version. And nothing visibly breaks. The bot answers correctly, quickly enough, and the only symptom is an invoice that drifted upward.</p>
+<p>The same trap shows up in quieter forms:</p>
+<ul>
+<li>A customer&#8217;s name or account ID inserted into the system prompt.</li>
+<li>Retrieved documents placed <em>before</em> the static instructions instead of after them.</li>
+<li>A JSON object whose keys get serialized in a different order each time.</li>
+<li>Tool definitions that are regenerated or reordered between requests. On Anthropic, tools sit ahead of the system prompt in the cache order, so changing them invalidates everything downstream.</li>
+</ul>
+<p>The fix is always the same: static content first, variable content last. Move the timestamp down into the user turn, right next to the customer&#8217;s question, and the 12,000-token prefix becomes identical again. The bot still knows the time. The cache still works.</p>
+<p>On caching with no write premium, such as Google&#8217;s implicit caching or OpenAI&#8217;s older models, the timestamp bug doesn&#8217;t add a surcharge. It simply cancels the discount. That&#8217;s the &#8220;does nothing&#8221; case, and it&#8217;s arguably harder to spot, because the bill looks exactly like it did before you thought you&#8217;d optimized it.</p>
+<h2 id="the-quiet-internal-tool-where-the-cache-keeps-going-cold">The quiet internal tool where the cache keeps going cold</h2>
+<p>Harbor &amp; Pine also has a second, internal tool: a policy assistant the warehouse team uses to check return rules. Same 12,000-token prefix, same request shape. But it gets 20 questions a day spread across an eight-hour shift, roughly one every 24 minutes.</p>
+<p>With a five-minute cache, every request arrives after the previous cache has expired. Every request is a write.</p>
+<ul>
+<li>Uncached: 20 × $0.04275 = $0.855 a day</li>
+<li>Five-minute cache: 20 × $0.05175 = $1.035 a day</li>
+</ul>
+<p>Caching makes this tool about 21% more expensive. Low, sparse traffic is the second classic way the feature backfires.</p>
+<p>Anthropic offers a longer cache for exactly this pattern: a one-hour lifetime with writes at 2x the base input price. Rerun the numbers:</p>
+<ul>
+<li>One write: 12,000 × $6 per million = $0.072, plus $0.0015 variable input and $0.00525 output = $0.07875</li>
+<li>Nineteen reads, each arriving within the hour and refreshing the timer: 19 × $0.01035 = $0.197</li>
+<li><strong>Daily total: about $0.275</strong>, against $0.855 uncached</li>
+</ul>
+<p>A 68% saving, from the same tool that lost money on the short cache. The dollar amounts are small here, but the pattern scales: any workload where requests arrive minutes apart rather than seconds apart should be priced against the longer cache before you decide caching isn&#8217;t worth it.</p>
+<p>The rule of thumb: match the cache lifetime to the typical gap between requests. If the gap is under five minutes, use the short cache. If it&#8217;s under an hour, the longer cache&#8217;s higher write price pays off as soon as at least two more requests follow the write inside that hour. If requests arrive hours apart, caching can&#8217;t help you and you should leave it off.</p>
+<h2 id="when-the-output-is-the-bill-caching-barely-moves-it">When the output is the bill, caching barely moves it</h2>
+<p>Harbor &amp; Pine&#8217;s marketing team runs a third workload: a product-description writer. It sends a 2,000-token brand guide and asks for a 4,000-token description.</p>
+<ul>
+<li>Input: 2,000 × $3 per million = $0.006</li>
+<li>Output: 4,000 × $15 per million = $0.060</li>
+</ul>
+<p>Even a perfect cache, hitting every time with a 90% discount on the prefix, saves about $0.0054 per request. That&#8217;s 8% of a $0.066 request. Caching only ever discounts input. When output tokens are the bill, it&#8217;s a rounding error.</p>
+<p>For output-heavy jobs, the levers that actually matter are elsewhere: a cheaper model for the drafting pass, tighter length limits, or splitting the job so the expensive model only does the hard part. The <a href="/ai-model-selection-framework-which-frontier-for-which-job/">framework for matching frontier models to specific jobs</a> is a better use of an afternoon than tuning a cache on this workload. And if a smaller model can handle the task, a cheaper small model such as Claude Haiku 5.5, which <a href="/anthropic-claude-haiku-5-5-75-percent-cheaper/">Anthropic says costs around 75% less to run than Haiku 4.5</a> on average, will do far more for output-heavy work than any cache.</p>
+<p>There&#8217;s also a floor. Prompts below a minimum length can&#8217;t be cached at all, and the minimum varies by model: on Anthropic&#8217;s current lineup it ranges from 512 to 4,096 tokens, and OpenAI&#8217;s newest models need 1,024. Below the floor, the request simply runs uncached, with no error. A bot with a 400-token system prompt gets nothing from caching no matter how busy it is.</p>
+<h2 id="where-the-cache-breakpoint-goes-in-code">Where the cache breakpoint goes, in code</h2>
+<p>On Anthropic&#8217;s API, you mark the end of the cacheable prefix with a <code>cache_control</code> field. Everything up to and including that block gets cached. For Harbor &amp; Pine, the structure looks like this:</p>
+<pre><code>{
+  "model": "your-model-id",
+  "system": [
+    {
+      "type": "text",
+      "text": "You are the support assistant for Harbor &amp; Pine..."
+    },
+    {
+      "type": "text",
+      "text": "&lt;catalogue and policies, ~10,500 tokens&gt;",
+      "cache_control": { "type": "ephemeral" }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Current date and time: 2026-10-15 14:03\n\nCan I return a sofa after 40 days?"
+    }
+  ]
+}</code></pre>
+<p>For the one-hour cache, the same field becomes <code>{ "type": "ephemeral", "ttl": "1h" }</code>.</p>
+<p>Notice where the timestamp went: into the user message, after the breakpoint. The full syntax and current model support are in <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic&#8217;s prompt caching documentation</a> and, for OpenAI&#8217;s version, <a href="https://developers.openai.com/api/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI&#8217;s prompt caching guide</a>.</p>
+<p>Anthropic allows up to four breakpoints per request, which matters for long conversations. Harbor &amp; Pine&#8217;s three-turn chats don&#8217;t need it, but an agent that runs for an hour and accumulates 80,000 tokens of history does. Moving a breakpoint forward to the end of the latest turn means each new step only pays full price for what was just added. That&#8217;s a large part of why long agentic coding sessions, like the ones in <a href="/build-saas-mvp-with-claude-code-realistic-walkthrough/">this realistic SaaS MVP build with Claude Code</a>, are affordable at all.</p>
+<h2 id="how-to-prove-the-cache-is-actually-working">How to prove the cache is actually working</h2>
+<p>Never assume. The API response tells you what happened, and it&#8217;s the only place the timestamp bug shows up before the invoice does.</p>
+<p>On Anthropic, the usage block reports <code>cache_creation_input_tokens</code> and <code>cache_read_input_tokens</code> separately from regular input. On OpenAI, look for <code>cached_tokens</code> inside the input token details of the usage block (newer models also report <code>cache_write_tokens</code>).</p>
+<p>Run this test after any change to the prompt:</p>
+<ol>
+<li>Send the same request twice, a few seconds apart.</li>
+<li>On the first, expect cache-creation tokens close to your prefix size.</li>
+<li>On the second, expect cache-read tokens close to the same number.</li>
+<li>If the second shows zero reads, something above your breakpoint is changing. Diff the two raw prompts token by token until you find it.</li>
+</ol>
+<p>Then log the ratio of read tokens to total input tokens in production. For Harbor &amp; Pine&#8217;s support bot, a healthy ratio sits near 90%. If it slides toward zero after a deploy, someone has put something dynamic at the top of the prompt again.</p>
+<h2 id="the-test-to-run-before-you-switch-it-on">The test to run before you switch it on</h2>
+<p>Every scenario in this article reduces to four checks, in order:</p>
+<ol>
+<li><strong>Is the static prefix long?</strong> Above the provider minimum, and ideally thousands of tokens. A short system prompt can&#8217;t be cached meaningfully.</li>
+<li><strong>Is input most of the bill?</strong> If output tokens dominate, caching saves single-digit percentages at best.</li>
+<li><strong>Will a second request arrive before the cache expires?</strong> Seconds apart: short cache. Minutes apart: long cache. Hours apart: no cache.</li>
+<li><strong>Is the prefix truly identical every time?</strong> No timestamps, names, IDs, retrieved snippets or reshuffled tools above the breakpoint.</li>
+</ol>
+<p>Four yeses, and you&#8217;re looking at Harbor &amp; Pine&#8217;s 73%. One no, and you&#8217;re looking at either nothing or a surcharge. Run the double-request check from the previous section today, because the most common prompt caching setup in production is one that someone switched on, never verified, and is quietly paying the write premium for on every call.</p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/rag-explained-ai-answers-your-documents/"><div class="poster__img"><img src="/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Oct 23, 2026</span><span>12 min read</span></div><h3 class="poster__title">Your Docs Chatbot Cited the Handbook and Still Got It Wrong</h3></a><a class="poster" href="/write-a-system-prompt-that-works/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/write-a-system-prompt-that-works.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 16, 2026</span><span>15 min read</span></div><h3 class="poster__title">‘You Are a Helpful Assistant’ Does Almost Nothing. Try This</h3></a><a class="poster" href="/ai-api-vs-subscription-free-tier/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-api-vs-subscription-free-tier.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 23, 2026</span><span>11 min read</span></div><h3 class="poster__title">The API Is Cheaper, Until Your Chat Gets Long</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

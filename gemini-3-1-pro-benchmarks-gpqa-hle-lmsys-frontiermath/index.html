@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini 3.1 Pro Benchmarks Decoded: GPQA 94.3%, SWE 80.6%, Full Results</title>
+<meta name="description" content="Gemini 3.1 Pro leads GPQA Diamond (94.3%) and shares the top Intelligence Index slot. Complete benchmark breakdown — GPQA, HLE, LMSys, FrontierMath, and where it actually beats GPT-5.4 and Claude Opus 4.6.">
+<link rel="canonical" href="https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Gemini 3.1 Pro Benchmarks Decoded: GPQA 94.3%, SWE 80.6%, Full Results">
+<meta property="og:description" content="Gemini 3.1 Pro leads GPQA Diamond (94.3%) and shares the top Intelligence Index slot. Complete benchmark breakdown — GPQA, HLE, LMSys, FrontierMath, and where it actually beats GPT-5.4 and Claude Opus 4.6.">
+<meta property="og:url" content="https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/">
+<meta property="og:image" content="https://smartchunks.com/posters/51314.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath", "item": "https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath</h1>
+      <p class="art-dek">Gemini 3.1 Pro leads GPQA Diamond (94.3%) and shares the top Intelligence Index slot. Complete benchmark breakdown — GPQA, HLE, LMSys, FrontierMath, and where it actually beats GPT-5.4 and Claude Opus 4.6.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-18T14:45:48">Apr 18, 2026</time><span>15 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fgemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath%2F&amp;text=Gemini%203.1%20Pro%20Benchmark%20Results%2C%20Decoded%3A%20GPQA%2C%20HLE%2C%20LMSys%2C%20FrontierMath" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fgemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51314.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-short-answer-in-real-numbers">The short answer, in real numbers</a></li><li><a href="#gpqa-diamond-explained-and-scored">GPQA Diamond, explained and scored</a></li><li><a href="#humanitys-last-exam-the-harder-test-that-gemini-also-leads">Humanity&#x27;s Last Exam: the harder test that Gemini also leads</a></li><li><a href="#lmarena-elo-where-gemini-is-not-1">LMArena Elo: where Gemini is not #1</a></li><li><a href="#frontiermath-and-the-reasoning-ceiling">FrontierMath and the reasoning ceiling</a></li><li><a href="#where-gemini-31-pro-is-not-the-leader">Where Gemini 3.1 Pro is NOT the leader</a></li><li><a href="#what-the-composite-scores-miss">What the composite scores miss</a></li><li><a href="#the-pricing-angle-cheapest-frontier-by-a-wide-margin">The pricing angle: cheapest frontier, by a wide margin</a></li><li><a href="#so-what-actually-changed-with-31">So what actually changed with 3.1</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Gemini 3.1 Pro holds or shares the top score on most public AI benchmarks right now. It also costs a fraction of its closest competitor. Both facts are true. Both need context, because neither tells the whole story.</p>
+<h2 id="the-short-answer-in-real-numbers">The short answer, in real numbers</h2>
+<p>Gemini 3.1 Pro Preview launched on February 19, 2026. On Google DeepMind&#39;s own model card it lists: GPQA Diamond 94.3%, ARC-AGI-2 77.1%, SWE-bench Verified 80.6%, MMMU-Pro 80.5%, Humanity&#39;s Last Exam 44.4% (text + multimodal, no tools), MMMLU 92.6%, Terminal-Bench 2.0 68.5%, LiveCodeBench Pro 2887 Elo, and MRCR v2 84.9% at 128k context. On the Artificial Analysis Intelligence Index, the most-watched composite score in the industry, Gemini 3.1 Pro Preview sits at 57, tied with GPT-5.4 and four points clear of Claude Opus 4.6 at 53. It leads 6 of the 10 evaluations that feed into that index.</p>
+<p>The price tag is the other half of the story. Gemini 3.1 Pro runs at $2 per million input tokens and $12 per million output tokens for prompts up to 200K. That&#39;s cheaper than Claude Opus 4.6&#39;s $5 input and $25 output, and cheaper than GPT-5.4&#39;s $2.50 and $15. Running the full Intelligence Index evaluation cost Artificial Analysis $892 on Gemini 3.1 Pro, and $2,486 on Claude Opus 4.6 at max reasoning. Same ceiling. Less than half the bill.</p>
+<p>The part people are skipping: on LMArena&#39;s vote-based leaderboard, Gemini is not #1. On SWE-bench Verified, Gemini is not #1. On FrontierMath, the record still belongs to Gemini 3 Pro, not 3.1. The composite crown is real. The &quot;best at everything&quot; framing is not.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Gemini 3.1 Pro</th>
+<th>GPT-5.4</th>
+<th>Claude Opus 4.6</th>
+<th>Leader</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPQA Diamond</td>
+<td>94.3%</td>
+<td>92.0%</td>
+<td>89.6% (Thinking)</td>
+<td>Gemini 3.1 Pro</td>
+</tr>
+<tr>
+<td>SWE-bench Verified</td>
+<td>80.6%</td>
+<td>~80%</td>
+<td>80.8%</td>
+<td>Claude Opus 4.6</td>
+</tr>
+<tr>
+<td>ARC-AGI-2</td>
+<td>77.1%</td>
+<td>Not published</td>
+<td>68.8%</td>
+<td>Gemini 3.1 Pro</td>
+</tr>
+<tr>
+<td>Humanity&#8217;s Last Exam (Thinking)</td>
+<td>46.44%</td>
+<td>44.32% (Pro)</td>
+<td>34.44% (Max)</td>
+<td>Gemini 3.1 Pro</td>
+</tr>
+<tr>
+<td>Artificial Analysis Intelligence Index</td>
+<td>57</td>
+<td>57</td>
+<td>53</td>
+<td>Tied (Gemini / GPT-5.4)</td>
+</tr>
+<tr>
+<td>LMArena Elo (April 2026)</td>
+<td>~1493</td>
+<td>~1484</td>
+<td>~1504 (Thinking)</td>
+<td>Claude Opus 4.6</td>
+</tr>
+<tr>
+<td>Input price per 1M tokens</td>
+<td>$2.00</td>
+<td>$2.50</td>
+<td>$5.00</td>
+<td>Gemini 3.1 Pro</td>
+</tr>
+<tr>
+<td>Output price per 1M tokens</td>
+<td>$12.00</td>
+<td>$15.00</td>
+<td>$25.00</td>
+<td>Gemini 3.1 Pro</td>
+</tr>
+</tbody>
+</table></div><figcaption>Primary sources: Google DeepMind Gemini 3.1 Pro model card; Artificial Analysis Intelligence Index comparison page; Scale AI Humanity&#8217;s Last Exam leaderboard; PricePerToken GPQA leaderboard (April 17, 2026); AIDevDayIndia LMArena scrape (April 2026); OpenAI and Anthropic public pricing pages.</figcaption></figure>
+<figure class="wp-block-image"><img src="/wp-content/uploads/2026/04/04-benchmark-comparison.webp" alt="Horizontal bar chart comparing Gemini 3.1 Pro, GPT-5.4, and Claude Opus 4.6 across five benchmarks as of April 2026. Gemini 3.1 Pro leads GPQA Diamond at 94.3 percent, ARC-AGI-2 at 77.1 percent, and Humanity's Last Exam Thinking High at 46.44 percent. Claude Opus 4.6 leads SWE-bench Verified at 80.8 percent. Gemini and GPT-5.4 tie at 57 on the Artificial Analysis Intelligence Index." width="1600" height="1100" loading="lazy" decoding="async" /><figcaption>Five-benchmark comparison across the three frontier models. Axis scales vary by benchmark; Intelligence Index uses the 0–70 range to keep the tie visible.</figcaption></figure>
+<h2 id="gpqa-diamond-explained-and-scored">GPQA Diamond, explained and scored</h2>
+<p>GPQA Diamond is 198 graduate-level questions in biology, chemistry, and physics, written by domain PhDs and deliberately made &quot;Google-proof.&quot; A human non-expert with the internet scores roughly 34%. A PhD in the relevant field scores about 65%. So when a frontier model clears 90%, it has closed the expert-plus gap on multiple-choice science.</p>
+<p>Google&#39;s own Gemini 3.1 Pro model card lists 94.3% on GPQA Diamond with no tool use. That is the highest score any proprietary model has publicly posted as of this writing. The PricePerToken benchmark leaderboard, sourcing its data from Artificial Analysis, shows the ranking a different way: Gemini 3.1 Pro Preview at 94.1%, GPT-5.4 at 92.0%, Claude Opus 4.6 Thinking at 89.6%. The 0.2-point Gemini variance between Google&#39;s card and the third-party harness is the kind of thing you see whenever two different runs measure the same model. Methodology, temperature, thinking budget, all of it drifts. The direction doesn&#39;t drift. Gemini leads.</p>
+<p>Two caveats worth keeping in mind. First, GPQA Diamond is saturating. When a benchmark is this close to 100, half a percentage point is sometimes one hard question, and &quot;leader&quot; can swap on a single prompt template. Second, strong GPQA does not imply strong science reasoning in open-ended settings. It implies strong multiple-choice pattern matching on graduate science. Both things can be true.</p>
+<h2 id="humanitys-last-exam-the-harder-test-that-gemini-also-leads">Humanity&#x27;s Last Exam: the harder test that Gemini also leads</h2>
+<p>Humanity&#39;s Last Exam was designed to fix the GPQA problem. Its 2,500 questions span every serious subject domain, they are multimodal, and they were curated specifically to be the kind of question that still trips up frontier models. The point is to keep running after GPQA flatlines at the ceiling.</p>
+<p>On HLE with no tools, Gemini 3.1 Pro scored 44.4% per Google&#39;s model card. On Scale AI&#39;s Humanity&#39;s Last Exam leaderboard, which accepts thinking-mode submissions, Gemini 3.1 Pro Thinking High currently holds #1 at 46.44% (±1.96), with GPT-5.4 Pro in second at 44.32% (±1.95), and Claude Opus 4.6 Thinking Max further back at 34.44% (±1.86). The Gemini number moved roughly ten points in the six months since Gemini 3 Pro&#39;s 37.52%. That is a lot of ground for a benchmark that was meant to hold up for years.</p>
+<p>The honest caveat is calibration. Scale AI reports Gemini 3.1 Pro at a calibration error of 51, versus GPT-5.4 Pro at 38. Translation: Gemini is more likely to sound confident when it is wrong. On a benchmark where you can only get credit for answers you are certain about, GPT-5.4 plays the hedging game better. Gemini plays the ceiling game better. Different trade-offs, and the benchmark does not punish the right one.</p>
+<h2 id="lmarena-elo-where-gemini-is-not-1">LMArena Elo: where Gemini is not #1</h2>
+<p>Worth stating plainly, because it gets skipped in every Gemini 3.1 Pro launch summary: on LMArena, as of April 2026, Claude Opus 4.6 Thinking sits at #1 with an Elo around 1504. Gemini 3.1 Pro Preview is #3 at roughly 1493. GPT-5.4 High is near 1484. Nine Elo points separate the top three.</p>
+<p>This matters because LMArena is the one major benchmark that nobody in any of the three labs controls. It&#39;s blind human voting on head-to-head model outputs. When Anthropic trains Opus to be sharper at pairwise comparisons (more helpful-feeling, cleaner formatting, better at refusing cleanly), the Arena picks that up faster than any internal eval does. Gemini leads the composite. Opus leads the vote.</p>
+<p>The two leaderboards measure different things. The Intelligence Index rewards depth of reasoning, hard-problem math, and agentic follow-through. Arena rewards whatever the median user thinks &quot;better&quot; means on whatever question they felt like typing. Both are real signals. Neither is the whole model.</p>
+<h2 id="frontiermath-and-the-reasoning-ceiling">FrontierMath and the reasoning ceiling</h2>
+<p>FrontierMath is Epoch AI&#39;s research-math benchmark. Tier 4 is where PhD mathematicians go to die. When Gemini 3 Pro launched in November 2025, Epoch posted on X that it had set a new record: 38% on Tiers 1–3, 19% on Tier 4, and an Epoch Capabilities Index score of 154, up from GPT-5.1&#39;s prior 151. That was the real news. FrontierMath Tier 4 had been stuck under 10% for over a year.</p>
+<p>Then Gemini 3.1 Pro arrived and Epoch published an understated follow-up note: Gemini 3.1 Pro scored &quot;comparably&quot; to Gemini 3 Pro on FrontierMath. The record did not move. What did move was a Tier 4 problem that no prior model had cracked. Gemini 3.1 Pro solved it, though Epoch specifically noted the solution was &quot;not how a human would&quot; get there.</p>
+<p>Sit with that for a second. The top line didn&#39;t change, but the model found a novel path through a problem that had defeated every predecessor. This is the pattern you now see across frontier evaluations: the headline number plateaus while the underlying capability bleeds sideways into categories the benchmark wasn&#39;t tracking. If you were looking at the tier averages alone, you would conclude 3.1 Pro is a routine dot release. If you were looking at solved-for-the-first-time problems, you would conclude something else entirely.</p>
+<h2 id="where-gemini-31-pro-is-not-the-leader">Where Gemini 3.1 Pro is NOT the leader</h2>
+<p>SWE-bench Verified, the benchmark developers actually care about, is the cleanest example. It takes real GitHub issues from mature open-source repositories and asks whether the model can close them. Gemini 3.1 Pro posts 80.6%. Claude Opus 4.6 posts 80.8%. The gap is 0.2 percentage points, well within run-to-run noise, but the order matters. Google has not unseated Anthropic on the benchmark that maps most cleanly to what working engineers do.</p>
+<p>Zoom out on coding and the picture gets more interesting, not less. LiveCodeBench Pro is where Gemini 3.1 Pro pulls ahead hard: 2887 Elo on competitive programming, well above Gemini 3 Pro&#39;s 2439 and GPT-5.2&#39;s 2393. SWE-bench Pro, a harder agentic coding harness, puts Gemini at 54.2%. Respectable, but not the leader either. Different coding benchmarks, different winners. That is the useful framing for anyone picking a model for a real coding stack rather than a PR chart.</p>
+<p>I&#39;d put it this way. If your workload looks like &quot;write a clever algorithm from a spec,&quot; Gemini 3.1 Pro is the sharpest. If your workload looks like &quot;navigate a real repository, touch the right files, ship a patch that survives CI,&quot; Claude Opus 4.6 still edges it. The composite crown and the coding crown are not the same crown, and anyone selling you a single leader chart is selling you narrative, not data.</p>
+<h2 id="what-the-composite-scores-miss">What the composite scores miss</h2>
+<p>The Intelligence Index is composed of ten evaluations: GDPval-AA, τ²-Bench Telecom, Terminal-Bench Hard, SciCode, AA-LCR, AA-Omniscience, IFBench, Humanity&#39;s Last Exam, GPQA Diamond, and CritPt. A 57-tied score means Gemini and GPT-5.4 arrived at the same composite through different paths. Gemini leads 6 of 10 evaluations. GPT-5.4 leads the other 4. At the aggregate, they meet.</p>
+<p>Decomposing the index matters because it changes how you read &quot;tied.&quot; On reasoning-heavy and research-science-heavy evals (HLE, GPQA Diamond, CritPt), Gemini wins. On some of the agentic and tool-use evals, GPT-5.4 wins. The index is doing its job, capturing that frontier intelligence is now a vector, not a scalar. But the vector points in genuinely different directions for each model. If your use case sits mostly in one region of that vector, the composite is lying to you by averaging.</p>
+<p>Google&#39;s launch post said Gemini 3.1 Pro leads 13 of 16 benchmarks. That figure comes from a Google-selected benchmark basket, and it is worth noting that SmartScope ran the numbers and found GPT-5.3-Codex had only published scores for 2 of those 16. In the other 14, Gemini was &quot;winning&quot; against an absent competitor. Not fraud. Just the PR chart tic every lab does. Check the footnotes before you let the headline bar graph set the frame.</p>
+<h2 id="the-pricing-angle-cheapest-frontier-by-a-wide-margin">The pricing angle: cheapest frontier, by a wide margin</h2>
+<p>Let&#39;s put the prices next to each other. Gemini 3.1 Pro charges $2 per million input tokens and $12 per million output tokens (≤200K context). GPT-5.4 charges $2.50 and $15 for the same tier. Claude Opus 4.6 charges $5 and $25. Side by side:</p>
+<figure class="wp-block-image"><img src="/wp-content/uploads/2026/04/04-pricing-comparison.webp" alt="Horizontal bar chart comparing per-million-token API pricing across Gemini 3.1 Pro ($2 input / $12 output), GPT-5.4 ($2.50 / $15), and Claude Opus 4.6 ($5 / $25). Gemini 3.1 Pro is the cheapest on both input and output at standard tier up to 200K context." width="1600" height="960" loading="lazy" decoding="async" /><figcaption>API pricing comparison, standard tier (≤200K context), April 2026. Sources: Artificial Analysis; OpenAI developer pricing; Anthropic API pricing via PricePerToken.</figcaption></figure>
+<p>Per-token, Gemini is 20% cheaper on input than GPT-5.4 and 20% cheaper on output. Against Claude Opus 4.6, Gemini is 2.5× cheaper on input and roughly 2.08× cheaper on output. At frontier quality, there is no previous moment where one of the three labs put the top-of-stack model at the bottom of the pricing stack. That is the actual news of this launch. Not the benchmark leadership, which is shared.</p>
+<p>Running the full Intelligence Index, all ten evaluations end-to-end, cost Artificial Analysis $892 on Gemini 3.1 Pro. The same evaluation cost $2,486 on Claude Opus 4.6 at max reasoning, $2,304 on GPT-5.2. That&#39;s a 64% cost reduction against Claude Opus 4.6 at max reasoning, the next-closest frontier on composite intelligence. At production scale across millions of queries, that gap is the difference between a feature that ships and a feature that gets killed in the margin review.</p>
+<p>The context window matters too. Gemini 3.1 Pro ships with 1M input tokens and a 64K output ceiling. Pricing doubles once you cross 200K in a prompt, which is important to model if your product lives in long-context territory. At sub-200K, the effective cost advantage against both competitors is clean. Above 200K, Gemini&#39;s $4 input and $24 output put it roughly even with GPT-5.4&#39;s standard tier and still cheaper than Claude Opus 4.6.</p>
+<h2 id="so-what-actually-changed-with-31">So what actually changed with 3.1</h2>
+<p>Gemini 3.1 Pro is not a radical architectural step from 3 Pro. Epoch AI&#39;s FrontierMath note makes that explicit: the math ceiling did not move. What moved is the breadth of capability at a given inference cost. Google describes the model as &quot;a smarter, more capable baseline&quot; and says it is &quot;designed for tasks where a simple answer isn&#39;t enough.&quot; Translate: same price, more reasoning depth, better agentic and multimodal behavior.</p>
+<p>The way to think about 3.1 is not &quot;new frontier.&quot; It&#39;s &quot;compressed frontier.&quot; The same capability layer, delivered cheaper and with more stability under long prompts and thinking modes. Thinking mode is now a first-class control across all three frontier labs. Gemini ships Low, Medium, and High thinking budgets on the API. GPT-5.4&#39;s API exposes five reasoning-effort tiers from none to xhigh. Claude Opus 4.6 separates Thinking from Thinking Max. Each setting moves benchmark scores by several points and adds real latency and token cost. The benchmark numbers in this piece are from the highest practical thinking configurations each lab published, which is the apples-to-apples way to read them. A user who leaves their model on a low thinking default will never touch these ceilings. For a preview release, that is a reasonable claim to earn. For a preview release that ties the Intelligence Index at a 57% discount against Opus, it is a meaningful commercial event.</p>
+<p>If the Claude Opus 4.6 launch earlier in February was &quot;Anthropic shows up swinging on ARC-AGI-2,&quot; and the GPT-5.4 release in March was &quot;OpenAI reclaims the reasoning-index lead at premium pricing,&quot; then Gemini 3.1 Pro is &quot;Google ties the top at the budget tier.&quot; Three different moves. Same quarter. Anyone who tells you the race is settled is reading yesterday&#39;s chart.</p>
+<p>For related context on this sprint: the Anthropic side of the race, including the Claude Mythos Preview and its parameter disclosures, lives in <a href="/claude-mythos-preview-parameters-benchmarks-explained/">the Mythos parameters and benchmark breakdown</a>. <a href="/claude-mythos-vs-gpt-5-4-cyber-anthropic-openai-cybersecurity-split/">The cybersecurity split between GPT-5.4-Cyber and Claude Mythos</a> sits next to this same commercial story from a different angle. <a href="/gpt-5-4-cyber-trusted-access-cyber-program-explained/">OpenAI&#39;s Trusted Access for Cyber program</a> explains how the verification gates work for the other half of this race.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>Is Gemini 3.1 Pro the best AI model right now?</strong><br />
+Depends on the axis. On the Artificial Analysis Intelligence Index, it is tied for the top at 57, matching GPT-5.4. On LMArena&#39;s human vote, it ranks third, behind Claude Opus 4.6 Thinking. On GPQA Diamond and ARC-AGI-2, it leads. On SWE-bench Verified, it trails Claude Opus 4.6 by 0.2 points. There is no single ranking that says &quot;best.&quot; There are multiple rankings that say &quot;at the top.&quot;</p>
+<p><strong>What is Gemini 3.1 Pro&#39;s GPQA Diamond score?</strong><br />
+94.3% according to Google&#39;s official model card, with no tools used. PricePerToken&#39;s leaderboard, sourcing from Artificial Analysis, lists it at 94.1%. Either way, it currently leads all publicly-scored frontier models on GPQA Diamond. That is a graduate-level science benchmark written by domain PhDs where the prior record-holder (GPT-5.4) sits at 92.0% and Claude Opus 4.6 Thinking sits at 89.6%.</p>
+<p><strong>How much does Gemini 3.1 Pro cost per million tokens?</strong><br />
+$2 for input and $12 for output on prompts up to 200K tokens. Both rates double above 200K. That makes it the cheapest frontier-tier model available. Cheaper than GPT-5.4 ($2.50/$15) and substantially cheaper than Claude Opus 4.6 ($5/$25). Running the full Artificial Analysis Intelligence Index cost $892 on Gemini 3.1 Pro versus $2,486 on Claude Opus 4.6 at max reasoning.</p>
+<p><strong>What is Gemini 3.1 Pro&#39;s LMArena ranking in April 2026?</strong><br />
+As of April 2026, Gemini 3.1 Pro Preview sits at #3 on the LMSYS Chatbot Arena leaderboard with an Elo near 1493. Claude Opus 4.6 Thinking holds #1 at roughly 1504, and GPT-5.4 High is near 1484. These numbers come from aggregator scrapes of the LMArena leaderboard and move day-to-day as more votes come in, so the ordering here is less stable than static-dataset benchmarks like GPQA or HLE.</p>
+<p><strong>What score did Gemini 3.1 Pro get on Humanity&#39;s Last Exam?</strong><br />
+44.4% on Google&#39;s no-tools configuration per the model card, and 46.44% (±1.96) on Scale AI&#39;s leaderboard when run in Thinking High mode. That is currently #1 on the Scale AI HLE leaderboard, ahead of GPT-5.4 Pro (44.32%) and well ahead of Claude Opus 4.6 Thinking Max (34.44%). Calibration error is higher than GPT-5.4&#39;s, which means Gemini is more confidently wrong when it is wrong. Useful thing to know before you route high-stakes reasoning queries to it.</p>
+<p><strong>Did Gemini 3.1 Pro break FrontierMath?</strong><br />
+No. Gemini 3 Pro broke FrontierMath in November 2025, with 38% on Tiers 1–3 and 19% on Tier 4. Gemini 3.1 Pro scored comparably. The top-line record did not move. What did move: Gemini 3.1 Pro solved a Tier 4 problem that no prior model had solved, though Epoch AI specifically noted the model&#39;s approach was &quot;not how a human would&quot; solve it. Underlying capability advanced even where the headline average did not.</p>
+<p><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath","description":"Gemini 3.1 Pro leads GPQA Diamond (94.3%) and shares the top Intelligence Index slot. Complete benchmark breakdown — GPQA, HLE, LMSys, FrontierMath, and where it actually beats GPT-5.4 and Claude Opus 4.6.","image":["https://smartchunks.com/wp-content/uploads/2026/04/04-gemini-benchmarks.webp","https://smartchunks.com/wp-content/uploads/2026/04/04-benchmark-comparison.webp","https://smartchunks.com/wp-content/uploads/2026/04/04-pricing-comparison.webp"],"datePublished":"2026-04-17T19:20:28.692Z","dateModified":"2026-04-17T19:20:28.693Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","AI Benchmarks","Large Language Models","Content Automation","AI Tools","Editorial"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/"}}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Gemini 3.1 Pro the best AI model right now?","acceptedAnswer":{"@type":"Answer","text":"Depends on the axis. On the Artificial Analysis Intelligence Index, it is tied for the top at 57, matching GPT-5.4. On LMArena's human vote, it ranks third, behind Claude Opus 4.6 Thinking. On GPQA Diamond and ARC-AGI-2, it leads. On SWE-bench Verified, it trails Claude Opus 4.6 by 0.2 points. There is no single ranking that says \"best.\" There are multiple rankings that say \"at the top.\""}},{"@type":"Question","name":"What is Gemini 3.1 Pro's GPQA Diamond score?","acceptedAnswer":{"@type":"Answer","text":"94.3% according to Google's official model card, with no tools used. PricePerToken's leaderboard, sourcing from Artificial Analysis, lists it at 94.1%. Either way, it currently leads all publicly-scored frontier models on GPQA Diamond. That is a graduate-level science benchmark written by domain PhDs where the prior record-holder (GPT-5.4) sits at 92.0% and Claude Opus 4.6 Thinking sits at 89.6%."}},{"@type":"Question","name":"How much does Gemini 3.1 Pro cost per million tokens?","acceptedAnswer":{"@type":"Answer","text":"$2 for input and $12 for output on prompts up to 200K tokens. Both rates double above 200K. That makes it the cheapest frontier-tier model available. Cheaper than GPT-5.4 ($2.50/$15) and substantially cheaper than Claude Opus 4.6 ($5/$25). Running the full Artificial Analysis Intelligence Index cost $892 on Gemini 3.1 Pro versus $2,486 on Claude Opus 4.6 at max reasoning."}},{"@type":"Question","name":"What is Gemini 3.1 Pro's LMArena ranking in April 2026?","acceptedAnswer":{"@type":"Answer","text":"As of April 2026, Gemini 3.1 Pro Preview sits at #3 on the LMSYS Chatbot Arena leaderboard with an Elo near 1493. Claude Opus 4.6 Thinking holds #1 at roughly 1504, and GPT-5.4 High is near 1484. These numbers come from aggregator scrapes of the LMArena leaderboard and move day-to-day as more votes come in, so the ordering here is less stable than static-dataset benchmarks like GPQA or HLE."}},{"@type":"Question","name":"What score did Gemini 3.1 Pro get on Humanity's Last Exam?","acceptedAnswer":{"@type":"Answer","text":"44.4% on Google's no-tools configuration per the model card, and 46.44% (±1.96) on Scale AI's leaderboard when run in Thinking High mode. That is currently #1 on the Scale AI HLE leaderboard, ahead of GPT-5.4 Pro (44.32%) and well ahead of Claude Opus 4.6 Thinking Max (34.44%). Calibration error is higher than GPT-5.4's, which means Gemini is more confidently wrong when it is wrong. Useful thing to know before you route high-stakes reasoning queries to it."}},{"@type":"Question","name":"Did Gemini 3.1 Pro break FrontierMath?","acceptedAnswer":{"@type":"Answer","text":"No. Gemini 3 Pro broke FrontierMath in November 2025, with 38% on Tiers 1–3 and 19% on Tier 4. Gemini 3.1 Pro scored comparably. The top-line record did not move. What did move: Gemini 3.1 Pro solved a Tier 4 problem that no prior model had solved, though Epoch AI specifically noted the model's approach was \"not how a human would\" solve it. Underlying capability advanced even where the headline average did not."}}]}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://smartchunks.com/category/analysis/"},{"@type":"ListItem","position":3,"name":"Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Ai Benchmarks</span><span>Gemini 3 1 Pro</span><span>Google Deepmind</span><span>Gpqa Diamond</span><span>Humanitys Last Exam</span><span>Lmsys Arena</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/gpqa-diamond-score-explained-ai-benchmark-2026/"><div class="poster__img"><img src="/posters/51354.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 20, 2026</span><span>18 min read</span></div><h3 class="poster__title">GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026</h3></a><a class="poster" href="/lmsys-arena-elo-leaderboard-explained-2026/"><div class="poster__img"><img src="/posters/51359.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 21, 2026</span><span>16 min read</span></div><h3 class="poster__title">LMSys Arena Elo in 2026: How to Actually Read the AI Leaderboard</h3></a><a class="poster" href="/top-frontier-ai-models-april-2026-real-ranking/"><div class="poster__img"><img src="/posters/51326.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 19, 2026</span><span>21 min read</span></div><h3 class="poster__title">Top Frontier AI Models, April 2026: The Real Ranking Beyond Marketing</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

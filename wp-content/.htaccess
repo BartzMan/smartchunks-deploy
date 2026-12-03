@@ -1,0 +1,6 @@
+# WordPress uploads never change at the same address: cache for a year
+<IfModule mod_headers.c>
+  <FilesMatch ".">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

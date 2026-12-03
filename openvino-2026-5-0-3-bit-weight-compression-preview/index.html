@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenVINO 2026.5.0 Previews 3-Bit Compression For Local LLMs | Smart Chunks</title>
+<meta name="description" content="OpenVINO 2026.5.0 previews 3-bit weight compression with Quantization Aware Distillation, adding 3-bit inference for Qwen, Gemma and LLaMA on CPU and GPU.">
+<link rel="canonical" href="https://smartchunks.com/openvino-2026-5-0-3-bit-weight-compression-preview/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenVINO 2026.5.0 Previews 3-Bit Compression For Local LLMs | Smart Chunks">
+<meta property="og:description" content="OpenVINO 2026.5.0 previews 3-bit weight compression with Quantization Aware Distillation, adding 3-bit inference for Qwen, Gemma and LLaMA on CPU and GPU.">
+<meta property="og:url" content="https://smartchunks.com/openvino-2026-5-0-3-bit-weight-compression-preview/">
+<meta property="og:image" content="https://smartchunks.com/posters/52425.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs", "description": "OpenVINO 2026.5.0 previews 3-bit weight compression with Quantization Aware Distillation, adding 3-bit inference for Qwen, Gemma and LLaMA on CPU and GPU.", "datePublished": "2026-12-01T09:04:18", "dateModified": "2026-12-01T09:04:18", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52425.jpg"], "mainEntityOfPage": "https://smartchunks.com/openvino-2026-5-0-3-bit-weight-compression-preview/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs", "item": "https://smartchunks.com/openvino-2026-5-0-3-bit-weight-compression-preview/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</h1>
+      <p class="art-dek">OpenVINO 2026.5.0 previews 3-bit weight compression and adds 3-bit inference for Qwen, Gemma and LLaMA on CPU and GPU without publishing performance benchmarks.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-12-01T09:04:18">Dec 1, 2026</time><span>5 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fopenvino-2026-5-0-3-bit-weight-compression-preview%2F&amp;text=OpenVINO%202026.5.0%20Previews%203-Bit%20Compression%20for%20Local%20LLMs" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fopenvino-2026-5-0-3-bit-weight-compression-preview%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52425.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#openvino-202650-takes-model-weights-down-to-3-bits">OpenVINO 2026.5.0 Takes Model Weights Down to 3 Bits</a></li><li><a href="#the-toothbrush-problem-what-3-bits-really-buys-you">The Toothbrush Problem: What 3 Bits Really Buys You</a></li><li><a href="#where-this-fits-in-intels-toolkit">Where This Fits in Intel’s Toolkit</a></li><li><a href="#three-things-to-check-before-you-trust-3-bit">Three Things to Check Before You Trust 3-Bit</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>OpenVINO 2026.5.0 previews 3-bit weight compression. This method stores model parameters in less memory.</li>
+<li>The update adds 3-bit inference on CPU and GPU for Qwen, Gemma and LLaMA architectures.</li>
+<li>Quantization Aware Distillation aims to prevent accuracy loss during aggressive compression.</li>
+<li>Python 3.10 support has ended because the language version reached end-of-life.</li>
+</ul>
+<h2 id="openvino-202650-takes-model-weights-down-to-3-bits">OpenVINO 2026.5.0 Takes Model Weights Down to 3 Bits</h2>
+<p>OpenVINO 2026.5.0 arrived on GitHub on 30 November. OpenVINO is Intel&#8217;s open-source toolkit for optimizing and deploying deep learning models across CPUs, GPUs and NPUs. NPUs are specialized chips built specifically for AI workloads. The headline addition is a preview of 3-bit weight compression.</p>
+<p>Weights are the numerical parameters an AI model learns during training. Compression stores each number using fewer bits, cutting the memory needed to load the model. The new format is labeled U3. It lives inside NNCF, the Neural Network Compression Framework, which is the OpenVINO component that shrinks models.</p>
+<p>Compressing weights often harms accuracy. To address this issue, OpenVINO pairs U3 compression with Quantization Aware Distillation, or QAD. The release notes state that QAD preserves accuracy during PyTorch compression. Quantization means converting high-precision numbers into smaller values. Distillation trains the compressed model to mimic the predictions of the original full-size network.</p>
+<p>The update also expands execution capabilities. OpenVINO now supports 3-bit inference on both CPU and GPU hardware. Inference refers to running a trained model to generate output. This initial rollout covers Qwen, Gemma and LLaMA, three widely deployed language model families.</p>
+<p>A housekeeping update affects deployment environments. OpenVINO dropped Python 3.10 support starting with 2026.5, citing the language runtime&#8217;s end-of-life status.</p>
+<h2 id="the-toothbrush-problem-what-3-bits-really-buys-you">The Toothbrush Problem: What 3 Bits Really Buys You</h2>
+<p>The motivation for dropping below 4 bits is clear. Smaller weights reduce memory footprints and decrease bandwidth requirements. That shift lets users run larger language models on standard consumer hardware. Available memory remains the primary obstacle when running models locally.</p>
+<p>Yet a smaller model helps only if its output stays coherent. Consider a backpacker trimming gear by cutting off a toothbrush handle. The approach works until the blade hits the bristles. Each bit removed from a weight presents similar risks. The key question is whether the cuts damage model quality.</p>
+<p>This risk explains why QAD matters more than raw bit counts. Standard post-training compression applies fixed numerical rounding. Distillation retrains the model to adapt to smaller numerical ranges, protecting accuracy. Model announcements routinely highlight size reductions before publishing quality benchmarks.</p>
+<p>This release does not include accuracy, latency or memory benchmarks. The 3-bit implementation remains a preview, meaning compression workflows may change before full release.</p>
+<p>Inference support on CPUs and GPUs is ready to test immediately. However, the release notes do not measure execution speed or response quality.</p>
+<p>OpenVINO competes directly with local AI runtimes like llama.cpp, ONNX Runtime and TensorRT-LLM. The release notes do not provide comparative benchmarks against these alternatives. Intel continues to expand options for running modern models on standard personal computers.</p>
+<h2 id="where-this-fits-in-intels-toolkit">Where This Fits in Intel’s Toolkit</h2>
+<p>OpenVINO serves as Intel&#8217;s deployment pipeline for running models across varied hardware architectures. Its purpose is converting external models into efficient production software. Compression is central to that mission, as oversized models cannot load on limited memory systems.</p>
+<p>NNCF handles these compression pipelines. Version 2026.5.0 adds lower bit options alongside training-guided quality preservation. Support for Qwen, Gemma and LLaMA confirms the format operates across multiple real-world model architectures on CPUs and GPUs.</p>
+<p>The software environment requirements have also changed. Reaching end-of-life means Python 3.10 no longer receives upstream maintenance or security patches. Development teams using Python 3.10 must upgrade their environments before adopting OpenVINO 2026.5.0.</p>
+<h2 id="three-things-to-check-before-you-trust-3-bit">Three Things to Check Before You Trust 3-Bit</h2>
+<p>First, evaluate real-world accuracy. Developers must compare 3-bit Qwen, Gemma and LLaMA models against original builds on specific tasks. Until Intel or independent developers share benchmark results, QAD remains unproven in field conditions.</p>
+<p>Second, track whether the preview features reach production stability. Preview tools frequently experience breaking changes in later releases. Teams building production pipelines must prepare for API adjustments.</p>
+<p>Third, measure performance metrics on local CPU and GPU setups. Independent tests comparing OpenVINO with llama.cpp, ONNX Runtime and TensorRT-LLM will reveal practical speed and memory differences. You can review the complete update details on the <a href="https://github.com/openvinotoolkit/openvino/releases/tag/2026.5.0" target="_blank" rel="noopener">official GitHub release page</a>.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What stands out is the complete absence of performance benchmarks in this release. Intel introduced 3-bit compression and distillation, but provided no accuracy scores, latency metrics or memory numbers. I am watching for independent evaluations comparing 3-bit LLaMA, Qwen and Gemma builds with their uncompressed baselines. If accuracy holds up, sub-4-bit compression makes running capable local models far more accessible on everyday laptops. If answers degrade noticeably, 3-bit remains an academic exercise.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_did_OpenVINO_202650_add_for_compression"></span>What did OpenVINO 2026.5.0 add for compression?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It introduced a preview of 3-bit weight compression in NNCF. It uses Quantization Aware Distillation to protect model accuracy during compression.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Which_models_can_run_in_3-bit_on_OpenVINO"></span>Which models can run in 3-bit on OpenVINO?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">The release adds 3-bit inference on CPU and GPU hardware for Qwen, Gemma and LLaMA architectures. Other architectures are not yet listed.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Why_does_lower-bit_compression_matter"></span>Why does lower-bit compression matter?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Lower bit precision cuts memory usage and reduces bandwidth demand. That enables consumer computers to run larger language models locally.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Does_OpenVINO_202650_still_support_Python_310"></span>Does OpenVINO 2026.5.0 still support Python 3.10?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">No. OpenVINO dropped Python 3.10 support because that release reached end-of-life status. Engineering teams must upgrade to a newer Python version.</p>
+</div>
+</div>
+</div>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/kv1-1-2b-trained-2-bit-kv-cache/"><div class="poster__img"><img src="/posters/52376.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 16, 2026</span><span>6 min read</span></div><h3 class="poster__title">KV1-1.2B Is Trained for a 2-Bit KV Cache, and the Memory Math Is Striking</h3></a><a class="poster" href="/amazon-ergo-open-weight-model-trainium3/"><div class="poster__img"><img src="/posters/52426.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Dec 2, 2026</span><span>6 min read</span></div><h3 class="poster__title">Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</h3></a><a class="poster" href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><div class="poster__img"><img src="/posters/52423.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 30, 2026</span><span>6 min read</span></div><h3 class="poster__title">Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

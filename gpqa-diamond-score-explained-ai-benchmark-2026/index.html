@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPQA Diamond Score Explained: The AI Benchmark That Actually Matters</title>
+<meta name="description" content="Frontier AI models score above 94% on GPQA Diamond while PhD experts score 65%. What the 198-question graduate-science benchmark measures, how the top four models of April 2026 (Mythos Preview, Gemini 3.1 Pro, Opus 4.7, GPT-5.4) compare, why no single leaderboard is canonical, and what&#x27;s replacing Diamond as saturation sets in.">
+<link rel="canonical" href="https://smartchunks.com/gpqa-diamond-score-explained-ai-benchmark-2026/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GPQA Diamond Score Explained: The AI Benchmark That Actually Matters">
+<meta property="og:description" content="Frontier AI models score above 94% on GPQA Diamond while PhD experts score 65%. What the 198-question graduate-science benchmark measures, how the top four models of April 2026 (Mythos Preview, Gemini 3.1 Pro, Opus 4.7, GPT-5.4) compare, why no single leaderboard is canonical, and what&#x27;s replacing Diamond as saturation sets in.">
+<meta property="og:url" content="https://smartchunks.com/gpqa-diamond-score-explained-ai-benchmark-2026/">
+<meta property="og:image" content="https://smartchunks.com/posters/51354.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026", "item": "https://smartchunks.com/gpqa-diamond-score-explained-ai-benchmark-2026/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026</h1>
+      <p class="art-dek">Frontier AI models score above 94% on GPQA Diamond while PhD experts score 65%. What the 198-question graduate-science benchmark measures, how the top four models of April 2026 (Mythos Preview, Gemini 3.1 Pro, Opus 4.7, GPT-5.4) compare, why no single leaderboard is canonical, and what’s replacing Diamond as saturation sets in.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-20T12:29:29">Apr 20, 2026</time><span>18 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fgpqa-diamond-score-explained-ai-benchmark-2026%2F&amp;text=GPQA%20Diamond%20Score%20Explained%3A%20The%20AI%20Benchmark%20That%20Matters%20Most%20in%202026" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fgpqa-diamond-score-explained-ai-benchmark-2026%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51354.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-short-answer">The short answer</a></li><li><a href="#what-gpqa-and-the-diamond-subset-actually-test">What GPQA and the Diamond subset actually test</a></li><li><a href="#the-human-expert-baseline-everybody-argues-about">The human expert baseline everybody argues about</a></li><li><a href="#the-gap-story-from-39-to-94-in-29-months">The gap story, from 39% to 94% in 29 months</a></li><li><a href="#the-april-2026-snapshot-and-what-it-actually-shows">The April 2026 snapshot, and what it actually shows</a></li><li><a href="#what-94-actually-buys-you">What 94% actually buys you</a></li><li><a href="#the-benchmarks-own-creators-are-questioning-it">The benchmark&#x27;s own creators are questioning it</a></li><li><a href="#what-comes-after-gpqa-diamond">What comes after GPQA Diamond</a></li><li><a href="#how-to-actually-use-diamond-when-shopping-models">How to actually use Diamond when shopping models</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Frontier AI models now score above 94% on GPQA Diamond. The PhD experts the benchmark was built around score 65%. That gap is not a rounding error. It is the benchmark story of 2026, and it is why GPQA Diamond keeps showing up inside every serious composite index even while the people who built it are openly asking what&#39;s left.</p>
+<h2 id="the-short-answer">The short answer</h2>
+<p>GPQA Diamond is a 198-question multiple-choice subset of graduate-level science drawn from physics, chemistry, and biology. It is the hardest slice of the 448-question GPQA Main set, filtered to questions where both PhD expert annotators got the answer right and at most one of three non-experts with web access did. Domain-expert humans score roughly 65% on GPQA overall per the original 2023 paper, 69.7% in OpenAI&#39;s 2024 re-benchmark. As of April 2026, Artificial Analysis publishes Gemini 3.1 Pro Preview at 94.1% and GPT-5.4 (xhigh) at 92.0% on their public GPQA Diamond leaderboard. Anthropic&#39;s official Claude Opus 4.7 launch lists 94.2%. Google DeepMind&#39;s own Gemini 3.1 Pro model card publishes 94.3%. Claude Mythos Preview&#39;s widely-cited 94.6% does not appear in Anthropic&#39;s primary red-team paper; it is secondary reporting, not a published lab number. No single leaderboard is canonical, and the 1-2 point differences you see between evaluators are inter-run variance, not model-capability gaps you can actually read.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>GPQA Diamond score</th>
+<th>Source</th>
+<th>Date</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Mythos Preview</td>
+<td>94.6%</td>
+<td>llm-stats aggregate (not in Anthropic primary paper)</td>
+<td>Apr 2026</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Pro</td>
+<td>94.3%</td>
+<td>Google DeepMind model card (no tools)</td>
+<td>Feb 19 2026</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Claude Opus 4.7</td>
+<td>94.2%</td>
+<td>Anthropic launch, llm-stats recap</td>
+<td>Apr 16 2026</td>
+<td>Reported (Anthropic self-reported)</td>
+</tr>
+<tr>
+<td>Gemini 3.1 Pro Preview</td>
+<td>94.1%</td>
+<td>Artificial Analysis own run</td>
+<td>Apr 2026</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>GPT-5.4 (xhigh)</td>
+<td>92.0%</td>
+<td>Artificial Analysis own run</td>
+<td>Apr 2026</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>GPT-5.3 Codex (xhigh)</td>
+<td>91.5%</td>
+<td>Artificial Analysis own run</td>
+<td>Apr 2026</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Claude Opus 4.6</td>
+<td>91.3%</td>
+<td>Anthropic launch recap</td>
+<td>Feb 5 2026</td>
+<td>Reported</td>
+</tr>
+<tr>
+<td>Grok 4</td>
+<td>~87% (±2%)</td>
+<td>Epoch AI evaluation</td>
+<td>Jul 2025</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>PhD expert baseline</td>
+<td>65% (paper) / 69.7% (OpenAI re-bench)</td>
+<td>Rein et al. 2023 / OpenAI o1 2024</td>
+<td>Nov 2023 / Sept 2024</td>
+<td>Confirmed</td>
+</tr>
+<tr>
+<td>Non-expert baseline (30+ min web access)</td>
+<td>34%</td>
+<td>Rein et al. 2023</td>
+<td>Nov 2023</td>
+<td>Confirmed</td>
+</tr>
+</tbody>
+</table></div><figcaption>Scores pulled April 19, 2026. Different evaluators publish different numbers for the same models; the 0.1-0.8 percentage point gaps between rows for the same model are inter-run methodology variance, not separate model versions. Sources: Artificial Analysis GPQA Diamond leaderboard, Google DeepMind Gemini 3.1 Pro model card, Anthropic Opus 4.7 launch, Rein et al. 2023 GPQA paper (arXiv:2311.12022), Epoch AI Grok 4 evaluation. Claude Mythos Preview is a gated research preview limited to Project Glasswing partners; its 94.6% figure circulates in secondary coverage but Anthropic&#8217;s primary red-team paper does not publish standard-benchmark numbers.</figcaption></figure>
+<h2 id="what-gpqa-and-the-diamond-subset-actually-test">What GPQA and the Diamond subset actually test</h2>
+<p>The underlying dataset comes from a November 2023 paper by David Rein, Betty Li Hou, Asa Cooper Stickland, Jackson Petty, Richard Yuanzhe Pang, Julien Dirani, Julian Michael, and Samuel R. Bowman, out of NYU&#39;s Alignment Research Group with collaborators at Cohere and Anthropic. The paper lives at <a href="https://arxiv.org/abs/2311.12022" target="_blank" rel="noopener">arXiv:2311.12022</a> and the full dataset ships from a passworded zip on GitHub.</p>
+<p>The construction pipeline was deliberately adversarial to search. PhDs and PhD candidates in biology, physics, and chemistry wrote questions in their specialty. Another expert in the same field validated each question. Then a third pass of &quot;highly skilled non-expert validators&quot; (people with technical training but not in the specific subfield) attempted each question with over 30 minutes of unrestricted web access per question. Questions survived into the Main set only if at least one of two experts confirmed the answer was correct and at most two of three non-experts could solve it with search. That&#39;s the 448-question Main set.</p>
+<p>Diamond is a filter on top of that. For a question to make Diamond, both experts have to agree on the answer and at most one of three non-experts with web access can solve it. That pins the subset at 198 questions where the signal-to-noise ratio is highest: questions a well-agreed expert answer exists for, and questions Google demonstrably cannot solve. Every frontier model announcement since 2024 reports Diamond, not Main, because Main carries more methodological noise.</p>
+<p>The questions are four-way multiple choice, which sets the floor for guessing at exactly 25%. On the Main set, non-expert validators with 30 minutes of web access reached 34%. That is nine percentage points above guessing after half an hour of searching. The gap between Google-with-a-brain and chance is the benchmark&#39;s whole point. If you don&#39;t already have the expertise, retrieval does not rescue you.</p>
+<h2 id="the-human-expert-baseline-everybody-argues-about">The human expert baseline everybody argues about</h2>
+<p>The original paper reports the PhD expert baseline as 65%, or 74% if you remove questions where experts later admitted in retrospect that they had made clear mistakes. That&#39;s the number the benchmark was designed around.</p>
+<p>OpenAI ran its own human baseline for the September 2024 <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener">o1 announcement</a> and measured PhD-level experts at 69.7%. The methodology was different (different recruit pool, different subset, different time limit) and the framing was unfortunate. OpenAI&#39;s blog presented o1&#39;s 78% consensus score as exceeding &quot;the performance of PhD human experts&quot; at 69.7%, which got truncated in coverage to &quot;AI is smarter than PhDs.&quot;</p>
+<p>It isn&#39;t that simple. A human PhD answering Diamond questions in their specialty on the first try is solving hard problems cold. A frontier model in 2026 has seen published versions of every textbook topic Diamond draws from, many of the research directions the question authors work in, and any adjacent problem set that survived on the open web before 2025. Both are valid measurements of different things.</p>
+<p>&quot;Model scores 94 and human scores 65&quot; is not the same sentence as &quot;model is smarter than human.&quot; The measurement answers a narrower question: given a four-option multiple-choice version of a graduate-level science problem, can the model pick the right one? GPQA Diamond rewards the kind of compressed, retrieval-plus-reasoning task frontier models are optimized to death on. It does not measure whether a model can design the next version of the experiment.</p>
+<h2 id="the-gap-story-from-39-to-94-in-29-months">The gap story, from 39% to 94% in 29 months</h2>
+<p>The progression is the most striking thing about GPQA Diamond. At the November 2023 launch, GPT-4&#39;s zero-shot chain-of-thought score on the benchmark was 39%, barely above chance and well below both the PhD expert baseline and the non-expert search baseline. The paper&#39;s framing was that the benchmark would hold up for years.</p>
+<p>Claude 3 Opus in March 2024 posted roughly 55.6% (the original paper&#39;s top model number) to 59.5% with 32-sample majority voting in Anthropic&#39;s own evals. That moved the frontier from below-random-plus-chance to somewhere between non-expert search and PhD expert within four months of the paper&#39;s publication.</p>
+<p>OpenAI&#39;s o1 in September 2024 hit 77.3% zero-shot and 78.0% consensus: the first model to cleanly beat the human PhD expert baseline by OpenAI&#39;s own re-benchmarked 69.7%. That was the moment the &quot;reasoning model&quot; category became a real thing.</p>
+<p>Grok 4 in July 2025, per <a href="https://epoch.ai/benchmarks/gpqa-diamond" target="_blank" rel="noopener">Epoch AI&#39;s evaluation</a>, reached 87% (±2%). Gemini 3.1 Pro in February 2026, per Google DeepMind&#39;s <a href="https://deepmind.google/models/model-cards/gemini-3-1-pro/" target="_blank" rel="noopener">model card</a>, scores 94.3% no-tools. Claude Opus 4.7 at the April 16, 2026 launch posted 94.2%. Claude Mythos Preview&#39;s secondary-reported 94.6% (circulated via llm-stats and wandb compilations, not Anthropic&#39;s primary April 7 red-team paper) closes out the chart.</p>
+<p>Roughly two percentage points per month of improvement across the 29-month arc, nonlinearly. The big jumps clustered around o1 (reasoning-chain training), Grok 4 (test-time compute), and Gemini 3 Pro / 3.1 Pro (multimodal scaling plus tool use). The curve flattens sharply above 90% because you run out of questions that have unambiguous single correct answers.</p>
+<h2 id="the-april-2026-snapshot-and-what-it-actually-shows">The April 2026 snapshot, and what it actually shows</h2>
+<p>The current-April standings read like a coin flip at the top. Mythos Preview at 94.6% (reported), Gemini 3.1 Pro at 94.3% (DeepMind model card), Opus 4.7 at 94.2% (Anthropic self-reported), Gemini 3.1 Pro Preview at 94.1% (Artificial Analysis own run). Four numbers from three models that span 0.5 percentage points.</p>
+<p>Here is the part that should calibrate how you read those numbers. Artificial Analysis&#39;s <a href="https://artificialanalysis.ai/evaluations/gpqa-diamond" target="_blank" rel="noopener">GPQA Diamond page</a> evaluates only 32 of the 448 models it tracks. Its current displayed top 3 (Gemini 3.1 Pro Preview 94.1%, GPT-5.4 xhigh 92.0%, GPT-5.3 Codex xhigh 91.5%) does not include a Claude Opus 4.7 individual score. Anthropic publishes Opus 4.7 at 94.2% on its own launch page. AA either hasn&#39;t run it yet or has chosen not to display it. Google&#39;s model card publishes Gemini 3.1 Pro at 94.3%; AA&#39;s own run of essentially the same model comes out at 94.1%. Neither number is wrong. They are different runs.</p>
+<p>At 198 questions, a single question&#39;s difference is half a percentage point on the score. The distance between 94.1% and 94.6% is roughly one question. The 95% confidence interval on any single Diamond run at that sample size is wider than the gap between the top four models. I don&#39;t think the public top-of-leaderboard ordering is a real ranking at this point; it is a set of four models that are statistically indistinguishable at this benchmark. Treating it otherwise is a category error.</p>
+<p>Every careful evaluator has started wrapping Diamond numbers in qualifications. <a href="https://llm-stats.com/benchmarks/gpqa" target="_blank" rel="noopener">llm-stats</a> aggregates but flags self-reported runs. Artificial Analysis runs its own. Epoch AI publishes confidence intervals. Google, Anthropic, and OpenAI each run privately. Nobody has a canonical GPQA Diamond leaderboard because the benchmark has compressed into a range where signal-to-methodology-noise is probably no longer meaningful for ordering the top few.</p>
+<figure><img src="/wp-content/uploads/2026/04/07-gpqa-saturation-curve.webp" alt="Line chart showing the progression of AI model scores on GPQA Diamond from GPT-4 at 39 percent in November 2023, through Claude 3 Opus at 55.6 percent in March 2024, o1 at 77.3 percent in September 2024, Grok 4 at 87 percent in July 2025, Gemini 3.1 Pro at 94.3 percent in February 2026, and Claude Mythos Preview at a reported 94.6 percent in April 2026. A dashed horizontal line at 65 percent marks the PhD domain expert baseline from the original GPQA paper, with a lighter dashed line at 69.7 percent marking the OpenAI o1 re-benchmarked PhD expert baseline. A third horizontal line at 34 percent marks the non-expert with web access baseline. The curve shows steep gains from November 2023 through late 2024, plateauing above 90 percent through 2025 and into 2026." width="1600" height="1280" style="width:100%;height:auto;max-width:900px;display:block;margin:1em auto;" loading="lazy" decoding="async"/><figcaption>GPQA Diamond saturation curve, November 2023 to April 2026. Frontier model scores compressed from below the non-expert baseline to clustered above 94% in 29 months. Sources: Rein et al. 2023 (GPT-4 39%, PhD expert 65%, non-expert 34%), OpenAI o1 announcement (77.3% zero-shot, re-benchmarked PhD expert 69.7%), Epoch AI Grok 4 evaluation July 2025 (~87%), Google DeepMind Gemini 3.1 Pro model card (94.3%), Anthropic Opus 4.7 launch (94.2%, self-reported), llm-stats.com aggregate (Claude Mythos Preview 94.6% reported).</figcaption></figure>
+<h2 id="what-94-actually-buys-you">What 94% actually buys you</h2>
+<p>A 94 on Diamond means the model handles the overwhelming majority of graduate-level four-way multiple-choice questions in physics, chemistry, and biology correctly, including ones a non-expert with half an hour on Wikipedia couldn&#39;t solve. Five years ago the score would have been science fiction.</p>
+<p>What it doesn&#39;t buy you: Diamond is multiple choice with only four options. It does not evaluate whether the model could propose the experiment that produced the underlying science, spot the bug in an experimental protocol, or tell you whether its explanation of the answer is correct reasoning versus plausible-sounding post hoc. Researchers have consistently found that a model that picks the right multiple-choice option still regularly generates explanations with subtle errors. The benchmark measures pattern-completion-over-domain-expertise under a tight answer format. It does not measure open-ended scientific reasoning.</p>
+<p>Most relevant to model selection: at 94%, the marginal signal from GPQA Diamond between leading frontier models is near zero. If you&#39;re choosing between Opus 4.7, Gemini 3.1 Pro, and GPT-5.4 for a scientific-reasoning workload, Diamond will not tell you anything actionable. Look at composite indices that decompose into agents, coding, scientific reasoning, and general-knowledge categories, then pull the specific component benchmarks where the spread is wider. On Humanity&#39;s Last Exam, the harder sibling of GPQA in AA&#39;s Scientific category, Gemini 3.1 Pro leads at 44.7% and GPT-5.4 xhigh sits at 41.6%. That gap still discriminates.</p>
+<h2 id="the-benchmarks-own-creators-are-questioning-it">The benchmark&#x27;s own creators are questioning it</h2>
+<p>In May 2025, Greg Burnham published a long deep-dive titled &quot;GPQA Diamond: What&#39;s Left?&quot; on <a href="https://epochai.substack.com/p/gpqa-diamond-whats-left" target="_blank" rel="noopener">Epoch AI&#39;s Substack</a>. His framing: state-of-the-art models had clustered around 83% accuracy, and one of the benchmark creators had speculated that &quot;there&#39;s something wrong with the other 17%.&quot; Burnham looked at the 40 hardest Diamond questions and categorized them. His overall estimate: roughly 8% invalidity across Diamond, with about 90-95% of questions still well-formed.</p>
+<p>That matters because 8% of 198 questions is about 15 questions. If those 15 aren&#39;t solvable the way the answer key claims, then the practical ceiling for any model is about 92%, not 100%. Scores at 94+ are either models getting lucky on disputed questions, models getting those questions right because the answer key is actually correct and the critique is wrong, or some mix. The tightness of the top bracket is partly capability, partly noise at the edge of the benchmark&#39;s discriminative life.</p>
+<p>Burnham also found organic chemistry overrepresented in the hardest questions: 70% of the 40 most-missed items despite only 36% of the overall benchmark. The shape of where models still fail is narrower than the benchmark advertises.</p>
+<p>The deeper critique comes from lead author David Rein, who wrote in an <a href="https://wp.nyu.edu/arg/can-good-benchmarks-contain-mistakes/" target="_blank" rel="noopener">NYU Alignment Research Group post</a> that he expected &quot;up to about a third of the questions&quot; in the Extended dataset to contain mistakes. Extended is looser than Diamond, but the principle applies. Benchmarks written by humans at scale will have errors, and the useful framing isn&#39;t perfection but whether the benchmark still measures what it claims. Rein&#39;s answer is essentially yes: Diamond is still a good signal, just not a precise one at the top of the range.</p>
+<h2 id="what-comes-after-gpqa-diamond">What comes after GPQA Diamond</h2>
+<p>The obvious successor is <a href="https://agi.safe.ai/" target="_blank" rel="noopener">Humanity&#39;s Last Exam</a>, released January 2025 by the Center for AI Safety and Scale AI, with 2,500 expert-vetted questions across a much broader set of fields. Top models currently score in the low 40s on HLE: Gemini 3.1 Pro Preview 44.7%, GPT-5.4 xhigh 41.6%, GPT-5.3 Codex xhigh 39.9% per <a href="https://artificialanalysis.ai/evaluations/humanitys-last-exam" target="_blank" rel="noopener">Artificial Analysis</a>. That is the range where Diamond was in 2024. HLE is the new scaling curve.</p>
+<p>CritPt is another candidate: 71 unpublished physics problems from 50+ physicists, still at 30% for even the best frontier model (GPT-5.4 Pro xhigh), base-model average 4%. CritPt discriminates where Diamond no longer can. GDPval-AA moves the framing off multiple choice entirely, using blind pairwise comparison of long-form outputs judged by GDP-sector experts and scored as Bradley-Terry ELO.</p>
+<p>The prediction for 2027: GPQA Diamond will still appear on launch slides (no serious model launch currently omits it) but its role will have moved from primary capability signal to component weight inside a composite index. That is the direction AA v4.0 already pointed in January 2026 when it dropped MMLU-Pro and AIME 2025 (both saturated) and kept Diamond at 6.25% of the total composite, well under the 12.5% weight on HLE. Diamond is already treated as a component, not a standalone.</p>
+<h2 id="how-to-actually-use-diamond-when-shopping-models">How to actually use Diamond when shopping models</h2>
+<p>A practical reading for model selection:</p>
+<ul>
+<li>Below 60%: not a frontier model for science reasoning. Excludes most open-weight models under about 100B parameters.</li>
+<li>80-90%: strong modern frontier. Bracket currently includes Grok 4, Claude Opus 4.6, and several open-weights like GLM-5.1.</li>
+<li>94+: top bracket of closed-frontier capability. The exact position within that bracket (which lab reports 94.1 vs 94.3 vs 94.6) is not meaningful for workload decisions.</li>
+</ul>
+<p>Do not let a single-point GPQA Diamond headline drive model selection. A one-question difference on a 198-question benchmark is not a capability gap. The labs that know this best have already moved to component decomposition inside composite scores.</p>
+<p>For the broader April 2026 frontier model context, see <a href="/claude-mythos-vs-gpt-5-4-cyber-anthropic-openai-cybersecurity-split/">the comparison of Claude Mythos Preview, GPT-5.4-Cyber, and the Anthropic-OpenAI cybersecurity split</a>, <a href="/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/">the Gemini 3.1 Pro benchmark breakdown covering GPQA, HLE, LMSys, and FrontierMath</a>, and <a href="/artificial-analysis-intelligence-index-april-2026-explained/">the decomposed Artificial Analysis Intelligence Index that uses GPQA Diamond as a 6.25% weighted component</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>What does GPQA stand for?</strong></p>
+<p>GPQA stands for Graduate-level Google-Proof Q&amp;A. The &quot;Google-Proof&quot; part is the key design claim: the questions were filtered so that highly skilled non-experts with 30+ minutes of unrestricted web access still only reached 34% accuracy on the Main 448-question set. If you can solve the questions with Google, they&#39;re not in the benchmark.</p>
+<p><strong>How is GPQA Diamond different from GPQA Main?</strong></p>
+<p>GPQA Diamond is a 198-question subset of the 448-question Main set. To make Diamond, a question needs both expert annotators to agree on the answer and at most one of three non-experts with web access to solve it, a stricter filter than Main (which requires only one of two experts to agree and at most two of three non-experts to solve). Diamond is used for frontier model evaluation because its questions have the highest signal-to-noise ratio. Main is noisier and has more questions with ambiguous answer keys.</p>
+<p><strong>What is the human PhD expert baseline on GPQA Diamond?</strong></p>
+<p>The original 2023 paper by Rein et al. reports 65% PhD expert accuracy, or 74% when discounting clear mistakes experts identified in retrospect. OpenAI&#39;s September 2024 o1 announcement re-benchmarked with its own PhD-level expert pool and measured 69.7%. Both numbers are valid. The gap reflects different recruit pools and methodology, not a change in human capability.</p>
+<p><strong>Which model has the highest GPQA Diamond score in April 2026?</strong></p>
+<p>As of April 2026, Claude Mythos Preview is the most widely reported highest scorer at 94.6%, though that number appears only in secondary aggregator coverage (llm-stats, wandb) and not in Anthropic&#39;s primary red-team paper. Gemini 3.1 Pro&#39;s official Google DeepMind model card lists 94.3%. Claude Opus 4.7&#39;s April 16, 2026 Anthropic launch lists 94.2%. On Artificial Analysis&#39;s own independent evaluation, Gemini 3.1 Pro Preview leads at 94.1%. The top four scores span 0.5 percentage points, roughly one question on a 198-question test, so treating this as a real ranking is a mistake. The models are statistically indistinguishable at this benchmark.</p>
+<p><strong>Is GPQA Diamond still a useful benchmark in 2026?</strong></p>
+<p>Partially. GPQA Diamond remains useful as a capability floor: any model that scores under 80% is not a top-tier frontier model for scientific reasoning. But the discriminative power at the top of the range has collapsed. With top models clustered within 1-2 percentage points of each other, the benchmark can no longer cleanly rank the frontier. That&#39;s why Artificial Analysis&#39;s Intelligence Index v4.0 weights Diamond at only 6.25% and pairs it with Humanity&#39;s Last Exam (12.5% weight) and CritPt (6.25% weight), where scores are still in the 25-45% range and the spread between models is actually readable.</p>
+<p><strong>Why does Claude Mythos Preview not appear on Artificial Analysis&#39;s GPQA Diamond leaderboard?</strong></p>
+<p>Claude Mythos Preview is a gated research preview, announced April 7, 2026, available only through Project Glasswing partnerships for defensive cybersecurity use cases. Artificial Analysis only evaluates publicly accessible models. Mythos&#39;s 94.6% GPQA Diamond score that shows up in aggregator coverage is secondary reporting, likely traced back to Anthropic&#39;s preview partner materials or the model&#39;s system card, not a published number in Anthropic&#39;s primary April 7 red-team paper at red.anthropic.com. That paper focuses on cybersecurity capabilities and notes that Mythos &quot;mostly saturates&quot; standard benchmarks without reproducing specific figures.</p>
+<p><strong>What benchmark comes after GPQA Diamond?</strong></p>
+<p>Humanity&#39;s Last Exam is the most direct successor, a broader, harder benchmark with 2,500 expert-vetted questions across many more fields. Top models currently sit in the low 40s on HLE, which is where Diamond was in 2024. CritPt (71 unpublished physics problems, top frontier model at 30%) and GDPval-AA (blind pairwise ELO on long-form outputs) fill the space where Diamond no longer discriminates. Expect GPQA Diamond to persist on launch slides through 2027 as a component signal, but its standalone days are ending.</p>
+<p><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026","description":"Frontier AI models score above 94% on GPQA Diamond while PhD experts score 65%. What the 198-question graduate-science benchmark measures, how the top four models of April 2026 (Mythos Preview, Gemini 3.1 Pro, Opus 4.7, GPT-5.4) compare, why no single leaderboard is canonical, and what's replacing Diamond as saturation sets in.","image":["https://smartchunks.com/wp-content/uploads/2026/04/07-gpqa-diamond.webp","https://smartchunks.com/wp-content/uploads/2026/04/07-gpqa-saturation-curve.webp"],"datePublished":"2026-04-19T17:50:27.564Z","dateModified":"2026-04-19T17:50:27.574Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","AI Benchmarks","Large Language Models","Content Automation","AI Tools","Editorial"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/gpqa-diamond-score-explained-ai-benchmark-2026/"}}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does GPQA stand for?","acceptedAnswer":{"@type":"Answer","text":"GPQA stands for Graduate-level Google-Proof Q&A. The \"Google-Proof\" part is the key design claim: the questions were filtered so that highly skilled non-experts with 30+ minutes of unrestricted web access still only reached 34% accuracy on the Main 448-question set. If you can solve the questions with Google, they're not in the benchmark."}},{"@type":"Question","name":"How is GPQA Diamond different from GPQA Main?","acceptedAnswer":{"@type":"Answer","text":"GPQA Diamond is a 198-question subset of the 448-question Main set. To make Diamond, a question needs both expert annotators to agree on the answer and at most one of three non-experts with web access to solve it, a stricter filter than Main (which requires only one of two experts to agree and at most two of three non-experts to solve). Diamond is used for frontier model evaluation because its questions have the highest signal-to-noise ratio. Main is noisier and has more questions with ambiguous answer keys."}},{"@type":"Question","name":"What is the human PhD expert baseline on GPQA Diamond?","acceptedAnswer":{"@type":"Answer","text":"The original 2023 paper by Rein et al. reports 65% PhD expert accuracy, or 74% when discounting clear mistakes experts identified in retrospect. OpenAI's September 2024 o1 announcement re-benchmarked with its own PhD-level expert pool and measured 69.7%. Both numbers are valid. The gap reflects different recruit pools and methodology, not a change in human capability."}},{"@type":"Question","name":"Which model has the highest GPQA Diamond score in April 2026?","acceptedAnswer":{"@type":"Answer","text":"As of April 2026, Claude Mythos Preview is the most widely reported highest scorer at 94.6%, though that number appears only in secondary aggregator coverage (llm-stats, wandb) and not in Anthropic's primary red-team paper. Gemini 3.1 Pro's official Google DeepMind model card lists 94.3%. Claude Opus 4.7's April 16, 2026 Anthropic launch lists 94.2%. On Artificial Analysis's own independent evaluation, Gemini 3.1 Pro Preview leads at 94.1%. The top four scores span 0.5 percentage points, roughly one question on a 198-question test, so treating this as a real ranking is a mistake. The models are statistically indistinguishable at this benchmark."}},{"@type":"Question","name":"Is GPQA Diamond still a useful benchmark in 2026?","acceptedAnswer":{"@type":"Answer","text":"Partially. GPQA Diamond remains useful as a capability floor: any model that scores under 80% is not a top-tier frontier model for scientific reasoning. But the discriminative power at the top of the range has collapsed. With top models clustered within 1-2 percentage points of each other, the benchmark can no longer cleanly rank the frontier. That's why Artificial Analysis's Intelligence Index v4.0 weights Diamond at only 6.25% and pairs it with Humanity's Last Exam (12.5% weight) and CritPt (6.25% weight), where scores are still in the 25-45% range and the spread between models is actually readable."}},{"@type":"Question","name":"Why does Claude Mythos Preview not appear on Artificial Analysis's GPQA Diamond leaderboard?","acceptedAnswer":{"@type":"Answer","text":"Claude Mythos Preview is a gated research preview, announced April 7, 2026, available only through Project Glasswing partnerships for defensive cybersecurity use cases. Artificial Analysis only evaluates publicly accessible models. Mythos's 94.6% GPQA Diamond score that shows up in aggregator coverage is secondary reporting, likely traced back to Anthropic's preview partner materials or the model's system card, not a published number in Anthropic's primary April 7 red-team paper at red.anthropic.com. That paper focuses on cybersecurity capabilities and notes that Mythos \"mostly saturates\" standard benchmarks without reproducing specific figures."}},{"@type":"Question","name":"What benchmark comes after GPQA Diamond?","acceptedAnswer":{"@type":"Answer","text":"Humanity's Last Exam is the most direct successor, a broader, harder benchmark with 2,500 expert-vetted questions across many more fields. Top models currently sit in the low 40s on HLE, which is where Diamond was in 2024. CritPt (71 unpublished physics problems, top frontier model at 30%) and GDPval-AA (blind pairwise ELO on long-form outputs) fill the space where Diamond no longer discriminates. Expect GPQA Diamond to persist on launch slides through 2027 as a component signal, but its standalone days are ending."}}]}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://smartchunks.com/category/analysis/"},{"@type":"ListItem","position":3,"name":"GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Ai Benchmarks</span><span>Claude Mythos</span><span>Claude Opus 4 7</span><span>Frontier Ai</span><span>Gemini 3 1 Pro</span><span>Gpqa Diamond</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/"><div class="poster__img"><img src="/posters/51314.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 18, 2026</span><span>15 min read</span></div><h3 class="poster__title">Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath</h3></a><a class="poster" href="/claude-mythos-preview-parameters-benchmarks-explained/"><div class="poster__img"><img src="/posters/51299.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 17, 2026</span><span>15 min read</span></div><h3 class="poster__title">Claude Mythos Preview: What Anthropic Has (and Hasn’t) Said About Its Most Powerful Model</h3></a><a class="poster" href="/how-to-read-ai-benchmark-without-being-fooled/"><div class="poster__img"><img src="/posters/51474.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 27, 2026</span><span>23 min read</span></div><h3 class="poster__title">How to Read an AI Benchmark Without Being Fooled</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLaDA-Image Released With Fully Open Training Recipes And A Fast Distilled Turbo Variant | Smart Chunks</title>
+<meta name="description" content="LLaDA-Image ships open weights, training code, and recipes for a 6B image generator, plus a fast Turbo variant, claiming open-source SOTA on Qwen-Image-Bench.">
+<link rel="canonical" href="https://smartchunks.com/llada-image-open-training-recipes-turbo-variant/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLaDA-Image Released With Fully Open Training Recipes And A Fast Distilled Turbo Variant | Smart Chunks">
+<meta property="og:description" content="LLaDA-Image ships open weights, training code, and recipes for a 6B image generator, plus a fast Turbo variant, claiming open-source SOTA on Qwen-Image-Bench.">
+<meta property="og:url" content="https://smartchunks.com/llada-image-open-training-recipes-turbo-variant/">
+<meta property="og:image" content="https://smartchunks.com/posters/52251.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LLaDA-Image Released with Fully Open Training Recipes and a Fast Distilled Turbo Variant", "description": "LLaDA-Image ships open weights, training code, and recipes for a 6B image generator, plus a fast Turbo variant, claiming open-source SOTA on Qwen-Image-Bench.", "datePublished": "2026-09-05T09:04:39", "dateModified": "2026-09-05T09:04:39", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52251.jpg"], "mainEntityOfPage": "https://smartchunks.com/llada-image-open-training-recipes-turbo-variant/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "LLaDA-Image Released with Fully Open Training Recipes and a Fast Distilled Turbo Variant", "item": "https://smartchunks.com/llada-image-open-training-recipes-turbo-variant/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">LLaDA-Image Released with Fully Open Training Recipes and a Fast Distilled Turbo Variant</h1>
+      <p class="art-dek">LLaDA-Image lands as a fully open 6B Diffusion Transformer for image generation and editing, complete with training code, recipes, and a distilled Turbo variant that draws images in 2 to 4 steps while claiming open-source state-of-the-art scores on Qwen-Image-Bench.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-09-05T09:04:39">Sep 5, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fllada-image-open-training-recipes-turbo-variant%2F&amp;text=LLaDA-Image%20Released%20with%20Fully%20Open%20Training%20Recipes%20and%20a%20Fast%20Distilled%20Turbo%20Variant" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fllada-image-open-training-recipes-turbo-variant%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52251.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#inside-the-llada-image-release">Inside the LLaDA-Image Release</a></li><li><a href="#what-this-means">What This Means</a></li><li><a href="#why-open-training-recipes-still-matter">Why Open Training Recipes Still Matter</a></li><li><a href="#signs-to-watch-from-here">Signs to Watch From Here</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>Researchers released LLaDA-Image, a 6B parameter Diffusion Transformer built from scratch and paired with the LLaDA2.0-Mini language backbone for image generation and editing.</li>
+<li>The team also shipped LLaDA-Image-Turbo, a distilled sibling that renders images in just 2 to 4 sampling steps instead of the usual dozens.</li>
+<li>On Qwen-Image-Bench, LLaDA-Image posted scores of 53.53 on the English track and 53.38 on the Chinese track, claimed as new open-source state-of-the-art marks on both.</li>
+<li>Unlike most flagship image generators, this release ships with full weights, training code, and detailed recipes, not just a paper and a demo.</li>
+</ul>
+<h2 id="inside-the-llada-image-release">Inside the LLaDA-Image Release</h2>
+<p>LLaDA-Image is not a bolt-on feature. It&#8217;s a from-scratch 6B parameter Diffusion Transformer, wired to a frozen vision-language understanding module that runs on the LLaDA2.0-Mini diffusion language model backbone. That pairing does two jobs at once: one half understands what&#8217;s in an image or a prompt, the other half draws it.</p>
+<p>Training relied on parameter-free RMSNorm and the Muon optimizer, choices the researchers credit for stabilizing a model this size. And then there&#8217;s the fast version. LLaDA-Image-Turbo is a distilled variant of the full model, tuned to generate images in just 2 to 4 sampling steps rather than the 20, 50, or more steps typical diffusion models chew through.</p>
+<p>The headline number is the benchmark. On Qwen-Image-Bench, a test that scores both generation and editing quality, LLaDA-Image hit 53.53 on the English track and 53.38 on the Chinese track. The team calls that a new state-of-the-art among open-source models on both tracks, which is a specific, checkable claim rather than a vague &#8220;beats everything&#8221; boast.</p>
+<p>Then there&#8217;s the release itself, which honestly might matter more than the score. The authors published model weights, training code, and what they describe as detailed recipes. Their own words: &#8220;To support further research on capable and efficient generative models, we release our model weights, training code, and detailed recipes.&#8221; No asterisk, no &#8220;coming soon.&#8221;</p>
+<h2 id="what-this-means">What This Means</h2>
+<p>Most image generation research over the past couple of years has followed a familiar pattern: a lab trains a model on data nobody outside the building ever sees, publishes a paper heavy on benchmark charts, then ships an API or a locked checkpoint. You get the output. You never get the recipe. LLaDA-Image breaks that pattern by publishing the actual training code and the specific choices, parameter-free RMSNorm and Muon, that let a 6B model train stably.</p>
+<p>Think of it like the difference between buying a finished cake and getting the baker&#8217;s actual recipe card, including which oven temperature they used and why the butter had to be room temperature first. A locked model release hands you the cake. LLaDA-Image hands you the recipe card, the oven settings, and the receipt for the flour.</p>
+<p>That distinction matters more once you look at the Turbo variant. Distilling a diffusion model down to 2 to 4 sampling steps without wrecking image quality is a genuinely hard engineering problem, and doing it in the open means other labs can inspect exactly how the distillation was done instead of guessing from a demo reel. If the claimed Qwen-Image-Bench scores hold up under independent testing, that&#8217;s a different kind of accountability than a marketing blog post offers.</p>
+<p>I&#8217;ve watched enough &#8220;open&#8221; model releases turn out to mean open weights and closed everything else that a full recipe drop like this earns a raised eyebrow of respect rather than a shrug. Is a benchmark score from the same team that built the model proof of anything on its own? Not really, not until outside labs run it themselves. But publishing everything needed to attempt that verification is a meaningfully different move than most state-of-the-art announcements make, and the real test isn&#8217;t the paper, it&#8217;s whether someone outside the original team can rerun the training and land near the same numbers within a few weeks.</p>
+<h2 id="why-open-training-recipes-still-matter">Why Open Training Recipes Still Matter</h2>
+<p>Most state-of-the-art image generators today run through the same closed loop: proprietary training data, proprietary pipelines, and a paper that describes results without exposing the process behind them. That&#8217;s true of the biggest names in the space, and it&#8217;s a real problem for anyone trying to build on top of the work rather than just consume it through an API.</p>
+<p>Why should that matter to anyone who isn&#8217;t training image models for a living? Because reproducibility isn&#8217;t a nice-to-have in machine learning research, it&#8217;s the scientific method applied to code. When a lab claims a benchmark score but withholds the training recipe, other researchers are left reverse-engineering guesses from a paper&#8217;s ablation tables. That slows the whole field down, and it quietly concentrates capability in whichever handful of companies can afford to run pipelines nobody else can see.</p>
+<p>LLaDA-Image&#8217;s approach, full weights plus code plus recipes, sits closer to how open-source software has always worked than how frontier AI research usually behaves. Whether other labs building image generators follow the same playbook, or keep their pipelines locked, will say a lot about which direction this corner of AI research is actually heading.</p>
+<h2 id="signs-to-watch-from-here">Signs to Watch From Here</h2>
+<p>Three things are worth tracking as LLaDA-Image moves from paper to public testing. First, whether independent teams can actually reproduce the 53.53 and 53.38 Qwen-Image-Bench scores using the released weights and code, since a benchmark claim only means something once someone outside the original authors checks it.</p>
+<p>Second, keep an eye on how LLaDA-Image-Turbo performs once people outside the lab start stress-testing image quality at 2 to 4 steps, because distillation that looks great on curated examples doesn&#8217;t always hold up against messier, real-world prompts.</p>
+<p>Third, watch whether other open-source image generation projects start adopting the same combination of parameter-free RMSNorm and the Muon optimizer, or whether this turns out to be a one-off choice specific to LLaDA-Image&#8217;s architecture. If either the reproduction attempts or the copycat architecture choices show up within the next few months, that&#8217;s a decent signal this release actually changed how people build these models rather than just adding another line to a benchmark leaderboard.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What stood out to me isn&#039;t the 53.53 benchmark score, it&#039;s that the team published the recipe alongside it. I&#039;ve seen plenty of releases labeled open that hand you weights and nothing else, leaving everyone to guess how they actually got there. My prediction: the real test happens over the next few months, once outside teams try to reproduce those numbers. If they can&#039;t, this becomes just another paper on a pile. If they can, it&#039;s a template other labs should be copying.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_LLaDA-Image"></span>What is LLaDA-Image?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">LLaDA-Image is an open, 6B parameter Diffusion Transformer for image generation and editing, paired with a frozen vision-language module built on the LLaDA2.0-Mini diffusion language model backbone. The researchers released the full model weights, training code, and detailed training recipes alongside the paper.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_LLaDA-Image-Turbo"></span>What is LLaDA-Image-Turbo?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">LLaDA-Image-Turbo is a distilled version of LLaDA-Image built for speed. It generates images in just 2 to 4 sampling steps instead of the dozens of steps typical diffusion models require, using distillation rather than a separate architecture.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_does_LLaDA-Image_perform_on_benchmarks"></span>How does LLaDA-Image perform on benchmarks?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">On Qwen-Image-Bench, LLaDA-Image scored 53.53 on the English track and 53.38 on the Chinese track, which the researchers describe as a new state-of-the-art among open-source models on both tracks.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Why_does_the_fully_open_release_matter"></span>Why does the fully open release matter?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Most competitive image generators keep their training data, pipelines, and code closed, forcing outside researchers to reverse-engineer results from a paper alone. LLaDA-Image ships weights, code, and recipes together, letting other teams inspect, reproduce, or build directly on the work.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://huggingface.co/papers/2609.03796" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[TITLE_LENGTH:88] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/zgcm-1-open-7b-foundation-model-efficient-math-agentic-search/"><div class="poster__img"><img src="/posters/52265.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 15, 2026</span><span>6 min read</span></div><h3 class="poster__title">ZGCM-1: The Fully Open 7B Model Betting Efficiency Beats Scale</h3></a><a class="poster" href="/rapid-mlx-open-source-apple-silicon-inference-server/"><div class="poster__img"><img src="/posters/52315.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Oct 11, 2026</span><span>6 min read</span></div><h3 class="poster__title">Rapid-MLX Brings Fast OpenAI and Anthropic APIs to Apple Silicon</h3></a><a class="poster" href="/hyperworld-hypergraph-state-serialization-textual-world-models/"><div class="poster__img"><img src="/posters/52245.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 2, 2026</span><span>6 min read</span></div><h3 class="poster__title">HyperWorld Shows Hypergraph Formatting Boosts Textual World Models</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

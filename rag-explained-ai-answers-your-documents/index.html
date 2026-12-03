@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG Explained: How AI Searches Your Files Before It Answers</title>
+<meta name="description" content="RAG explained in plain English: how AI finds the right page in your documents, why answers still go wrong, and the five questions to ask before you buy.">
+<link rel="canonical" href="https://smartchunks.com/rag-explained-ai-answers-your-documents/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RAG Explained: How AI Searches Your Files Before It Answers">
+<meta property="og:description" content="RAG explained in plain English: how AI finds the right page in your documents, why answers still go wrong, and the five questions to ask before you buy.">
+<meta property="og:url" content="https://smartchunks.com/rag-explained-ai-answers-your-documents/">
+<meta property="og:image" content="https://smartchunks.com/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Your Docs Chatbot Cited the Handbook and Still Got It Wrong", "description": "RAG explained in plain English: how AI finds the right page in your documents, why answers still go wrong, and the five questions to ask before you buy.", "datePublished": "2026-10-23T07:00:11", "dateModified": "2026-10-23T07:00:11", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp"], "mainEntityOfPage": "https://smartchunks.com/rag-explained-ai-answers-your-documents/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Your Docs Chatbot Cited the Handbook and Still Got It Wrong", "item": "https://smartchunks.com/rag-explained-ai-answers-your-documents/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">Your Docs Chatbot Cited the Handbook and Still Got It Wrong</h1>
+      <p class="art-dek">Your AI chatbot doesn’t memorize your files. It searches them on every question and writes from whatever it found. Here is how that works, and where it breaks.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-10-23T07:00:11">Oct 23, 2026</time><span>12 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Frag-explained-ai-answers-your-documents%2F&amp;text=Your%20Docs%20Chatbot%20Cited%20the%20Handbook%20and%20Still%20Got%20It%20Wrong" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Frag-explained-ai-answers-your-documents%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#rag-explained-as-an-open-book-exam">RAG explained as an open-book exam</a></li><li><a href="#why-not-just-give-the-ai-all-your-files">Why not just give the AI all your files?</a></li><li><a href="#before-anyone-asks-a-question-chopping-documents-into-chunks">Before anyone asks a question: chopping documents into chunks</a></li><li><a href="#how-does-rag-search-for-meaning-not-just-words">How does RAG search for meaning, not just words?</a></li><li><a href="#what-the-model-actually-sees">What the model actually sees</a></li><li><a href="#where-rag-answers-go-wrong-and-how-to-tell-which-half-failed">Where RAG answers go wrong, and how to tell which half failed</a></li><li><a href="#citations-are-what-make-rag-trustworthy">Citations are what make RAG trustworthy</a></li><li><a href="#five-questions-to-ask-before-you-buy-or-build-a-docs-chatbot">Five questions to ask before you buy or build a docs chatbot</a></li><li><a href="#when-rag-is-the-wrong-tool">When RAG is the wrong tool</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Consider a typical failure. An employee asks the company&#8217;s AI chatbot a simple question with one right answer sitting in the handbook: how much parental leave she gets. It answers instantly, cites the handbook, and gets it wrong. It quoted last year&#8217;s policy, which still sits in the shared drive next to the new one. The AI model did nothing wrong. The search step failed.</p>
+<p>That search step is the core of retrieval-augmented generation, or RAG. Here is RAG explained in one line: the AI doesn&#8217;t learn your documents. It looks things up in them every time you ask, then writes an answer from the handful of passages it found. Once you understand that, you understand why docs chatbots are brilliant on some questions and confidently wrong on others.</p>
+<h2 id="rag-explained-as-an-open-book-exam">RAG explained as an open-book exam</h2>
+<p>A large language model learns from a huge pile of public text, up to a training cutoff. It has never seen your refund policy, your onboarding wiki or the PDF contract you signed in March. Ask it about them and it has two options: admit it doesn&#8217;t know, or guess. Guessing sounds fluent, which is the dangerous part.</p>
+<p>There are two broad ways to close that gap. You can change the model itself by training it further on your material. Or you can leave the model alone and hand it the relevant pages at the moment it answers. RAG is the second approach.</p>
+<p>Think of it as an open-book exam. The student is clever and writes well but has never read your binder. Before each question, an assistant flips through the binder, finds the three or four most relevant pages and places them on the desk. The student answers from those pages.</p>
+<p>The three letters map onto that picture:</p>
+<ul>
+<li><strong>Retrieval:</strong> search your documents for passages related to the question.</li>
+<li><strong>Augmented:</strong> add those passages to the request sent to the model.</li>
+<li><strong>Generation:</strong> the model writes an answer based on them.</li>
+</ul>
+<p>The term comes from a <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">2020 research paper led by Patrick Lewis</a> and a team at Facebook AI Research, with collaborators at University College London and New York University. Almost every &#8220;chat with your documents&#8221; product since then, from customer-support bots to internal knowledge assistants, runs some version of this loop.</p>
+<figure class="sc-diagram"><svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RAG flow: documents are chunked and indexed, a question triggers a search, the top chunks join the question in a prompt, the model writes an answer with sources" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F3A5F"/></marker></defs>
+<rect width="1200" height="675" fill="#FFFFFF"/>
+<rect x="60" y="120" width="320" height="150" rx="16" fill="#EEF2F7" stroke="#1F3A5F" stroke-width="3"/>
+<text x="220" y="185" text-anchor="middle" font-size="30" fill="#1F3A5F" font-weight="600">Your documents</text>
+<text x="220" y="223" text-anchor="middle" font-size="26" fill="#1F3A5F">(PDFs, docs, wiki)</text>
+<rect x="440" y="120" width="320" height="150" rx="16" fill="#EEF2F7" stroke="#1F3A5F" stroke-width="3"/>
+<text x="600" y="185" text-anchor="middle" font-size="30" fill="#1F3A5F" font-weight="600">Split into chunks</text>
+<text x="600" y="223" text-anchor="middle" font-size="30" fill="#1F3A5F">and indexed</text>
+<rect x="820" y="120" width="320" height="150" rx="16" fill="#FFF4E0" stroke="#B5651D" stroke-width="3"/>
+<text x="980" y="167" text-anchor="middle" font-size="30" fill="#7A3E0C" font-weight="600">Question arrives,</text>
+<text x="980" y="205" text-anchor="middle" font-size="30" fill="#7A3E0C">search picks</text>
+<text x="980" y="243" text-anchor="middle" font-size="30" fill="#7A3E0C">top chunks</text>
+<rect x="820" y="405" width="320" height="150" rx="16" fill="#FFF4E0" stroke="#B5651D" stroke-width="3"/>
+<text x="980" y="470" text-anchor="middle" font-size="30" fill="#7A3E0C" font-weight="600">Question + chunks</text>
+<text x="980" y="508" text-anchor="middle" font-size="28" fill="#7A3E0C">go into one prompt</text>
+<rect x="440" y="405" width="320" height="150" rx="16" fill="#EEF2F7" stroke="#1F3A5F" stroke-width="3"/>
+<text x="600" y="470" text-anchor="middle" font-size="30" fill="#1F3A5F" font-weight="600">Model writes</text>
+<text x="600" y="508" text-anchor="middle" font-size="28" fill="#1F3A5F">from those chunks</text>
+<rect x="60" y="405" width="320" height="150" rx="16" fill="#E6F4EA" stroke="#2E7D4F" stroke-width="3"/>
+<text x="220" y="470" text-anchor="middle" font-size="30" fill="#1E5A37" font-weight="600">Answer, with</text>
+<text x="220" y="508" text-anchor="middle" font-size="30" fill="#1E5A37">source links</text>
+<line x1="385" y1="195" x2="432" y2="195" stroke="#1F3A5F" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="765" y1="195" x2="812" y2="195" stroke="#1F3A5F" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="980" y1="275" x2="980" y2="397" stroke="#1F3A5F" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="815" y1="480" x2="768" y2="480" stroke="#1F3A5F" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="435" y1="480" x2="388" y2="480" stroke="#1F3A5F" stroke-width="4" marker-end="url(#arr)"/>
+</svg><figcaption>The top row happens once, ahead of time. The orange steps and everything after them happen on every single question. The model only ever sees what the search hands it.</figcaption></figure>
+<h2 id="why-not-just-give-the-ai-all-your-files">Why not just give the AI all your files?</h2>
+<p>It is the obvious question, and there are real alternatives. Each one wins somewhere.</p>
+<h3><span class="ez-toc-section" id="Training_the_model_on_your_documents"></span>Training the model on your documents<span class="ez-toc-section-end"></span></h3>
+<p>Fine-tuning means running extra training on a model using your own material. It works well for teaching a style, a format or a specialized vocabulary. It works poorly for facts. The model absorbs your documents the way you absorb a book you skimmed once: roughly, with gaps, and with no way to point to the page. Every time a policy changes, you would need to train again. And when a fine-tuned model is wrong, it is wrong with the same confidence as when it is right.</p>
+<h3><span class="ez-toc-section" id="Pasting_everything_into_one_giant_prompt"></span>Pasting everything into one giant prompt<span class="ez-toc-section-end"></span></h3>
+<p>Context windows have grown enormously. Some models now accept around a million tokens in a single request, as with <a href="/naiveai-naive-n0-5-flash-309b-open-weight-model/">NaiveAI&#8217;s open-weight model with a native 1M-token context</a> and Anthropic&#8217;s current Claude models. A token is a chunk of text a bit shorter than a word; OpenAI&#8217;s rule of thumb is roughly 75 English words per 100 tokens, or about 750 words per 1,000.</p>
+<p>So why not dump the whole handbook in? Run the numbers with a hypothetical setup. Say your company knowledge base is 1,000 pages at about 500 words a page. That is 500,000 words, or roughly 670,000 tokens. Now say your model charges $2 per million input tokens. Every single question costs about $1.33 just to send the documents. At 2,000 questions a month, that is about $2,670, mostly spent re-sending the same pages over and over.</p>
+<p>With RAG, each question sends the question plus maybe five short passages, say 4,000 tokens. Same hypothetical price: less than a cent per question.</p>
+<p>Cost is only half of it. Models also tend to pay less attention to information buried in the middle of very long inputs, a pattern a 2023 Stanford-led study named &#8220;lost in the middle.&#8221; A short, focused prompt gives the model less to get distracted by.</p>
+<p>Long context still wins in one common case: a single document. If you want to question one 60-page contract, paste the contract. No search system needed, and nothing can be missed.</p>
+<h3><span class="ez-toc-section" id="RAG_look_it_up_each_time"></span>RAG: look it up each time<span class="ez-toc-section-end"></span></h3>
+<p>RAG trades those problems for a new one. The answer can only be as good as the search. If the right passage isn&#8217;t retrieved, the model cannot use it. That single fact explains most of what follows.</p>
+<h2 id="before-anyone-asks-a-question-chopping-documents-into-chunks">Before anyone asks a question: chopping documents into chunks</h2>
+<p>The work starts long before the first question. Your documents go through a preparation step, often called ingestion:</p>
+<ol>
+<li>Text is extracted from each file.</li>
+<li>That text is split into chunks, usually a few paragraphs each.</li>
+<li>Each chunk is labeled and stored in a searchable index.</li>
+</ol>
+<p>Step one sounds trivial and isn&#8217;t. A clean Word document extracts fine. A scanned PDF is just a picture of text until something reads it. Tables are worse: a pricing table can come out as a jumble of numbers with the column headers detached. If the extraction garbles a page, the chatbot inherits garbage it will quote with a straight face. Document parsing is a whole problem of its own, which is why benchmarks like <a href="/parsebench-document-parsing-benchmark-ai-agents/">ParseBench, which tests whether your PDF parser is lying to your AI agent</a>, exist at all.</p>
+<p>Step two involves a real trade-off. Imagine a handbook paragraph that states a rule, followed by a sentence: &#8220;This does not apply to contractors.&#8221; If the chunk boundary falls between them, the search can retrieve the rule without the exception. The model then gives a contractor the wrong answer, and nobody can tell why from the outside.</p>
+<p>Make chunks too small and they lose their context like that. Make them too large and each chunk covers several topics, so it matches many questions loosely and none precisely. Most systems split at a few hundred words, overlap neighboring chunks slightly so sentences at the edges appear in both, and try to respect headings rather than cutting mid-section.</p>
+<p>Step three is where good systems quietly earn their keep. Each chunk gets labels: document title, section, date, maybe department or access level. Those labels let the system do things plain text search can&#8217;t, such as &#8220;only search policies marked current&#8221; or &#8220;never show this chunk to people outside finance.&#8221; Remember the parental-leave bot from the top of this article? A date label and one filter would have saved it.</p>
+<h2 id="how-does-rag-search-for-meaning-not-just-words">How does RAG search for meaning, not just words?</h2>
+<p>Old-school search matches words. Type &#8220;parental leave&#8221; and you find pages containing &#8220;parental leave.&#8221; The employee from our opening, though, typed &#8220;how much time off do I get after my baby is born?&#8221; Not one important word overlaps with the handbook&#8217;s heading.</p>
+<p>Most RAG systems solve this with embeddings. An embedding model turns any piece of text into a long list of numbers. You can think of those numbers as coordinates on an enormous map of meaning. Texts about similar things land near each other on the map, even when they share no words. &#8220;Time off after my baby is born&#8221; and &#8220;parental leave entitlement&#8221; end up as neighbors. &#8220;Parking permit renewal&#8221; ends up somewhere else entirely.</p>
+<p>When a question arrives, it gets turned into coordinates too. The system then grabs the chunks closest to it on the map, typically the top five or so. That is the &#8220;search picks top chunks&#8221; step in the diagram.</p>
+<p>Meaning-based search has a blind spot: exact strings. Product codes, error numbers, invoice IDs and people&#8217;s names don&#8217;t carry much &#8220;meaning&#8221; in the map sense. Ask about &#8220;error E-4021&#8221; and the closest chunks might be about other errors that sound similar. Plain keyword search would have found the exact match instantly.</p>
+<p>That is why many serious systems run both searches and merge the results, an approach usually called hybrid search. Some add a second pass, a reranker, which takes the top 20 or 30 candidates and reorders them by reading each one against the question more carefully. If a vendor&#8217;s search is meaning-only, test it with your product codes before you sign anything.</p>
+<h2 id="what-the-model-actually-sees">What the model actually sees</h2>
+<p>Here is the part most explanations skip. After retrieval, the system assembles a prompt and sends it to the model. A simplified version looks something like this:</p>
+<pre><code>You are the HR assistant for Acme Ltd. Answer using ONLY the
+sources below. If the sources do not contain the answer, say
+you don't know. Cite source numbers.
+
+[Source 1] Employee Handbook 2026, Section 4.2 (updated March 2026)
+Employees with 12 months' service receive 16 weeks of paid
+parental leave. This applies to all parents regardless of gender...
+
+[Source 2] Employee Handbook 2026, Section 4.3
+Requests for parental leave should be submitted to your manager
+at least eight weeks before the expected start date...
+
+[Source 3] Benefits FAQ (2025)
+...
+
+Question: How much time off do I get after my baby is born?</code></pre>
+<p>That is the whole world, as far as the model is concerned. It never saw the other 999 pages. It doesn&#8217;t know Source 3 is stale unless the label tells it. If the policy on adoptive parents lives in a chunk that wasn&#8217;t retrieved, it doesn&#8217;t exist for this answer.</p>
+<p>Notice the instructions at the top too. &#8220;Use only the sources&#8221; and &#8220;say you don&#8217;t know&#8221; are the main guardrails against the model filling gaps with general knowledge. They work most of the time, not all of the time. A model asked about leave in a UK company might still blend in what it knows about UK statutory leave, especially when the retrieved passages are vague.</p>
+<h2 id="where-rag-answers-go-wrong-and-how-to-tell-which-half-failed">Where RAG answers go wrong, and how to tell which half failed</h2>
+<p>Every bad RAG answer comes from one of two places: the search fetched the wrong material, or the model mishandled the right material. The fixes are completely different, so diagnosis matters.</p>
+<h3><span class="ez-toc-section" id="Search_failures"></span>Search failures<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>The right passage never surfaced.</strong> The wording didn&#8217;t match, the PDF didn&#8217;t parse, or the answer sat in a chunk ranked sixth when only five were sent.</li>
+<li><strong>An outdated version won.</strong> Old and new policies look almost identical on the meaning map. Without date labels or cleanup, the search has no reason to prefer the current one.</li>
+<li><strong>Half a rule came back.</strong> The chunking problem from earlier: rule retrieved, exception left behind.</li>
+<li><strong>The answer is spread across everything.</strong> &#8220;How many of our client contracts renew in January?&#8221; No single passage contains that. Answering requires reading every contract and counting. RAG pulls a few chunks, so the model counts the three contracts it was shown and reports a number that looks plausible and is wrong.</li>
+</ul>
+<h3><span class="ez-toc-section" id="Model_failures"></span>Model failures<span class="ez-toc-section-end"></span></h3>
+<ul>
+<li><strong>Blending in outside knowledge</strong> when the sources are thin, as in the UK leave example.</li>
+<li><strong>Misreading a table</strong> that survived extraction in a mangled form.</li>
+<li><strong>Answering anyway</strong> when it should have said the sources don&#8217;t cover the question.</li>
+</ul>
+<h3><span class="ez-toc-section" id="The_ten-second_diagnosis"></span>The ten-second diagnosis<span class="ez-toc-section-end"></span></h3>
+<p>Look at what was retrieved. Most decent tools can show you the passages behind an answer. If the correct passage isn&#8217;t among them, you have a search problem: fix the documents, the chunking, the labels or the search method. Swapping in a smarter model won&#8217;t help, because no model can quote a page it never received.</p>
+<p>If the correct passage is there and the answer is still wrong, you have a model or prompt problem. That is where a stronger model or tighter instructions pay off.</p>
+<p>Check search first. It fails silently, it is usually cheaper to fix, and teams tend to blame the model by default.</p>
+<h2 id="citations-are-what-make-rag-trustworthy">Citations are what make RAG trustworthy</h2>
+<p>The single biggest advantage RAG has over a plain chatbot is that it can show its sources. Each claim can link back to the passage it came from, so a reader can check the answer in seconds instead of trusting it.</p>
+<p>That changes how you should use these tools. For low-stakes questions, such as where the brand guidelines live, a quick glance is enough. For anything with consequences, such as legal terms, prices quoted to customers or medical or financial information, the citation is the actual product. The generated sentence is just a convenient summary of it.</p>
+<p>A docs chatbot that won&#8217;t show its sources is like a confident new hire who never brings notes to a meeting. They might be right. You have no fast way to know.</p>
+<h2 id="five-questions-to-ask-before-you-buy-or-build-a-docs-chatbot">Five questions to ask before you buy or build a docs chatbot</h2>
+<p>Every vendor demo uses clean documents and friendly questions. These five questions get past the demo.</p>
+<ol>
+<li><strong>What happens to old versions of a document?</strong> Look for automatic replacement on re-upload, date labels, or a way to mark documents as superseded. &#8220;You should delete them yourself&#8221; is an honest answer, but it is also a job someone now owns.</li>
+<li><strong>Can I see exactly which passages each answer used?</strong> Without this, you can&#8217;t run the ten-second diagnosis, and every failure turns into guesswork.</li>
+<li><strong>How does it handle scanned PDFs, tables and slide decks?</strong> Ask them to ingest your three ugliest files during the trial, not their samples.</li>
+<li><strong>Does retrieval respect permissions?</strong> If the salary spreadsheet is in the index, a sales rep&#8217;s innocent question can surface it. Access control must apply at the search step, before anything reaches the model.</li>
+<li><strong>Which model writes the answers, and can I change it?</strong> Models improve and prices drop. Being locked to one is a cost you&#8217;ll feel later. Our <a href="/ai-model-selection-framework-which-frontier-for-which-job/">framework for choosing which frontier model fits which job</a> applies here too. If documents can&#8217;t leave your servers, look at <a href="/open-source-vs-closed-source-ai-2026-gap-closed/">how far open-weight models have caught up with closed ones</a>, because a self-hosted model plus self-hosted search is a fully private RAG setup.</li>
+</ol>
+<p>Then run your own test. Write down 30 real questions your team actually asks, with the correct answers and the page each one lives on. Include a few with exact codes, a couple that need an exception clause, and one or two whose honest answer is &#8220;the documents don&#8217;t say.&#8221; Run them through every option you&#8217;re considering. That small homegrown test set will tell you more than any vendor&#8217;s accuracy claim, for the same reasons covered in <a href="/how-to-read-ai-benchmark-without-being-fooled/">how to read an AI benchmark without being fooled</a>: it matches your workload and nobody has trained on it.</p>
+<h2 id="when-rag-is-the-wrong-tool">When RAG is the wrong tool</h2>
+<p>RAG is a lookup machine. It fits best when the answer sits in one place, or a few places, that someone could point to. It struggles whenever answering means reading everything.</p>
+<ul>
+<li><strong>One or two documents?</strong> Paste them into a long-context model. Simpler, and nothing can be missed.</li>
+<li><strong>Want the AI to write in your house style?</strong> That is a prompting or fine-tuning job, not retrieval.</li>
+<li><strong>Counting, totaling or comparing across hundreds of records?</strong> Put the data in a spreadsheet or database and query it. Some tools combine this with an AI layer that writes the query for you, which is a different design from RAG.</li>
+<li><strong>Answers live in hundreds of documents that change often, and people need to check sources?</strong> This is exactly the job RAG was built for.</li>
+</ul>
+<p>One last decision rule, and it costs nothing. Before you pick any tool, open the folder you plan to feed it and delete everything superseded, duplicated or wrong. A search engine can only rank what you give it, and the parental-leave bot didn&#8217;t need a better model. It needed last year&#8217;s handbook gone. The cheapest RAG upgrade you will ever make is the delete key.</p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/prompt-caching-worked-example-ai-bill/"><div class="poster__img"><img src="/wp-content/uploads/2026/10/prompt-caching-worked-example-ai-bill.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Oct 21, 2026</span><span>12 min read</span></div><h3 class="poster__title">One Timestamp Turned a $422 Bot Bill Into $1,863</h3></a><a class="poster" href="/write-a-system-prompt-that-works/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/write-a-system-prompt-that-works.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 16, 2026</span><span>15 min read</span></div><h3 class="poster__title">‘You Are a Helpful Assistant’ Does Almost Nothing. Try This</h3></a><a class="poster" href="/ai-api-vs-subscription-free-tier/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-api-vs-subscription-free-tier.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 23, 2026</span><span>11 min read</span></div><h3 class="poster__title">The API Is Cheaper, Until Your Chat Gets Long</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-Tuning Vs RAG: Why Retrieval Wins For Your Facts</title>
+<meta name="description" content="Fine-tuning vs RAG vs prompting, decided: a 30-case test to diagnose the failure, what each fix costs, and why most projects should start with the prompt.">
+<link rel="canonical" href="https://smartchunks.com/fine-tuning-vs-rag-vs-prompting/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fine-Tuning Vs RAG: Why Retrieval Wins For Your Facts">
+<meta property="og:description" content="Fine-tuning vs RAG vs prompting, decided: a 30-case test to diagnose the failure, what each fix costs, and why most projects should start with the prompt.">
+<meta property="og:url" content="https://smartchunks.com/fine-tuning-vs-rag-vs-prompting/">
+<meta property="og:image" content="https://smartchunks.com/wp-content/uploads/2026/11/fine-tuning-vs-rag-vs-prompting.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Fine-Tuning Teaches Your Model to Sound Right, Not Be Right", "description": "Fine-tuning vs RAG vs prompting, decided: a 30-case test to diagnose the failure, what each fix costs, and why most projects should start with the prompt.", "datePublished": "2026-11-25T07:00:08", "dateModified": "2026-11-25T07:00:08", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/wp-content/uploads/2026/11/fine-tuning-vs-rag-vs-prompting.webp"], "mainEntityOfPage": "https://smartchunks.com/fine-tuning-vs-rag-vs-prompting/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "Fine-Tuning Teaches Your Model to Sound Right, Not Be Right", "item": "https://smartchunks.com/fine-tuning-vs-rag-vs-prompting/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">Fine-Tuning Teaches Your Model to Sound Right, Not Be Right</h1>
+      <p class="art-dek">Fine-tuning, RAG and prompting fix three different failures. Here’s how to work out which failure your project actually has, and what each fix costs once it’s in production.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-11-25T07:00:08">Nov 25, 2026</time><span>14 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ffine-tuning-vs-rag-vs-prompting%2F&amp;text=Fine-Tuning%20Teaches%20Your%20Model%20to%20Sound%20Right%2C%20Not%20Be%20Right" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ffine-tuning-vs-rag-vs-prompting%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/wp-content/uploads/2026/11/fine-tuning-vs-rag-vs-prompting.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#three-tools-three-different-failures">Three tools, three different failures</a></li><li><a href="#run-this-30-case-test-before-you-decide-anything">Run this 30-case test before you decide anything</a></li><li><a href="#is-the-model-confused-about-the-task-fix-the-prompt">Is the model confused about the task? Fix the prompt</a></li><li><a href="#is-it-missing-facts-thats-a-retrieval-problem">Is it missing facts? That’s a retrieval problem</a></li><li><a href="#is-the-behavior-right-only-some-of-the-time-now-fine-tuning-earns-a-look">Is the behavior right only some of the time? Now fine-tuning earns a look</a></li><li><a href="#fine-tuning-vs-rag-for-facts-why-training-in-knowledge-backfires">Fine-tuning vs RAG for facts: why training in knowledge backfires</a></li><li><a href="#the-cost-math-at-100000-requests-a-month">The cost math at 100,000 requests a month</a></li><li><a href="#most-production-systems-end-up-using-two">Most production systems end up using two</a></li><li><a href="#fix-it-at-the-cheapest-layer-that-passes">Fix it at the cheapest layer that passes</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Almost every AI project hits the same request sooner or later: &#8220;We want to fine-tune a model on our docs so it knows our products.&#8221; It is usually the wrong tool.</p>
+<p>Fine-tuning vs RAG is not a contest with one winner. Each fixes a different failure, and prompting fixes a third. If the model lacks facts, you need retrieval. If it gets the behavior wrong, you may need fine-tuning. And a large share of &#8220;the model is bad at this&#8221; turns out to mean &#8220;the instructions were vague,&#8221; which costs nothing to fix.</p>
+<p>So the decision is a diagnosis. Work out which failure you have, apply the cheapest fix that solves it, and stop there.</p>
+<h2 id="three-tools-three-different-failures">Three tools, three different failures</h2>
+<p>Before comparing costs or architectures, get the job of each tool straight. Most expensive mistakes in this area come from using one tool to solve another tool&#8217;s problem.</p>
+<ul>
+<li><strong>Prompting</strong> fixes a model that doesn&#8217;t understand what you want: the wrong format, the wrong tone, steps skipped, an instruction ignored.</li>
+<li><strong>Retrieval-augmented generation (RAG)</strong> fixes a model that doesn&#8217;t have the facts: your pricing, your policies, last week&#8217;s tickets, anything private or anything newer than its training data.</li>
+<li><strong>Fine-tuning</strong> fixes a model whose behavior is right only some of the time, or that is too large and slow for a narrow task you run thousands of times a day.</li>
+</ul>
+<p>The table below adds the column most comparisons leave out: what it costs to change your mind later.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Fixes</th>
+<th>Does not fix</th>
+<th>Effort to start</th>
+<th>Cost to change later</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompting</td>
+<td>Unclear task, wrong format or tone, missed steps</td>
+<td>Facts the model has never seen</td>
+<td>Hours</td>
+<td>Edit a block of text</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Missing, private or fast-changing facts; answers that need citations</td>
+<td>Inconsistent behavior; weak reasoning</td>
+<td>Days to weeks</td>
+<td>Update documents and re-index</td>
+</tr>
+<tr>
+<td>Fine-tuning</td>
+<td>Consistent style and structure at scale; narrow high-volume tasks; shrinking a model</td>
+<td>New or changing facts</td>
+<td>Weeks, mostly data collection</td>
+<td>Retrain, and retrain again when the base model changes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the last column twice. A prompt is a text file. A RAG pipeline is a system you maintain. A fine-tune is a trained artifact tied to a specific base model. Each step up buys you something, and each step up is harder to undo.</p>
+<h2 id="run-this-30-case-test-before-you-decide-anything">Run this 30-case test before you decide anything</h2>
+<p>You cannot diagnose a failure you haven&#8217;t measured. So the first move is to build a small evaluation set rather than pick an architecture.</p>
+<p>Collect 30 to 50 real inputs your system will face: actual customer emails, actual documents, actual questions. Include the awkward ones. For each, write down what a good answer looks like. Then run them through your best current prompt and grade every output.</p>
+<p>Now tag each failure with one of four labels:</p>
+<ol>
+<li><strong>Misunderstood:</strong> the model did the wrong task, ignored an instruction, or produced the wrong shape of output.</li>
+<li><strong>Missing facts:</strong> the answer needed information the model couldn&#8217;t have known.</li>
+<li><strong>Inconsistent:</strong> the model gets this right on some runs or some inputs and wrong on others, even with clear instructions.</li>
+<li><strong>Too slow or too expensive:</strong> the answers are fine, but the economics or latency won&#8217;t survive real traffic.</li>
+</ol>
+<p>The tally tells you what to build. Mostly label 1, keep working on the prompt. Mostly label 2, add retrieval. Labels 3 and 4, once the first two are under control, are where fine-tuning starts to make sense. A small test built from your own workload tells you more than any public leaderboard.</p>
+<p>The test also gives you something most teams skip: a way to tell whether a change helped. Without it, every prompt edit and every fine-tune is a guess.</p>
+<figure class="sc-diagram"><svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three-step ladder: prompt, then RAG, then fine-tune, with effort to change rising at each step">
+<rect x="0" y="0" width="1200" height="675" fill="#FFFFFF"/>
+<rect x="60" y="400" width="340" height="180" rx="14" fill="#E8F0FE" stroke="#1A3D7C" stroke-width="3"/>
+<text x="230" y="460" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#12263F">1. Prompt</text>
+<text x="230" y="510" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Fixes: unclear task</text>
+<text x="230" y="552" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Change: edit text</text>
+<rect x="430" y="280" width="340" height="300" rx="14" fill="#D2E3FC" stroke="#1A3D7C" stroke-width="3"/>
+<text x="600" y="345" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#12263F">2. RAG</text>
+<text x="600" y="395" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Fixes: missing facts</text>
+<text x="600" y="437" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Change: edit docs</text>
+<rect x="800" y="160" width="340" height="420" rx="14" fill="#AECBFA" stroke="#1A3D7C" stroke-width="3"/>
+<text x="970" y="225" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#12263F">3. Fine-tune</text>
+<text x="970" y="275" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Fixes: behavior</text>
+<text x="970" y="317" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Change: retrain</text>
+<line x1="60" y1="615" x2="1120" y2="615" stroke="#1A3D7C" stroke-width="4"/>
+<polygon points="1140,615 1115,602 1115,628" fill="#1A3D7C"/>
+<text x="600" y="660" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" fill="#12263F">Effort and cost to change rise with each step</text>
+</svg><figcaption>Climb to the next step only when the one below fails your evaluation set. Each step fixes a different failure, and each is harder to undo.</figcaption></figure>
+<h2 id="is-the-model-confused-about-the-task-fix-the-prompt">Is the model confused about the task? Fix the prompt</h2>
+<p>Many teams that conclude &#8220;prompting doesn&#8217;t work for us&#8221; have tried one paragraph of instructions and two rewrites. That is not a fair trial.</p>
+<p>A prompt that has actually been tried includes:</p>
+<ul>
+<li><strong>The role and the goal,</strong> stated plainly: who the output is for and what it will be used for.</li>
+<li><strong>Explicit rules,</strong> including the edge cases from your test set (&#8220;If the email contains a refund request and a complaint, classify it as refund&#8221;).</li>
+<li><strong>Three to ten worked examples</strong> of input and ideal output, chosen to cover the hard cases rather than the easy ones.</li>
+<li><strong>A specified output format,</strong> ideally enforced by the API&#8217;s structured-output feature. OpenAI and Anthropic both offer one that constrains responses to a JSON schema you supply.</li>
+<li><strong>An instruction for uncertainty:</strong> what to do when the answer isn&#8217;t clear.</li>
+</ul>
+<p>Here&#8217;s what that looks like in practice. A vague version:</p>
+<pre><code>Summarize this support ticket.</code></pre>
+<p>A version that removes most &#8220;misunderstood&#8221; failures:</p>
+<pre><code>Summarize this support ticket for a tier-2 engineer who has 10 seconds.
+Output exactly three lines:
+Problem: (one sentence, the customer's actual issue, not their emotion)
+Tried: (what the customer or tier-1 already did, or "Nothing yet")
+Ask: (the specific action needed)
+If the ticket mentions data loss or a security issue, start with "URGENT: ".</code></pre>
+<p>The second prompt isn&#8217;t clever. It is specific. That is most of prompt engineering.</p>
+<p>Also check the model before blaming the method. A small model that fails your test may pass it with a stronger one, and that swap takes minutes. Upgrading the model is still a prompting-tier fix: no new infrastructure, fully reversible.</p>
+<p>Move on from prompting when your failures stop being &#8220;misunderstood&#8221; and start being &#8220;it couldn&#8217;t have known that.&#8221;</p>
+<h2 id="is-it-missing-facts-thats-a-retrieval-problem">Is it missing facts? That’s a retrieval problem</h2>
+<p>A model knows what was in its training data, frozen at a cutoff date. It does not know your return policy, your product catalog, your contract terms or anything that happened after that cutoff. No prompt wording fixes this, because the information simply isn&#8217;t there.</p>
+<p>RAG solves it by fetching relevant passages from your own documents at question time and placing them in the prompt. The model answers from what it was just handed, not from memory. For the full mechanics, see <a href="/rag-explained-ai-answers-your-documents/">a plain-English walkthrough of how retrieval answers from your files</a>.</p>
+<p>Choose retrieval when the facts are:</p>
+<ul>
+<li><strong>Private:</strong> internal docs, customer records, proprietary research.</li>
+<li><strong>Changing:</strong> prices, inventory, policies, anything you&#8217;d hate to see quoted out of date.</li>
+<li><strong>Auditable:</strong> answers where someone needs to see the source, so you can show which passage the answer came from.</li>
+<li><strong>Permissioned:</strong> different users should only see answers drawn from documents they&#8217;re allowed to read.</li>
+</ul>
+<h3><span class="ez-toc-section" id="When_you_can_skip_RAG_and_just_paste_the_documents"></span>When you can skip RAG and just paste the documents<span class="ez-toc-section-end"></span></h3>
+<p>RAG is a pipeline: parsing, chunking, embeddings, a vector index, a retrieval step. Before building one, ask whether your knowledge fits in the prompt.</p>
+<p>Frontier models now commonly accept a few hundred thousand tokens of context, and current Claude models take up to a million. Say your entire knowledge base is a 60-page handbook of roughly 40,000 tokens. You can paste the whole thing into every request, and prompt caching, offered by Anthropic, OpenAI and Google, bills the repeated portion at 90% or more off on subsequent calls.</p>
+<p>The paste-everything approach has limits. Per-request cost and latency grow with prompt length. Models tend to use details buried deep in very long contexts less reliably than details near the start or end, a pattern first documented in the 2023 &#8220;Lost in the Middle&#8221; study and one reason <a href="/ai-context-window-bigger-worse/">stuffing a long context can backfire</a>. And it breaks down entirely when the corpus is thousands of documents, changes daily or needs per-user permissions.</p>
+<p>A workable rule: if the material fits comfortably in context, changes rarely and everyone may see all of it, paste it. If any of those three conditions fails, build retrieval.</p>
+<h3><span class="ez-toc-section" id="When_RAG_is_wrong_check_the_retrieval_first"></span>When RAG is wrong, check the retrieval first<span class="ez-toc-section-end"></span></h3>
+<p>When a RAG system gives a bad answer, there are two very different causes, and they need opposite fixes.</p>
+<p>Open the log for a failed case and look at the passages that were retrieved. If the right passage is <em>not</em> there, you have a retrieval problem: bad chunking, a weak search step, or documents that were parsed badly in the first place. Tables split across chunks and PDFs flattened into scrambled text are frequent offenders, which is why benchmarks like <a href="/parsebench-document-parsing-benchmark-ai-agents/">ParseBench, which tests whether document parsers garble your source files</a>, exist at all.</p>
+<p>If the right passage <em>is</em> there and the answer is still wrong, retrieval did its job. The model ignored or misread the context, and you&#8217;re back to a prompting problem: tell it to answer only from the provided passages, quote them, and say so when the answer isn&#8217;t present.</p>
+<p>Teams that skip this check often end up fine-tuning a model to fix what was really a chunking bug.</p>
+<h2 id="is-the-behavior-right-only-some-of-the-time-now-fine-tuning-earns-a-look">Is the behavior right only some of the time? Now fine-tuning earns a look</h2>
+<p>Fine-tuning continues training a model on your own examples of inputs and ideal outputs. It changes how the model behaves by default, so you no longer have to describe that behavior in every prompt.</p>
+<p>It is the right tool in a handful of specific situations:</p>
+<ul>
+<li><strong>Consistency at scale.</strong> Your prompt gets the house style or output structure right 90% of the time, and the remaining 10% across tens of thousands of requests is a real cost. Training on a few hundred clean examples can push that rate up where prompting has plateaued.</li>
+<li><strong>Narrow, repetitive tasks.</strong> Classification, extraction, routing, tagging. The task is well defined, the volume is high, and you have plenty of labeled examples.</li>
+<li><strong>Shrinking the model.</strong> A large model handles the task well but is too slow or too expensive at volume. You use its outputs as training data for a smaller model, a technique called distillation, and the small model learns this one job.</li>
+<li><strong>A bloated prompt.</strong> Your prompt has grown to dozens of examples and a page of rules, and you pay for all of it on every call. Fine-tuning moves that knowledge of the task into the weights.</li>
+</ul>
+<p>Notice what is missing from that list: &#8220;teach it our products,&#8221; &#8220;make it smarter&#8221; and &#8220;fix that one weird edge case.&#8221; The last one is a prompt rule or a test case, not a training run.</p>
+<h3><span class="ez-toc-section" id="The_bills_that_arrive_after_training"></span>The bills that arrive after training<span class="ez-toc-section-end"></span></h3>
+<p>The training run is often the cheapest part. The real costs come before and after.</p>
+<p><strong>Data.</strong> You need a curated set of examples, every one reviewed for correctness. <a href="https://developers.openai.com/api/docs/guides/supervised-fine-tuning" target="_blank" rel="noopener">OpenAI&#8217;s fine-tuning guide</a> accepts as few as 10 and recommends starting with 50 well-crafted examples, then evaluating before adding more. Consistency work at scale often needs far more. The model learns your mistakes as faithfully as your successes. Twenty sloppy examples can teach a habit you then spend weeks removing.</p>
+<p><strong>Lifecycle.</strong> A hosted fine-tune is tied to a specific base model, and providers retire older models on their own schedules. <a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI&#8217;s deprecations page</a>, for example, says fine-tuned models follow the same shutdown schedule as their base models. When yours goes, you rebuild the fine-tune on the successor and re-run your evaluation. Open-weight models avoid that dependency because you control the weights, at the price of hosting them yourself. Whether that trade is worth it depends on <a href="/open-source-vs-closed-source-ai-2026-gap-closed/">how close open-weight models now come to the closed leaders</a>.</p>
+<p><strong>Narrowing.</strong> A model trained hard on one task can get worse at things outside it. That&#8217;s acceptable for a dedicated classifier. It is a problem if the same model also has to handle general questions.</p>
+<p><strong>Iteration speed.</strong> A prompt change goes live in minutes. A behavior change in a fine-tuned model means editing data, retraining and re-evaluating. For a product whose requirements still shift weekly, that slowness is a real cost.</p>
+<h2 id="fine-tuning-vs-rag-for-facts-why-training-in-knowledge-backfires">Fine-tuning vs RAG for facts: why training in knowledge backfires</h2>
+<p>Back to the opening request: fine-tune on the docs so the model knows the products. Here&#8217;s why that usually disappoints.</p>
+<p>Fine-tuning is good at teaching patterns, such as the tone, structure and type of answer. It is unreliable at storing specific facts for exact recall. Train a model on your product sheets and it learns what your product answers <em>sound like</em>. Ask it a precise question and it may produce a fluent, confident, on-brand answer with the wrong number in it. That is worse than &#8220;I don&#8217;t know,&#8221; because nothing in the output signals the error.</p>
+<p>Then the facts change. A price moves, a feature ships, a policy is rewritten. With RAG, you edit a document and the next answer reflects it. With a fine-tune, the old fact is baked into the weights until you retrain, and even then there&#8217;s no guarantee the new fact fully replaces the old one.</p>
+<p>RAG also gives you something fine-tuning can&#8217;t: a source. You can show the passage an answer came from, check it and fix it. A fine-tuned model&#8217;s knowledge has no citation trail.</p>
+<p>So in the fine-tuning vs RAG question for knowledge, retrieval wins almost every time. Fine-tuning&#8217;s legitimate role is shaping how the model <em>uses</em> retrieved facts, which comes up again below.</p>
+<h2 id="the-cost-math-at-100000-requests-a-month">The cost math at 100,000 requests a month</h2>
+<p>Fine-tuning&#8217;s strongest case is economic, so run the numbers. Every price here is hypothetical, chosen to make the arithmetic clear. Plug in your provider&#8217;s current rates before deciding anything.</p>
+<p>The job: classify incoming support emails, 100,000 a month. Each email averages 300 tokens; each output is 50 tokens.</p>
+<p><strong>Option A: a large model with a long prompt.</strong> The prompt carries 4,000 tokens of rules and examples. Assume $3 per million input tokens and $15 per million output tokens.</p>
+<ul>
+<li>Input: 4,300 tokens × 100,000 = 430 million tokens = $1,290</li>
+<li>Output: 50 tokens × 100,000 = 5 million tokens = $75</li>
+<li><strong>Total: $1,365 a month</strong></li>
+</ul>
+<p><strong>Option A with prompt caching.</strong> The 4,000-token block is identical on every call. Assume cached input costs 90% less, at $0.30 per million.</p>
+<ul>
+<li>Cached: 400 million tokens = $120</li>
+<li>Uncached email text: 30 million tokens = $90</li>
+<li>Output: $75</li>
+<li><strong>Total: $285 a month</strong></li>
+</ul>
+<p>That one setting cut the bill by almost 80%, with no training and no new data. Real caching discounts, minimums and expiry rules vary by provider (<a href="/prompt-caching-worked-example-ai-bill/">here is how cache hits and misses add up over a month</a>), but this is why &#8220;the prompt is too expensive&#8221; deserves a second look before anyone starts labeling data.</p>
+<p><strong>Option B: a fine-tuned small model.</strong> The rules now live in the weights, so the prompt drops to the email plus 50 tokens of instruction. Assume $0.40 per million input tokens and $1.60 per million output tokens.</p>
+<ul>
+<li>Input: 350 tokens × 100,000 = 35 million tokens = $14</li>
+<li>Output: 5 million tokens = $8</li>
+<li><strong>Total: $22 a month</strong></li>
+</ul>
+<p>Option B saves $263 a month against cached Option A. Now add the upfront cost. Say curating and reviewing 1,500 examples takes 25 hours at $60 an hour, which is $1,500, plus $200 for training. At $1,700 upfront, break-even arrives in about six and a half months.</p>
+<p>At 10,000 requests a month, the savings fall to roughly $26 a month and break-even stretches past five years. If the base model is retired in the meantime, you pay the upfront cost again.</p>
+<p>The pattern holds whatever the actual prices are. Fine-tuning for cost pays off at high, steady volume on a stable task. At low volume, or on a task that keeps changing, a well-cached prompt wins. And small base models keep getting cheaper. At Claude Haiku 5.5&#8217;s list prices of $0.10 per million input tokens and $0.50 per million output, the cached Option A setup would run roughly $10 to $12 a month with thinking turned off, allowing for its tokenizer counting about 30% more tokens. If a prompted small model passes your evaluation set, it can close most of the gap without any training.</p>
+<h2 id="most-production-systems-end-up-using-two">Most production systems end up using two</h2>
+<p>These options stack. Every system has a prompt, so the real question is what you add on top of it.</p>
+<p><strong>Prompt plus RAG</strong> is the default for anything knowledge-heavy: internal assistants, documentation bots, customer support that quotes policy. Retrieval supplies the facts, and the prompt sets the rules for using them.</p>
+<p><strong>Prompt plus fine-tune</strong> fits narrow, high-volume, fact-free work: classifying, routing, reformatting, extracting fields from a known document type.</p>
+<p><strong>RAG plus fine-tune</strong> is the advanced case, and the division of labor matters. Retrieval still supplies the facts. The fine-tune teaches behavior: always cite the passage, refuse cleanly when the answer isn&#8217;t in the context, keep to a strict answer structure. That is fine-tuning doing what it does well, which is shaping how the model behaves around the facts rather than storing them.</p>
+<p>Picture a legal-intake assistant for a small firm. Retrieval pulls the relevant practice-area notes and fee policy. A small fine-tuned model turns each conversation into a fixed intake summary the paralegals can scan in seconds. The prompt handles everything else. Each layer fixes one failure, and you can find which layer broke by checking your test cases against each one.</p>
+<p>The order still matters. Teams that build RAG and fine-tuning together on day one can&#8217;t tell which layer is responsible when something goes wrong. Add one layer, test, then add the next.</p>
+<h2 id="fix-it-at-the-cheapest-layer-that-passes">Fix it at the cheapest layer that passes</h2>
+<p>The decision comes down to one rule: fix each failure at the cheapest layer that makes your test cases pass, then stop.</p>
+<p>Misunderstood tasks go to the prompt or a stronger model. Missing facts go to retrieval, or to pasting the documents if they fit. Inconsistent behavior at scale, or a cost problem that caching can&#8217;t solve, goes to fine-tuning, once you have the data and the volume to justify it.</p>
+<p>Before you approve a fine-tuning project, ask for one thing: the specific failing cases from your evaluation set that the fine-tune is meant to fix. If nobody can produce them, the project isn&#8217;t ready for fine-tuning.</p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/ai-agents-vs-chatbots-vs-workflows/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-agents-vs-chatbots-vs-workflows.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 20, 2026</span><span>12 min read</span></div><h3 class="poster__title">AI Agents vs Chatbots vs Workflows: It’s Not About Intelligence</h3></a><a class="poster" href="/why-ai-models-hallucinate-myths/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/why-ai-models-hallucinate-myths.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 27, 2026</span><span>12 min read</span></div><h3 class="poster__title">AI Hallucinations Aren’t Random. 8 Myths That Keep Burning You</h3></a><a class="poster" href="/ai-token-pricing-estimate-costs/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-token-pricing-estimate-costs.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 18, 2026</span><span>10 min read</span></div><h3 class="poster__title">A 9,500-Token Chat Bills 59,000. Here’s Where the Rest Goes</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

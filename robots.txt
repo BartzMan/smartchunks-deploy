@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://smartchunks.com/sitemap_index.xml
+Sitemap: https://smartchunks.com/sitemap-news.xml

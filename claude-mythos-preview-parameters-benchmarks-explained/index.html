@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Mythos Preview: Parameters, Benchmarks, And What Anthropic Said</title>
+<meta name="description" content="Anthropic&#x27;s Claude Mythos Preview hasn&#x27;t disclosed its parameter count, but the benchmarks it has published (93.9% SWE-bench, 97.6% USAMO) tell a clearer story. Here&#x27;s what&#x27;s confirmed, what&#x27;s speculation, and what it means.">
+<link rel="canonical" href="https://smartchunks.com/claude-mythos-preview-parameters-benchmarks-explained/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Mythos Preview: Parameters, Benchmarks, And What Anthropic Said">
+<meta property="og:description" content="Anthropic&#x27;s Claude Mythos Preview hasn&#x27;t disclosed its parameter count, but the benchmarks it has published (93.9% SWE-bench, 97.6% USAMO) tell a clearer story. Here&#x27;s what&#x27;s confirmed, what&#x27;s speculation, and what it means.">
+<meta property="og:url" content="https://smartchunks.com/claude-mythos-preview-parameters-benchmarks-explained/">
+<meta property="og:image" content="https://smartchunks.com/posters/51299.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "Claude Mythos Preview: What Anthropic Has (and Hasn’t) Said About Its Most Powerful Model", "item": "https://smartchunks.com/claude-mythos-preview-parameters-benchmarks-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">Claude Mythos Preview: What Anthropic Has (and Hasn’t) Said About Its Most Powerful Model</h1>
+      <p class="art-dek">Anthropic’s Claude Mythos Preview hasn’t disclosed its parameter count, but the benchmarks it has published (93.9% SWE-bench, 97.6% USAMO) tell a clearer story. Here’s what’s confirmed, what’s speculation, and what it means.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-17T16:09:47">Apr 17, 2026</time><span>15 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fclaude-mythos-preview-parameters-benchmarks-explained%2F&amp;text=Claude%20Mythos%20Preview%3A%20What%20Anthropic%20Has%20%28and%20Hasn%E2%80%99t%29%20Said%20About%20Its%20Most%20Powerful%20Model" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fclaude-mythos-preview-parameters-benchmarks-explained%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51299.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-march-26-cms-leak-and-why-the-parameter-count-rumor-started-there">The March 26 CMS leak, and why the parameter-count rumor started there</a></li><li><a href="#the-mythos-preview-benchmark-numbers-line-by-line-against-opus-46">The Mythos Preview benchmark numbers, line by line against Opus 4.6</a></li><li><a href="#what-the-bedrock-model-card-tells-you-and-what-anthropic-still-wont-say">What the Bedrock model card tells you (and what Anthropic still won’t say)</a></li><li><a href="#what-mythos-preview-actually-does-in-the-red-team-paper">What Mythos Preview actually does in the red-team paper</a></li><li><a href="#the-new-mythos-tier-inside-anthropics-pricing-ladder">The new Mythos tier, inside Anthropic’s pricing ladder</a></li><li><a href="#why-you-cant-use-mythos-preview-yet">Why you can’t use Mythos Preview yet</a></li><li><a href="#what-the-mythos-benchmark-shape-actually-tells-you">What the Mythos benchmark shape actually tells you</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>The question driving hundreds of Google searches since early April (how many parameters does Claude Mythos Preview have) has a simpler answer than the speculation suggests. Anthropic hasn&#8217;t said. What Anthropic has said, on the record, is more striking than any parameter count.</p>
+<p>Claude Mythos Preview is Anthropic&#8217;s new top-tier model, announced on April 7, 2026, and the first model to sit above Opus in the Anthropic hierarchy. Access runs through Project Glasswing, a closed coalition of roughly 50 critical-infrastructure organizations, not through the Claude API that anyone with a credit card can call. The parameter count is not public. The benchmark scores are, and they are what every serious reader should focus on. Mythos Preview scored 93.9% on SWE-bench Verified against Opus 4.6&#8217;s 80.8%. It cleared 97.6% of USAMO 2026 against Opus 4.6&#8217;s 42.3%. It scored 83.1% on CyberGym against Opus 4.6&#8217;s 66.6%, and it saturated Cybench at 100% pass@1. The official AWS Bedrock model card lists a 1M-token context window, 128K-token output ceiling, December 2025 knowledge cutoff, and a gated research-preview status. The official system card runs 244 pages. Mythos Preview will cost $25 per million input tokens and $125 per million output tokens whenever Anthropic opens the gate. Anthropic has said publicly it does not plan to.</p>
+<p>That is what is confirmed. The popular &#8220;10 trillion parameters&#8221; figure is not.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parameter count</strong></td>
+<td>Not disclosed. &#8220;10 trillion&#8221; is post-leak speculation, never stated by Anthropic.</td>
+<td>Anthropic announcement, Glasswing page, Bedrock model card (all silent).</td>
+</tr>
+<tr>
+<td><strong>Announcement date</strong></td>
+<td>April 7, 2026</td>
+<td>Anthropic red-team paper; AWS Bedrock model card</td>
+</tr>
+<tr>
+<td><strong>First leaked</strong></td>
+<td>March 26, 2026 (CMS misconfiguration)</td>
+<td>Fortune</td>
+</tr>
+<tr>
+<td><strong>Internal codename</strong></td>
+<td>&#8220;Capybara&#8221; reported by secondary coverage, not used in Anthropic&#8217;s public pages</td>
+<td>Post-leak blog coverage</td>
+</tr>
+<tr>
+<td><strong>Tier position</strong></td>
+<td>Above Opus. Reported lineup: Haiku → Sonnet → Opus → Mythos</td>
+<td>Secondary launch coverage</td>
+</tr>
+<tr>
+<td><strong>Context window</strong></td>
+<td>1M tokens input; 128K tokens output</td>
+<td>AWS Bedrock model card</td>
+</tr>
+<tr>
+<td><strong>Knowledge cutoff</strong></td>
+<td>December 2025</td>
+<td>AWS Bedrock model card</td>
+</tr>
+<tr>
+<td><strong>System card length</strong></td>
+<td>244 pages (with clinical psychiatrist assessment section, a Claude first)</td>
+<td>Launch recaps</td>
+</tr>
+<tr>
+<td><strong>API pricing (post-preview)</strong></td>
+<td>$25 / $125 per million input/output tokens</td>
+<td>Anthropic Glasswing page</td>
+</tr>
+<tr>
+<td><strong>Access program</strong></td>
+<td>Project Glasswing: 12 launch partners + ~40 critical-infrastructure orgs</td>
+<td>Anthropic Glasswing page</td>
+</tr>
+<tr>
+<td><strong>General availability</strong></td>
+<td>&#8220;We do not plan to make Claude Mythos Preview generally available.&#8221;</td>
+<td>Anthropic Glasswing page</td>
+</tr>
+</tbody>
+</table></div><figcaption>What Anthropic confirmed about Claude Mythos Preview, and what remained speculation after the April 7, 2026 announcement.</figcaption></figure>
+<h2 id="the-march-26-cms-leak-and-why-the-parameter-count-rumor-started-there">The March 26 CMS leak, and why the parameter-count rumor started there</h2>
+<p>The search volume around &#8220;claude mythos parameter count&#8221; and &#8220;claude mythos 10 trillion parameters&#8221; did not come from the April 7 announcement. It came from the leak twelve days earlier.</p>
+<p>On Thursday, March 26, 2026, Anthropic acknowledged that a misconfiguration in its content management system had exposed roughly 3,000 internal assets, including an early draft blog post about the unreleased Mythos model. Fortune broke the story that evening. In its statement, Anthropic called the material &#8220;early drafts of content considered for publication&#8221; and described the model as &#8220;a step change&#8221; in AI performance and &#8220;the most capable we&#8217;ve built to date.&#8221; Anthropic also told Fortune the team was &#8220;developing a general purpose model with meaningful advances in reasoning, coding, and cybersecurity.&#8221;</p>
+<p>What the leaked draft did not include (and this is the part that matters for anyone trying to nail the parameter number) was an official parameter count. The Fortune reporting, which is the cleanest first-hand account of what was in the cache, does not list a &#8220;10 trillion parameter&#8221; figure. Anthropic&#8217;s own official statement about the leak does not either. The &#8220;10 trillion&#8221; number emerged in the days afterward, propagated through Medium posts, Substack explainers, and aggregator blogs that treated the leak as license to speculate about architecture.</p>
+<p>This is the honest state of play. Someone, somewhere, wrote &#8220;10 trillion&#8221; into a blog post. The number got repeated. It got reposted. It started ranking for the exact queries driving traffic today. But if you pull up Anthropic&#8217;s April 7 announcement page, the red-team paper signed by Nicholas Carlini, Keane Lucas, and 19 other Anthropic researchers, the 244-page system card, or AWS Bedrock&#8217;s official model card, you will not find a parameter count anywhere. Anthropic has not published one. They appear to have decided not to.</p>
+<p>Why does that matter? Because the questions that actually determine whether Mythos changes your work have nothing to do with the parameter number and everything to do with what Anthropic has disclosed: the benchmark scores, the vulnerability-discovery performance, the system card, and the pricing.</p>
+<h2 id="the-mythos-preview-benchmark-numbers-line-by-line-against-opus-46">The Mythos Preview benchmark numbers, line by line against Opus 4.6</h2>
+<p>Anthropic&#8217;s announcement and the launch recaps include a dense benchmark comparison against the previous flagship, Claude Opus 4.6. Here are the numbers that matter, in the categories that matter.</p>
+<p><strong>Coding.</strong> SWE-bench Verified: 93.9% for Mythos Preview, 80.8% for Opus 4.6. SWE-bench Pro, the harder sibling benchmark: 77.8% vs 53.4%. SWE-bench Multilingual: 87.3% vs 77.8%. These are the cleanest directly-comparable numbers in the whole release, and the Pro gap (24.4 percentage points) is the one professional engineers should pay attention to. SWE-bench Verified is nearing the ceiling for real-world coding tasks. SWE-bench Pro has more headroom, and Mythos widened the lead there.</p>
+<p><strong>Agentic and terminal use.</strong> Terminal-Bench 2.0: 82.0% for Mythos, 65.4% for Opus 4.6, with GPT-5.4 sitting between them at 75.1%. With Terminal-Bench 2.1 fixes and a longer 4-hour timeout, Mythos reaches 92.1%. The 2.1 number is worth treating with care, because the longer timeout is its own variable, but the headline number on the standard harness is already the largest gap among the coding family.</p>
+<p><strong>Reasoning.</strong> GPQA Diamond: 94.6% vs 91.3%. Most model generations compress on GPQA because the ceiling is close. The more dramatic gap is USAMO 2026, the USA Mathematical Olympiad benchmark: Mythos hit 97.6% against Opus 4.6&#8217;s 42.3%. That is a roughly 55-point gap inside a single generation, and it is the single benchmark most worth sitting with for anyone trying to judge whether the jump is real. Competition math problems do not reward memorization. They require multi-step proofs, creative leaps, and zero tolerance for bluffing. A jump from 42% to 98% is not a tuning difference.</p>
+<p><strong>Deep academics.</strong> Humanity&#8217;s Last Exam, which is the 2,500-question benchmark built to probe the edge of human expert knowledge: with tools, Mythos scored 64.7% against Opus 4.6&#8217;s 53.1%. Without tools, 56.8% vs 40.0%. HLE is still early enough in its career that a ~12-point gap here is large.</p>
+<p><strong>Cyber.</strong> CyberGym, which probes targeted vulnerability reproduction: 83.1% vs 66.6%. Cybench, the long-standing CTF harness: 100% pass@1. Cybench is described as saturated by this model, which means the benchmark has essentially stopped discriminating between frontier models and will need to be replaced.</p>
+<p><strong>Computer use.</strong> OSWorld-Verified: 79.6% vs 72.7%. The smallest delta in the benchmark table. OSWorld is the test most sensitive to harness quality rather than model ability, so close readers should not over-weight it.</p>
+<figure><img loading="lazy" decoding="async" style="width: 100%; height: auto; max-width: 800px; display: block; margin: 0 auto;" src="/wp-content/uploads/2026/04/02-mythos-benchmarks.webp" alt="Bar chart comparing Claude Mythos Preview and Claude Opus 4.6 across six benchmarks: USAMO 2026 (97.6% vs 42.3%), SWE-bench Verified (93.9% vs 80.8%), GPQA Diamond (94.6% vs 91.3%), CyberGym (83.1% vs 66.6%), Terminal-Bench 2.0 (82.0% vs 65.4%), and OSWorld-Verified (79.6% vs 72.7%)." width="1600" height="960" /><figcaption>Claude Mythos Preview against Claude Opus 4.6 across the six benchmarks Anthropic published. USAMO 2026 is the single largest jump, from 42.3% to 97.6% inside one model generation.</figcaption></figure>
+<p>Read the gaps as a shape. Mythos pulled furthest ahead on adversarial reasoning (USAMO), long-horizon agentic work (Terminal-Bench, SWE-bench Pro), and cyber (CyberGym, Cybench). It pulled only modestly ahead on benchmarks closer to their ceiling (GPQA) or sensitive to harness noise (OSWorld). The shape tells you what kind of model Anthropic thinks they built.</p>
+<h2 id="what-the-bedrock-model-card-tells-you-and-what-anthropic-still-wont-say">What the Bedrock model card tells you (and what Anthropic still won’t say)</h2>
+<p>AWS Bedrock&#8217;s official Mythos Preview model card is the cleanest source for the concrete engineering specs. Context window: 1M tokens on input, 128K tokens on output. Knowledge cutoff: December 2025. Reasoning: supported. Input modalities: text and image. Model ID: <code>anthropic.claude-mythos-preview</code>, routed through a <code>bedrock-mantle</code> endpoint. Status: &#8220;gated research preview.&#8221; Pricing is absent from the Bedrock page because Anthropic has not opened general access, but the Glasswing page names the post-preview rate: $25 per million input tokens, $125 per million output tokens.</p>
+<p>The 244-page system card is the other document that reveals something about the model&#8217;s shape. It includes the usual evaluations (coding, agentic, cyber, reasoning) plus a new section Anthropic added for the first time on any Claude model: a clinical psychiatrist assessment of the model&#8217;s responses in sensitive mental-health contexts. That addition signals what Anthropic thinks the risk surface of a model like this looks like.</p>
+<p>What the specs don&#8217;t tell you is the architecture. No parameter count. No mixture-of-experts confirmation. No compute multiples relative to Opus 4.6. That is a deliberate choice, consistent with Anthropic&#8217;s last two major releases.</p>
+<h2 id="what-mythos-preview-actually-does-in-the-red-team-paper">What Mythos Preview actually does in the red-team paper</h2>
+<p>The benchmark table is the clean version of the story. The red-team paper, authored by 21 Anthropic researchers led by Nicholas Carlini and Keane Lucas, is where the capability that made Anthropic restrict access gets described in plain terms.</p>
+<p>Mythos Preview identified zero-day vulnerabilities in every major operating system and every major web browser. The disclosed bugs range from a 27-year-old OpenBSD remote crash flaw to a 16-year-old vulnerability in the FFmpeg H.264 codec that roughly five million automated test runs had never surfaced. The paper also confirms CVE-2026-4747, a remote code execution flaw in FreeBSD&#8217;s NFS implementation described in the source as 17 years old. Anthropic says that over 99% of the vulnerabilities Mythos discovered during the testing window remained unpatched at time of publication.</p>
+<p>On Firefox 147, the browser build Mythos was pointed at for structured exploit development, the model developed working exploits 181 times and achieved register control on 29 more attempts. Opus 4.6, the prior flagship, succeeded twice across the same set of attempts. On the OSS-Fuzz corpus spanning roughly 7,000 entry points across 1,000 repositories, Mythos produced 595 crashes at tiers 1 and 2 and pulled off full control flow hijack on ten fully-patched targets. The equivalent Opus 4.6 run landed between 150 and 175 tier-1 crashes with a single tier-3 finding. On manual review of 198 reports, Anthropic&#8217;s expert contractors agreed with Mythos&#8217;s severity assessment exactly 89% of the time, and within one severity level 98% of the time. Security triage is where AI systems historically crumble, and those are professional-analyst numbers.</p>
+<p>The independent UK AI Security Institute (AISI) evaluation corroborates the pattern from outside the lab. AISI runs models against expert-level CTF challenges specifically selected because no prior frontier model had cleared any of them before April 2025. Mythos Preview succeeded in 73% of those challenges. On AISI&#8217;s &#8220;The Last Ones,&#8221; a 32-step cyber-range simulation that the institute estimates takes a skilled human roughly 20 hours, Mythos was the first model to fully solve it. It did so in 3 of 10 runs and averaged 22 of 32 steps across all attempts. Opus 4.6, the next-best model, averaged 16. AISI also noted that Mythos kept improving at the task up to a 100-million-token compute budget, which is the tester&#8217;s way of saying the model has not visibly plateaued.</p>
+<p>This is the capability level that made Anthropic decline to ship the model to the public.</p>
+<h2 id="the-new-mythos-tier-inside-anthropics-pricing-ladder">The new Mythos tier, inside Anthropic’s pricing ladder</h2>
+<p>For anyone who has tracked the Claude roster since 2023 (Haiku → Sonnet → Opus), Mythos is a structural change, not a version bump. Secondary coverage describes the ladder as Haiku → Sonnet → Opus → Mythos, though Anthropic&#8217;s own pages stop short of formally naming the tier above Opus. The post-leak codename &#8220;Capybara&#8221; is used widely in commentary but not in Anthropic&#8217;s April 7 announcement page; best treated as reported, not confirmed.</p>
+<p>Pricing reinforces the tier-above reading. At $25/$125 per million input/output tokens, Mythos prices comfortably above any generally available Claude model. Those rates route through the Claude API, Amazon Bedrock, Google Cloud&#8217;s Vertex AI, and Microsoft Foundry whenever Anthropic opens the gate.</p>
+<p>Compare this to <a href="/claude-mythos-vs-gpt-5-4-cyber-anthropic-openai-cybersecurity-split/">Anthropic&#8217;s cybersecurity bet against OpenAI&#8217;s GPT-5.4-Cyber in the same month</a>. Mythos sits at one end of the deployment-policy spectrum (scarcity); GPT-5.4-Cyber sits at the other (verified scale). Adding a new premium tier is how a lab tells the market that the old flagship is no longer the ceiling.</p>
+<h2 id="why-you-cant-use-mythos-preview-yet">Why you can’t use Mythos Preview yet</h2>
+<p>Project Glasswing is the operational structure holding Mythos Preview off the open API. Access runs through twelve launch partners (Amazon Web Services, Anthropic, Apple, Broadcom, Cisco, CrowdStrike, Google, JPMorganChase, the Linux Foundation, Microsoft, NVIDIA, and Palo Alto Networks), plus roughly forty additional organizations responsible for building or maintaining critical software infrastructure. Anthropic committed $100M in Mythos usage credits to Glasswing participants and another $4M in donations: $2.5M to Alpha-Omega and OpenSSF via the Linux Foundation, $1.5M to the Apache Software Foundation.</p>
+<p>Three doors exist for getting in. You sit inside a Glasswing launch partner, in which case internal security teams mediate access. You sit inside one of the roughly forty additional critical-infrastructure organizations, whose identities Anthropic has not disclosed. Or you maintain an open-source project that qualifies under the &#8220;Claude for Open Source&#8221; program funded by the Apache donation. Anthropic has also referenced a future &#8220;Cyber Verification Program&#8221; for security professionals with legitimate needs. The gate is tight on purpose.</p>
+<p>The stated reason, quoted directly from the Glasswing page: &#8220;We do not plan to make Claude Mythos Preview generally available.&#8221; Anthropic&#8217;s rationale is that &#8220;we need to make progress in developing cybersecurity safeguards that detect and block the model&#8217;s most dangerous outputs.&#8221; The company also warned in announcing Mythos that &#8220;Given the rate of AI progress, it will not be long before such capabilities proliferate, potentially beyond actors committed to deploying them safely.&#8221; That is Anthropic&#8217;s clearest public statement about the timeline on which the deployment policy is expected to hold. Plan accordingly.</p>
+<h2 id="what-the-mythos-benchmark-shape-actually-tells-you">What the Mythos benchmark shape actually tells you</h2>
+<p>Mythos Preview is a generational jump on two axes and a refinement on the rest. The two axes where the jump is clearly generational: adversarial reasoning (USAMO 2026&#8217;s 42.3-to-97.6 gap) and autonomous cyber work (the 181-to-2 Firefox exploit ratio, CyberGym&#8217;s 16.5-point jump, and Cybench saturating at 100%). The axes where the gain is incremental rather than generational: broad academic Q&amp;A (GPQA moving from 91.3 to 94.6 is small), computer use (OSWorld 72.7 to 79.6), and multilingual coding (SWE-bench Multilingual 77.8 to 87.3).</p>
+<p>The right way to read the parameter-count vacuum is that Anthropic is telling you, by omission, that capability is the only thing they want evaluated. The shape of a frontier model is no longer well-approximated by parameter count alone. Mixture-of-experts routing, reasoning-tokens infrastructure, tool-augmentation harnesses, post-training compute: all of these matter as much as raw size. A &#8220;10 trillion parameter&#8221; label, if it were accurate, would tell you less than the Cybench 100% or the USAMO 97.6%. Treat the parameter-count question the way you would treat someone asking the horsepower of an aircraft carrier: technically measurable, not what you plan around.</p>
+<p>The saturated Cybench score and the ceiling-near GPQA also push an uncomfortable admission. We are running out of legacy benchmarks to compare frontier models with. AISI&#8217;s &#8220;The Last Ones,&#8221; which Mythos was first to fully solve, is the shape of benchmark that will matter next: long-horizon, multi-stage, outcome-grounded, economically meaningful. Single-task accuracy percentages are becoming less informative by the month.</p>
+<p>My judgment on the strategic question is simple. If you treat Mythos as &#8220;Opus 4.6, but bigger,&#8221; you will misread the deployment. Anthropic did not ship a bigger Opus. They shipped a model better at one thing (autonomous offensive cyber work) than anything they have built, and chose to gate it because they themselves do not yet trust the safeguards. The parameter-count question is a distraction. The gate is the story.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<p><strong>How many parameters does Claude Mythos Preview have?</strong></p>
+<p>Anthropic has not publicly disclosed Claude Mythos Preview&#8217;s parameter count. The official announcement page on red.anthropic.com, the 244-page system card, the AWS Bedrock model card, and the Glasswing page all omit a parameter count. The widely-circulated &#8220;10 trillion parameters&#8221; figure is post-leak speculation from secondary blog coverage, not an Anthropic figure. Treat it as unconfirmed.</p>
+<p><strong>When will Claude Mythos Preview be publicly available?</strong></p>
+<p>Anthropic has said publicly it does not plan to make Claude Mythos Preview generally available. Direct quote from the Glasswing page: &#8220;We do not plan to make Claude Mythos Preview generally available.&#8221; Access currently runs only through Project Glasswing partners and a roughly 40-organization critical-infrastructure extension, plus the &#8220;Claude for Open Source&#8221; program and a future &#8220;Cyber Verification Program&#8221; referenced by the company. No general availability date has been announced.</p>
+<p><strong>What benchmarks has Claude Mythos Preview actually beaten?</strong></p>
+<p>On the publicly disclosed benchmarks, Mythos Preview scored 93.9% on SWE-bench Verified, 77.8% on SWE-bench Pro, 94.6% on GPQA Diamond, 97.6% on USAMO 2026, 82.0% on Terminal-Bench 2.0, 83.1% on CyberGym, 100% pass@1 on Cybench (saturated), 79.6% on OSWorld-Verified, and 64.7% on Humanity&#8217;s Last Exam with tools. Every one of those numbers beats Claude Opus 4.6 on the same benchmark.</p>
+<p><strong>How does Claude Mythos Preview compare to Claude Opus 4.6?</strong></p>
+<p>The gap is generational on USAMO 2026 (97.6% vs 42.3%) and on autonomous cyber work (CyberGym 83.1% vs 66.6%; Cybench saturated at 100%; Firefox 147 exploit development 181 times vs 2). The gap is incremental on ceiling-near benchmarks like GPQA Diamond (94.6% vs 91.3%). Mythos carries a 1M-token input context window and 128K-token output ceiling, matching the largest context across the Claude family.</p>
+<p><strong>Can I get access through Project Glasswing?</strong></p>
+<p>Probably not, unless you work for one of the 12 named launch partners or one of the roughly 40 additional critical-infrastructure organizations Anthropic has not disclosed. Open-source maintainers can apply through the &#8220;Claude for Open Source&#8221; program funded by Anthropic&#8217;s $1.5M Apache Software Foundation donation. Everyone else is waiting for the &#8220;Cyber Verification Program&#8221; or a future general availability decision that Anthropic has not committed to making.</p>
+<p><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Claude Mythos Preview: What Anthropic Has (and Hasn't) Said About Its Most Powerful Model","description":"Anthropic's Claude Mythos Preview hasn't disclosed its parameter count, but the benchmarks it has published (93.9% SWE-bench, 97.6% USAMO) tell a clearer story. Here's what's confirmed, what's speculation, and what it means.","image":["https://smartchunks.com/wp-content/uploads/2026/04/02-mythos-parameters.webp"],"datePublished":"2026-04-17T18:14:35.436Z","dateModified":"2026-04-17T18:14:35.437Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","AI Benchmarks","Large Language Models","Content Automation","AI Tools","Editorial"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/claude-mythos-preview-parameters-benchmarks-explained/"}}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many parameters does Claude Mythos Preview have?","acceptedAnswer":{"@type":"Answer","text":"Anthropic has not publicly disclosed Claude Mythos Preview's parameter count. The official announcement page on red.anthropic.com, the 244-page system card, the AWS Bedrock model card, and the Glasswing page all omit a parameter count. The widely-circulated \"10 trillion parameters\" figure is post-leak speculation from secondary blog coverage, not an Anthropic figure. Treat it as unconfirmed."}},{"@type":"Question","name":"When will Claude Mythos Preview be publicly available?","acceptedAnswer":{"@type":"Answer","text":"Anthropic has said publicly it does not plan to make Claude Mythos Preview generally available. Direct quote from the Glasswing page: \"We do not plan to make Claude Mythos Preview generally available.\" Access currently runs only through Project Glasswing partners and a roughly 40-organization critical-infrastructure extension, plus the \"Claude for Open Source\" program and a future \"Cyber Verification Program\" referenced by the company. No general availability date has been announced."}},{"@type":"Question","name":"What benchmarks has Claude Mythos Preview actually beaten?","acceptedAnswer":{"@type":"Answer","text":"On the publicly disclosed benchmarks, Mythos Preview scored 93.9% on SWE-bench Verified, 77.8% on SWE-bench Pro, 94.6% on GPQA Diamond, 97.6% on USAMO 2026, 82.0% on Terminal-Bench 2.0, 83.1% on CyberGym, 100% pass@1 on Cybench (saturated), 79.6% on OSWorld-Verified, and 64.7% on Humanity's Last Exam with tools. Every one of those numbers beats Claude Opus 4.6 on the same benchmark."}},{"@type":"Question","name":"How does Claude Mythos Preview compare to Claude Opus 4.6?","acceptedAnswer":{"@type":"Answer","text":"The gap is generational on USAMO 2026 (97.6% vs 42.3%) and on autonomous cyber work (CyberGym 83.1% vs 66.6%; Cybench saturated at 100%; Firefox 147 exploit development 181 times vs 2). The gap is incremental on ceiling-near benchmarks like GPQA Diamond (94.6% vs 91.3%). Mythos carries a 1M-token input context window and 128K-token output ceiling, matching the largest context across the Claude family."}},{"@type":"Question","name":"Can I get access through Project Glasswing?","acceptedAnswer":{"@type":"Answer","text":"Probably not, unless you work for one of the 12 named launch partners or one of the roughly 40 additional critical-infrastructure organizations Anthropic has not disclosed. Open-source maintainers can apply through the \"Claude for Open Source\" program funded by Anthropic's $1.5M Apache Software Foundation donation. Everyone else is waiting for the \"Cyber Verification Program\" or a future general availability decision that Anthropic has not committed to making."}}]}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://smartchunks.com/category/analysis/"},{"@type":"ListItem","position":3,"name":"Claude Mythos Preview: What Anthropic Has (and Hasn't) Said About Its Most Powerful Model"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Ai Benchmarks</span><span>Anthropic</span><span>Claude Mythos</span><span>Frontier Ai</span><span>Project Glasswing</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/claude-mythos-vs-gpt-5-4-cyber-anthropic-openai-cybersecurity-split/"><div class="poster__img"><img src="/posters/51289.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 17, 2026</span><span>14 min read</span></div><h3 class="poster__title">Claude Mythos vs GPT-5.4-Cyber: Anthropic and OpenAI’s Opposing Bets on AI Cyber Safety</h3></a><a class="poster" href="/gpqa-diamond-score-explained-ai-benchmark-2026/"><div class="poster__img"><img src="/posters/51354.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 20, 2026</span><span>18 min read</span></div><h3 class="poster__title">GPQA Diamond Score Explained: The AI Benchmark That Matters Most in 2026</h3></a><a class="poster" href="/open-source-vs-closed-source-ai-2026-gap-closed/"><div class="poster__img"><img src="/posters/51485.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 28, 2026</span><span>21 min read</span></div><h3 class="poster__title">Open-Source vs Closed-Source AI in 2026: The Gap Has Closed (Mostly)</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexus Skips The Tool-Schema Tax That&#x27;s Slowing Down Agentic LLMs | Smart Chunks</title>
+<meta name="description" content="A new arXiv paper introduces Nexus, a framework that avoids full tool-schema prefill for agentic LLMs, cutting context tokens by 80% and hitting first-argument tokens 1.66x faster.">
+<link rel="canonical" href="https://smartchunks.com/nexus-tool-routing-agentic-llm-schema-speedup/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nexus Skips The Tool-Schema Tax That&#x27;s Slowing Down Agentic LLMs | Smart Chunks">
+<meta property="og:description" content="A new arXiv paper introduces Nexus, a framework that avoids full tool-schema prefill for agentic LLMs, cutting context tokens by 80% and hitting first-argument tokens 1.66x faster.">
+<meta property="og:url" content="https://smartchunks.com/nexus-tool-routing-agentic-llm-schema-speedup/">
+<meta property="og:image" content="https://smartchunks.com/posters/52228.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Nexus Skips the Tool-Schema Tax That’s Slowing Down Agentic LLMs", "description": "A new arXiv paper introduces Nexus, a framework that avoids full tool-schema prefill for agentic LLMs, cutting context tokens by 80% and hitting first-argument tokens 1.66x faster.", "datePublished": "2026-08-24T09:05:12", "dateModified": "2026-08-24T09:05:12", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52228.jpg"], "mainEntityOfPage": "https://smartchunks.com/nexus-tool-routing-agentic-llm-schema-speedup/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "Nexus Skips the Tool-Schema Tax That’s Slowing Down Agentic LLMs", "item": "https://smartchunks.com/nexus-tool-routing-agentic-llm-schema-speedup/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">Nexus Skips the Tool-Schema Tax That’s Slowing Down Agentic LLMs</h1>
+      <p class="art-dek">Researchers built Nexus to stop agentic LLMs from re-reading entire tool schemas on every turn, using a compressed lookaside buffer instead of full context prefill.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-08-24T09:05:12">Aug 24, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fnexus-tool-routing-agentic-llm-schema-speedup%2F&amp;text=Nexus%20Skips%20the%20Tool-Schema%20Tax%20That%E2%80%99s%20Slowing%20Down%20Agentic%20LLMs" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fnexus-tool-routing-agentic-llm-schema-speedup%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52228.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#the-schema-tax-nobody-talks-about">The Schema Tax Nobody Talks About</a></li><li><a href="#why-rope-phase-drift-almost-broke-this">Why RoPE Phase Drift Almost Broke This</a></li><li><a href="#where-mcp-agents-actually-hit-this-wall">Where MCP Agents Actually Hit This Wall</a></li><li><a href="#what-to-watch-next">What to Watch Next</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>A new research paper introduces Nexus, a framework that stops agentic LLMs from re-prefilling entire tool schemas on every turn.</li>
+<li>Nexus reaches first-argument generation 1.66x faster than standard full-schema re-prefill and saves roughly 80% of main-context tokens.</li>
+<li>Routing accuracy holds near 89% even as the tool registry grows to 250 tools, a point where standard concatenate-all baselines overflow the context window.</li>
+<li>The team tested Nexus on Qwen2.5-14B-Instruct (Q4_K_M) running locally on Apple silicon unified memory.</li>
+</ul>
+<h2 id="the-schema-tax-nobody-talks-about">The Schema Tax Nobody Talks About</h2>
+<p>Every time an agentic LLM wants to call a tool, it typically has to read the tool&#8217;s entire schema first: arguments, types, description, all of it, prefilled into context before a single output token appears. Do that for a handful of tools and nobody notices. Do it for a registry of 250, the scale real Model Context Protocol (MCP) deployments are heading toward, and the model spends more time reading manuals than doing anything useful.</p>
+<p>Is reading the whole manual every single time really the only option? That&#8217;s the question a new arXiv paper, &#8220;Nexus: Depth-Adaptive KV-Cache Splicing and Retrieval-Decoupled Tool Routing for Agentic LLMs on Unified Memory,&#8221; sets out to answer. The team built an INT8 semantic lookaside buffer (SLB) paired with a calibrated cross-encoder margin gate. Instead of re-encoding full schemas, the system routes by retrieval and generates arguments over a compressed textual signature, a median of just 19 tokens per tool, rather than over spliced key/value cache.</p>
+<p>The numbers are the whole pitch here. Nexus hits first-argument tokens 1.66x faster than a full re-prefill approach, while trimming main-context token use by about 80%. Routing accuracy stays near 89% all the way out to 250 tools, the exact point where a standard concatenate-everything baseline overflows the context window and simply stops working.</p>
+<h2 id="why-rope-phase-drift-almost-broke-this">Why RoPE Phase Drift Almost Broke This</h2>
+<p>Here&#8217;s the honest part of the paper, and it&#8217;s the part that makes me trust it more, not less. The team tried the obvious shortcut first: splice cached schema key/value blocks straight into context. It didn&#8217;t work cleanly. Splicing KV blocks off their original anchor position causes rotary position embedding (RoPE) phase drift, basically scrambling the model&#8217;s internal sense of where it sits in the sequence.</p>
+<p>Fixing that required depth-adaptive suffix redecoding, and the fix has a cost. During that redecoding window, latency speedups can temporarily drop to 0.98x, essentially breaking even, before converging back toward the reported 1.66x figure (the paper cites a broader 1.1x to 1.7x band depending on setup). That&#8217;s not a detail you&#8217;d expect in a paper trying to sell you a speedup. It&#8217;s the kind of thing that survives peer review because it&#8217;s true, not because it&#8217;s flattering.</p>
+<p>I&#8217;ve watched enough agent framework demos built around three cherry-picked tools to know they rarely survive contact with a real registry. I don&#8217;t think Nexus fixes everything here, but the willingness to publish a failure mode is rare enough that it&#8217;s worth more than ten flashier papers without a caveat section.</p>
+<p>Think of the standard approach like handing a new hire the entire 400-page employee handbook every single morning, just so they can find out what time the coffee machine gets restocked. It technically works. It also guarantees they&#8217;re exhausted before lunch. Nexus&#8217;s compressed signature is different. Not a handbook. A laminated index card taped near the machine: same information, a fraction of the reading, and the person still shows up in time to make coffee.</p>
+<p>The competitive framing matters too. Standard tool-use baselines concatenate every schema definition into the context window up front, which means prefill computation scales quadratically as the registry grows. That approach doesn&#8217;t just get slower with scale, it eventually overflows the context limit entirely and stops functioning, long before it gets anywhere near 250 tools. Nexus sidesteps that failure mode by never asking the model to hold every schema in its head at once.</p>
+<h2 id="where-mcp-agents-actually-hit-this-wall">Where MCP Agents Actually Hit This Wall</h2>
+<p>The Model Context Protocol has become a default way agentic LLMs talk to external tools, and it&#8217;s genuinely useful for that. But MCP&#8217;s flexibility comes with a cost most demos never surface: verbose schema descriptions that get reprocessed constantly, because the model has no persistent memory of what it read last turn.</p>
+<p>That&#8217;s a fine trade when you&#8217;re wiring up three or four tools for a weekend project. How many teams have already hit this ceiling without realizing what was actually slowing them down? It becomes a real infrastructure problem once companies build agents against registries with dozens or hundreds of internal APIs, each with its own schema, each competing for the same limited context window. Time-to-first-token, the delay before an agent even starts responding, is already one of the more visible pain points in production agent deployments, and schema prefill is a big, largely invisible chunk of it.</p>
+<p>Nexus was tested specifically on Qwen2.5-14B-Instruct in a quantized Q4_K_M format, running on Apple silicon unified memory rather than a data center GPU cluster. That&#8217;s a deliberate choice. Unified memory setups are becoming a real target for local and edge agent deployments, and a framework that saves 80% of main-context tokens matters a lot more when your context budget is genuinely scarce, not just theoretically expensive.</p>
+<h2 id="what-to-watch-next">What to Watch Next</h2>
+<p>Keep an eye on whether Nexus&#8217;s numbers hold up outside a single model family. The paper tests Qwen2.5-14B-Instruct specifically, so it&#8217;s worth watching whether the same INT8 lookaside approach generalizes cleanly to other open models, or whether the cross-encoder margin gate needs retuning for each architecture.</p>
+<p>Watch the registry ceiling too. An 89% accuracy rate at 250 tools is solid, but production MCP deployments at larger organizations could plausibly push past that number within a year or two. Whether accuracy degrades gracefully or falls off a cliff past 250 tools is an open question this paper doesn&#8217;t answer yet.</p>
+<p>And watch for code. A paper with numbers this specific, 1.66x, 80%, 19 tokens, invites scrutiny, and the agent infrastructure community tends to move fast once something looks reproducible. If Nexus or something like it ships as an open tool within MCP-compatible frameworks, that&#8217;s the real signal this research mattered beyond arXiv.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What caught me here isn&#039;t the 1.66x number, it&#039;s that the authors admit their first attempt at splicing KV cache directly caused RoPE phase drift and briefly made things worse, not better. I&#039;m watching whether this generalizes past Qwen2.5-14B, because a routing layer tuned to one model&#039;s embedding space is a much smaller claim than a general fix for the schema tax every MCP agent pays. If it holds up, 250-tool registries stop being a demo-only fantasy.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_problem_does_Nexus_actually_solve"></span>What problem does Nexus actually solve?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It targets the delay caused by re-prefilling full tool schemas on every agent turn. Instead of re-encoding verbose schema text, it routes tool selection through a retrieval-based lookaside buffer and generates arguments from a compressed signature averaging 19 tokens.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_much_faster_is_Nexus_than_standard_tool-use_approaches"></span>How much faster is Nexus than standard tool-use approaches?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">The paper reports first-argument tokens generated 1.66x faster than full-schema re-prefill, alongside roughly 80% savings in main-context token use, though it notes a broader observed range of 1.1x to 1.7x depending on setup.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_RoPE_phase_drift_and_why_does_it_matter_here"></span>What is RoPE phase drift and why does it matter here?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It&#039;s a distortion in the model&#039;s positional understanding that happens when cached key/value blocks get spliced into context away from their original anchor position. Nexus needed depth-adaptive suffix redecoding to fix it, and during that correction, speedups can briefly drop to 0.98x before recovering.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Does_routing_accuracy_hold_up_as_more_tools_get_added"></span>Does routing accuracy hold up as more tools get added?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Yes, the paper reports routing accuracy staying near 89% as the tool registry scales up to 250 tools, a point where standard concatenate-all-schemas baselines overflow the context window entirely.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://arxiv.org/abs/2608.20397" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[META_LENGTH:180] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/qwen3-8-27b-mixedint4-autoround-dgx-spark-quantization/"><div class="poster__img"><img src="/posters/52186.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 15, 2026</span><span>6 min read</span></div><h3 class="poster__title">PILCOTHINK Cuts Qwen3.8-27B Down to 20.8GB for a Single DGX Spark, Keeps 99% of Its Accuracy</h3></a><a class="poster" href="/nvidia-aiperf-llm-inference-benchmarking-successor-genai-perf/"><div class="poster__img"><img src="/posters/52275.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 20, 2026</span><span>5 min read</span></div><h3 class="poster__title">NVIDIA Retires GenAI-Perf, Ships AIPerf to Fix a Benchmarking Tool That Was Lying to Engineers</h3></a><a class="poster" href="/kvboost-non-contiguous-kv-cache-reuse-llm-inference/"><div class="poster__img"><img src="/posters/52230.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 25, 2026</span><span>6 min read</span></div><h3 class="poster__title">KVBoost Ditches the Rule That KV Caching Has to Start at the Beginning</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

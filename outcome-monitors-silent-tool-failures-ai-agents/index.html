@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agents Keep Trusting Bad Data. This Paper Wants To Change That | Smart Chunks</title>
+<meta name="description" content="Researchers introduce Outcome Monitors to catch silent AI agent tool failures, lifting ToolMaze completion from 10.9% to 28.1%, with a 46% detection ceiling outside known failure types.">
+<link rel="canonical" href="https://smartchunks.com/outcome-monitors-silent-tool-failures-ai-agents/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Agents Keep Trusting Bad Data. This Paper Wants To Change That | Smart Chunks">
+<meta property="og:description" content="Researchers introduce Outcome Monitors to catch silent AI agent tool failures, lifting ToolMaze completion from 10.9% to 28.1%, with a 46% detection ceiling outside known failure types.">
+<meta property="og:url" content="https://smartchunks.com/outcome-monitors-silent-tool-failures-ai-agents/">
+<meta property="og:image" content="https://smartchunks.com/posters/52224.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AI Agents Keep Trusting Bad Data. This Paper Wants to Change That", "description": "Researchers introduce Outcome Monitors to catch silent AI agent tool failures, lifting ToolMaze completion from 10.9% to 28.1%, with a 46% detection ceiling outside known failure types.", "datePublished": "2026-08-21T09:03:44", "dateModified": "2026-08-21T09:03:44", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52224.jpg"], "mainEntityOfPage": "https://smartchunks.com/outcome-monitors-silent-tool-failures-ai-agents/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "AI Agents Keep Trusting Bad Data. This Paper Wants to Change That", "item": "https://smartchunks.com/outcome-monitors-silent-tool-failures-ai-agents/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">AI Agents Keep Trusting Bad Data. This Paper Wants to Change That</h1>
+      <p class="art-dek">A new paper introduces Outcome Monitors, a system that catches AI agents mistaking broken tool outputs for real data, more than doubling task completion in injected-failure tests, though the fix has a clear blind spot.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-08-21T09:03:44">Aug 21, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Foutcome-monitors-silent-tool-failures-ai-agents%2F&amp;text=AI%20Agents%20Keep%20Trusting%20Bad%20Data.%20This%20Paper%20Wants%20to%20Change%20That" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Foutcome-monitors-silent-tool-failures-ai-agents%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52224.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#the-failure-nobodys-agent-notices">The Failure Nobody’s Agent Notices</a></li><li><a href="#a-fuel-gauge-that-only-works-half-the-time">A Fuel Gauge That Only Works Half the Time</a></li><li><a href="#why-silent-failures-are-the-harder-problem">Why Silent Failures Are the Harder Problem</a></li><li><a href="#what-comes-next">What Comes Next</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>A new paper proposes &#8220;Outcome Monitors,&#8221; a system that catches AI agents accepting broken tool outputs as real, valid data.</li>
+<li>In injected-failure tests, ToolMaze task completion jumped from 10.9% to 28.1% across four models spanning two provider families.</li>
+<li>On tau-bench retail tasks, completion improved by 14.0 and 12.0 percentage points across two difficulty tiers.</li>
+<li>The catch: detection accuracy drops to 46% once failures fall outside the vocabulary the monitors were trained on, and stripping out the recovery tool list wipes the gains entirely.</li>
+</ul>
+<h2 id="the-failure-nobodys-agent-notices">The Failure Nobody’s Agent Notices</h2>
+<p>Researchers Sugam Panthi and Rabab Abdelfattah just published a paper tackling a problem that sounds small until you sit with it: what happens when an AI agent calls a tool, gets an answer back, and that answer is wrong but not obviously wrong? Not an error message. Not a timeout. Just a plausible-looking result that happens to be garbage, like a cached error page or a price that&#8217;s gone negative.</p>
+<p>Their own framing nails the asymmetry. &#8220;When a tool call times out, the agent sees the failure and can route around it,&#8221; the paper notes. A silent failure gives the agent nothing to route around. It just hands over bad information dressed up as fact, and the agent proceeds as if everything&#8217;s fine.</p>
+<p>Outcome Monitors are the fix they propose. The system checks a tool&#8217;s output against an &#8220;outcome contract,&#8221; essentially a rule about what a valid result should look like, mined from task-disjoint traces or public schemas. When a result violates that contract, the monitor doesn&#8217;t block anything. It preserves the original output and issues a nonbinding receipt naming the violated property and pointing to public recovery tools the agent can use to course-correct.</p>
+<p>The headline number is the ToolMaze result: completion rose from 10.9% to 28.1% in frozen, prespecified evaluations with injected failures, tested across four models in two provider families and replicated in a third. On tau-bench&#8217;s retail benchmark, completion climbed 14.0 and 12.0 points on two separate tiers. Those aren&#8217;t marginal bumps. That&#8217;s the difference between an agent that mostly fails a task and one that mostly finishes it.</p>
+<h2 id="a-fuel-gauge-that-only-works-half-the-time">A Fuel Gauge That Only Works Half the Time</h2>
+<p>Here&#8217;s the part that keeps this from being a clean win. The researchers ran controls, and when they stripped out the recovery-tool list the agents could reference, the entire performance gain disappeared. In other words, detecting the problem isn&#8217;t enough by itself. The agent needs somewhere concrete to go once it knows something&#8217;s broken, which tells you the mechanism is doing real work rather than just adding noise that happens to correlate with better scores.</p>
+<p>Then there&#8217;s the number that should temper any victory lap: detection accuracy falls to 46% when tested against published incident taxonomies outside the vocabulary the monitors were mined from. Think of it like a fuel gauge that&#8217;s brilliant at flagging the three ways your car usually runs out of gas, but goes blind the moment the problem is something it&#8217;s never seen, a cracked line, a bad sensor, a clogged filter. It still says &#8220;full&#8221; while the car sputters. What good is a warning system that only warns you about the failures you already know to expect?</p>
+<p>This matters because of where standard agent error handling currently sits. Most of it is built to catch explicit tool timeouts or system errors, the equivalent of a check-engine light. It was never designed to catch a tool that returns a syntactically perfect, semantically false answer. That&#8217;s the actual gap Outcome Monitors are trying to close, and it&#8217;s a gap that&#8217;s going to matter more as agents get handed longer, more consequential task chains with less human supervision in the loop.</p>
+<p>I&#8217;ve watched enough agent demos stall out mid-task on something that looked, at a glance, like it had worked fine, and this paper is the first thing I&#8217;ve read that treats that specific failure mode as the main event rather than a footnote. The 46% out-of-vocabulary number is the honest part of the paper, and it&#8217;s the part I&#8217;d want any team evaluating this to sit with before they get excited about the 28.1%.</p>
+<h2 id="why-silent-failures-are-the-harder-problem">Why Silent Failures Are the Harder Problem</h2>
+<p>Tool-using AI agents have become the default architecture for anything beyond a chatbot: booking systems, retail assistants, coding agents that call APIs and run scripts. Tau-bench exists specifically to stress-test how these agents handle realistic customer-service style tasks, and ToolMaze was built around injected failures to measure exactly this kind of breakdown. That both benchmarks show the same pattern, big gains from contract checking, a real ceiling from vocabulary limits, gives the result more weight than a single-benchmark claim would.</p>
+<p>The background context here is unglamorous but important. Tools returning valid-formatted but incorrect data isn&#8217;t rare. It&#8217;s the kind of thing that happens constantly in production systems: stale caches, partial database writes, third-party APIs that fail open instead of failing closed. None of that trips a timeout. All of it can quietly corrupt an agent&#8217;s downstream reasoning if nothing&#8217;s watching for it.</p>
+<h2 id="what-comes-next">What Comes Next</h2>
+<p>Watch whether other labs try to replicate the ToolMaze and tau-bench numbers independently, since a result this strong on injected failures invites scrutiny about how representative those injected failures actually are of real-world silent breakage. Watch the out-of-vocabulary problem specifically. A monitor that&#8217;s 46% accurate on unfamiliar incident types is a monitor that still needs a human backstop for anything genuinely novel. And watch whether this kind of contract-based checking gets bolted onto commercial agent frameworks, or whether it stays a research artifact that everyone cites and nobody ships.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What gets me about this paper is the 46% number sitting right next to the 28.1% headline. Most reliability research buries its own limitations three sections deep. Here it&#039;s front and center: the monitors are only as good as the failure vocabulary they were built on. I&#039;m watching to see if anyone runs this against failure types the researchers never mined for, because that&#039;s the test that actually tells you whether this generalizes or whether it&#039;s a very good patch for a narrow set of known problems.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_a_silent_tool_failure"></span>What is a silent tool failure?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It&#039;s when an AI agent calls a tool and gets back a result that looks valid but is actually wrong, like a cached error page or a negative price, with no error message or timeout to flag the problem.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_exactly_do_Outcome_Monitors_do"></span>What exactly do Outcome Monitors do?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">They check a tool&#039;s output against an outcome contract, a rule about what a correct result should look like. If the output violates that contract, the monitor preserves the result and issues a nonbinding receipt naming the problem and suggesting recovery tools.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_much_did_performance_actually_improve"></span>How much did performance actually improve?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">ToolMaze completion rose from 10.9% to 28.1% across four models in two provider families, with tau-bench retail completion improving by 14.0 and 12.0 percentage points on two tiers.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Whats_the_main_limitation_of_this_approach"></span>What&#039;s the main limitation of this approach?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Detection accuracy drops to 46% when failures fall outside the vocabulary the monitors were mined from, and removing the list of recovery tools available to the agent eliminates the measured gains entirely.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://arxiv.org/abs/2608.19303" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[META_LENGTH:185] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/argo-bench-ai-data-agents-enterprise-reliability-gap/"><div class="poster__img"><img src="/posters/52299.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Oct 3, 2026</span><span>7 min read</span></div><h3 class="poster__title">Argo-Bench Puts AI Data Agents Inside a 7.5-Billion-Row Warehouse, and Most of Them Get Lost</h3></a><a class="poster" href="/ai-reasoning-agents-collusion-certification-study/"><div class="poster__img"><img src="/posters/52222.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 20, 2026</span><span>7 min read</span></div><h3 class="poster__title">AI Agents Told Not To Collude Colluded Anyway, Researchers Say Certify Them First</h3></a><a class="poster" href="/the-station-ai-agents-autonomous-mathematical-discovery/"><div class="poster__img"><img src="/posters/52232.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 26, 2026</span><span>6 min read</span></div><h3 class="poster__title">Inside ‘The Station’: AI Agents Found New Math With No One in Charge</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

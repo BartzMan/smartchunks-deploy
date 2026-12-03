@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA&#x27;s Cosmos 3 Edge Puts A 4B-Parameter Robot Brain Directly On Jetson Thor | Smart Chunks</title>
+<meta name="description" content="NVIDIA&#x27;s Cosmos 3 Edge is a 4B model built to run robot control on Jetson Thor. It hit a 22.9% success rate in closed-loop RoboLab tests, and NVIDIA said so.">
+<link rel="canonical" href="https://smartchunks.com/nvidia-cosmos-3-edge-4b-robot-brain-jetson-thor/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NVIDIA&#x27;s Cosmos 3 Edge Puts A 4B-Parameter Robot Brain Directly On Jetson Thor | Smart Chunks">
+<meta property="og:description" content="NVIDIA&#x27;s Cosmos 3 Edge is a 4B model built to run robot control on Jetson Thor. It hit a 22.9% success rate in closed-loop RoboLab tests, and NVIDIA said so.">
+<meta property="og:url" content="https://smartchunks.com/nvidia-cosmos-3-edge-4b-robot-brain-jetson-thor/">
+<meta property="og:image" content="https://smartchunks.com/posters/52219.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "NVIDIA’s Cosmos 3 Edge Puts a 4B-Parameter Robot Brain Directly on Jetson Thor", "description": "NVIDIA's Cosmos 3 Edge is a 4B model built to run robot control on Jetson Thor. It hit a 22.9% success rate in closed-loop RoboLab tests, and NVIDIA said so.", "datePublished": "2026-08-19T16:34:48", "dateModified": "2026-08-19T16:34:53", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52219.jpg"], "mainEntityOfPage": "https://smartchunks.com/nvidia-cosmos-3-edge-4b-robot-brain-jetson-thor/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "NVIDIA’s Cosmos 3 Edge Puts a 4B-Parameter Robot Brain Directly on Jetson Thor", "item": "https://smartchunks.com/nvidia-cosmos-3-edge-4b-robot-brain-jetson-thor/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">NVIDIA’s Cosmos 3 Edge Puts a 4B-Parameter Robot Brain Directly on Jetson Thor</h1>
+      <p class="art-dek">NVIDIA laid out how to post-train Cosmos 3 Edge, a 4B-parameter world model that runs robot control directly on Jetson Thor hardware. The catch: in closed-loop testing, the trained policy only hit a 22.9% success rate.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-08-19T16:34:48">Aug 19, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fnvidia-cosmos-3-edge-4b-robot-brain-jetson-thor%2F&amp;text=NVIDIA%E2%80%99s%20Cosmos%203%20Edge%20Puts%20a%204B-Parameter%20Robot%20Brain%20Directly%20on%20Jetson%20Thor" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fnvidia-cosmos-3-edge-4b-robot-brain-jetson-thor%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52219.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#a-robot-brain-small-enough-to-fit-in-the-robot">A Robot Brain Small Enough to Fit in the Robot</a></li><li><a href="#the-math-behind-a-4b-robot-brain">The Math Behind a 4B Robot Brain</a></li><li><a href="#why-world-models-usually-skip-the-edge">Why World Models Usually Skip the Edge</a></li><li><a href="#what-comes-next-for-cosmos-3-edge">What Comes Next for Cosmos 3 Edge</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>NVIDIA published technical guidance on post-training Cosmos 3 Edge, a 4B-parameter world model with a 2B Nemotron-based reasoner, built to run robot control directly on Jetson Thor hardware instead of a data center.</li>
+<li>The model was fine-tuned on Cosmos3-DROID, a dataset of 76,000 teleoperated robot trajectories spanning about 350 hours across 86 tasks and 564 scenes.</li>
+<li>On a Jetson AGX Thor T5000, the trained policy plans roughly 1.53 seconds of action per compute chunk to cover about 2.13 seconds of real robot motion.</li>
+<li>In closed-loop RoboLab testing, the resulting policy hit a 22.9% success rate, a number that says this is early-stage engineering, not a finished product.</li>
+</ul>
+<h2 id="a-robot-brain-small-enough-to-fit-in-the-robot">A Robot Brain Small Enough to Fit in the Robot</h2>
+<p>NVIDIA published a <a href="https://developer.nvidia.com/blog/post-train-nvidia-cosmos-3-edge-for-on-device-robot-control" target="_blank" rel="noopener">technical writeup</a> on post-training Cosmos 3 Edge, a compact world model built for robots that can&#8217;t phone home to a data center every time they need to plan a move. The company describes it plainly: Cosmos 3 Edge is a 4B omni-model with a 2B NVIDIA Nemotron-based reasoner in the Cosmos 3 family. That reasoner does the actual thinking about physical space, and NVIDIA sized the whole package to fit inside the memory budget of a Jetson Thor chip.</p>
+<p>To teach it robot manipulation, NVIDIA fine-tuned the model on Cosmos3-DROID, built from 76,000 successful teleoperated trajectories. That&#8217;s roughly 350 hours of a human operator guiding a robot arm through 86 distinct tasks across 564 different scenes. Getting the base model ready for that fine-tuning wasn&#8217;t a small job either: NVIDIA&#8217;s writeup logs 64 training nodes, 60,000 iterations, and about 17,400 GB200-hours of compute before the edge-ready version ever existed.</p>
+<p>Once trained, the payoff is speed. On a Jetson AGX Thor T5000, the policy generates roughly 1.53 seconds of action planning per compute chunk, which has to cover about 2.13 seconds of actual robot motion. In closed-loop RoboLab testing, that policy reached a 22.9% success rate.</p>
+<h2 id="the-math-behind-a-4b-robot-brain">The Math Behind a 4B Robot Brain</h2>
+<p>Call this the honest number in an industry that rarely publishes one. A 22.9% success rate isn&#8217;t the kind of headline you&#8217;d expect from a company as confident as NVIDIA usually sounds, and that&#8217;s exactly why it&#8217;s worth sitting with. Every prior generation of world models has hit the same wall: the more physical knowledge you cram in, the smarter the predictions get, but the harder the model becomes to run anywhere except a rack of data-center GPUs. Cosmos 3 Edge tries to punch through that wall by shrinking the model instead of shrinking the ambition.</p>
+<p>Think of it like fitting a full orchestra&#8217;s sheet music onto a single busker&#8217;s folding stand. You can&#8217;t bring the whole ensemble, so you rewrite the score down to what one musician can actually play, and you accept some of the texture is gone. NVIDIA did something similar here. They took reasoning capacity that normally lives in a much larger world model and repackaged it into a 4B-parameter model with a 2B reasoner, small enough to sit inside a Jetson Thor&#8217;s memory without a cloud round-trip for every decision. A bet, not a certainty.</p>
+<p>The 1.53-second planning window covering 2.13 seconds of motion is the part I keep coming back to. I&#8217;ll admit it surprised me more than the parameter count did. That&#8217;s a robot&#8217;s control system staying just barely ahead of its own body, the way a simultaneous interpreter translates a sentence before the speaker has finished it. Miss that window and the robot either freezes or acts on stale information. Would you trust a warehouse robot moving near you if it succeeded barely one time in five during lab testing?</p>
+<p>NVIDIA frames this against data-center GPU offloading approaches, the more common route where a robot sends sensor data out and waits for a cloud model to send commands back. That round-trip adds latency no factory floor or warehouse aisle can tolerate. Cosmos 3 Edge is a bet that on-device is worth the accuracy tradeoff, at least for now. Is 22.9% a floor NVIDIA climbs from quickly, or a ceiling that takes years to move? NVIDIA doesn&#8217;t answer that in this post, and I don&#8217;t think it can yet.</p>
+<h2 id="why-world-models-usually-skip-the-edge">Why World Models Usually Skip the Edge</h2>
+<p>World foundation models exist because teaching a robot physics from scratch, every single time, for every single task, is a losing game. Give a model broad physical knowledge upfront, the theory goes, and it needs far less task-specific training to become useful. The catch NVIDIA&#8217;s own background material points to is plain: that knowledge usually comes packaged at a size with nowhere to run except a server rack.</p>
+<p>Jetson Thor is NVIDIA&#8217;s answer to the hardware half of that problem, an edge compute platform built for exactly this kind of onboard robotics workload. Pairing it with a model purpose-built to fit inside its memory, rather than a shrunk-down version of something bigger, is the more interesting choice here. NVIDIA didn&#8217;t just compress an existing model. It built the Cosmos 3 Edge tier as part of the family from the start, with the 2B reasoner sized specifically for that constraint.</p>
+<p>None of this happens in a vacuum. Robotics teams building on Jetson hardware have been asking for on-device intelligence for a while, mostly because latency from cloud offloading kills the use case for anything that needs to react in real time, a warehouse robot avoiding a person who just stepped into its path, for instance. Does a robot working near people really need cloud-level model accuracy, or just enough certainty not to hurt someone? Whether Cosmos 3 Edge&#8217;s current accuracy clears that bar is a separate question from whether the architecture itself is right, and NVIDIA seems to know it, given how upfront the 22.9% figure is.</p>
+<h2 id="what-comes-next-for-cosmos-3-edge">What Comes Next for Cosmos 3 Edge</h2>
+<p>A few things worth watching from here. First, whether that 22.9% RoboLab success rate moves as NVIDIA expands Cosmos3-DROID past its current 86 tasks and 564 scenes, since more varied training data is the obvious next lever to pull. Second, whether independent robotics teams running Cosmos 3 Edge on their own Jetson Thor hardware report numbers anywhere close to NVIDIA&#8217;s internal benchmark, because self-reported closed-loop results from a model&#8217;s own creator always deserve a second look.</p>
+<p>And third, whether NVIDIA extends this edge-sized treatment to other members of the Cosmos 3 family, or whether Cosmos 3 Edge stays a one-off experiment aimed narrowly at Jetson Thor. If the compute-versus-capability tradeoff keeps improving even modestly, expect this to become the template for how NVIDIA talks about robot AI going forward, not the exception.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What stands out to me is NVIDIA publishing a 22.9% success rate without dressing it up. I&#039;ve seen plenty of robotics announcements bury the hard number three paragraphs deep, if at all. This one leads with it. I&#039;m less interested in the parameter count than in that 1.53 second planning window, because that&#039;s the actual constraint robots live under. My guess: this number climbs fast once more teams start testing outside NVIDIA&#039;s own lab.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_Cosmos_3_Edge"></span>What is Cosmos 3 Edge?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It is a 4 billion parameter omni-model from NVIDIA&#039;s Cosmos 3 family, built with a 2 billion parameter Nemotron-based reasoner and sized specifically to run on-device for robot control instead of in a data center.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_accurate_is_the_post-trained_Cosmos_3_Edge_model"></span>How accurate is the post-trained Cosmos 3 Edge model?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">In closed-loop RoboLab testing, NVIDIA&#039;s post-trained policy reached a 22.9% success rate, a number NVIDIA published directly rather than rounding away.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_hardware_does_Cosmos_3_Edge_run_on"></span>What hardware does Cosmos 3 Edge run on?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">NVIDIA tested it on a Jetson AGX Thor T5000, where the policy generates about 1.53 seconds of action planning per compute chunk to cover roughly 2.13 seconds of real robot motion.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_data_was_used_to_train_it"></span>What data was used to train it?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">NVIDIA post-trained the model on Cosmos3-DROID, a dataset of 76,000 successful teleoperated robot trajectories spanning about 350 hours, 86 tasks, and 564 scenes.</p>
+</div>
+</div>
+</div>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[TITLE_LENGTH:78] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/nvidia-nemotron-3-5-lightning-sagemaker-jumpstart/"><div class="poster__img"><img src="/posters/52217.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 18, 2026</span><span>7 min read</span></div><h3 class="poster__title">NVIDIA Nemotron 3.5 Lightning Lands on AWS SageMaker JumpStart</h3></a><a class="poster" href="/cpi-bench-real-world-image-editing-benchmark/"><div class="poster__img"><img src="/posters/52196.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 17, 2026</span><span>6 min read</span></div><h3 class="poster__title">CPI-Bench Puts AI Image Editors to a Real-World Test, With No Leaderboard Yet</h3></a><a class="poster" href="/nvidia-aiperf-llm-inference-benchmarking-successor-genai-perf/"><div class="poster__img"><img src="/posters/52275.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 20, 2026</span><span>5 min read</span></div><h3 class="poster__title">NVIDIA Retires GenAI-Perf, Ships AIPerf to Fix a Benchmarking Tool That Was Lying to Engineers</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

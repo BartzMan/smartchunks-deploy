@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMSys Arena Elo April 2026: How To Actually Read It</title>
+<meta name="description" content="The LMSys Chatbot Arena ranking is a human preference poll scored with a Bradley-Terry model, not a benchmark. As of April 19, 2026 Claude Opus 4.7 Thinking leads at roughly 1505 Elo with Anthropic holding four of the top five slots inside a 20-point coin-flip cluster. What the leaderboard measures, how Arena rankings diverge from Intelligence Index capability scores, and what the Cohere &#x27;Leaderboard Illusion&#x27; paper showed about selective disclosure.">
+<link rel="canonical" href="https://smartchunks.com/lmsys-arena-elo-leaderboard-explained-2026/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LMSys Arena Elo April 2026: How To Actually Read It">
+<meta property="og:description" content="The LMSys Chatbot Arena ranking is a human preference poll scored with a Bradley-Terry model, not a benchmark. As of April 19, 2026 Claude Opus 4.7 Thinking leads at roughly 1505 Elo with Anthropic holding four of the top five slots inside a 20-point coin-flip cluster. What the leaderboard measures, how Arena rankings diverge from Intelligence Index capability scores, and what the Cohere &#x27;Leaderboard Illusion&#x27; paper showed about selective disclosure.">
+<meta property="og:url" content="https://smartchunks.com/lmsys-arena-elo-leaderboard-explained-2026/">
+<meta property="og:image" content="https://smartchunks.com/posters/51359.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "LMSys Arena Elo in 2026: How to Actually Read the AI Leaderboard", "item": "https://smartchunks.com/lmsys-arena-elo-leaderboard-explained-2026/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">LMSys Arena Elo in 2026: How to Actually Read the AI Leaderboard</h1>
+      <p class="art-dek">The LMSys Chatbot Arena ranking is a human preference poll scored with a Bradley-Terry model, not a benchmark. As of April 19, 2026 Claude Opus 4.7 Thinking leads at roughly 1505 Elo with Anthropic holding four of the top five slots inside a 20-point coin-flip cluster. What the leaderboard measures, how Arena rankings diverge from Intelligence Index capability scores, and what the Cohere ‘Leaderboard Illusion’ paper showed about selective disclosure.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-21T11:29:16">Apr 21, 2026</time><span>16 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Flmsys-arena-elo-leaderboard-explained-2026%2F&amp;text=LMSys%20Arena%20Elo%20in%202026%3A%20How%20to%20Actually%20Read%20the%20AI%20Leaderboard" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Flmsys-arena-elo-leaderboard-explained-2026%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51359.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#what-lmsys-arena-actually-measures-and-how">What LMSys Arena actually measures, and how</a></li><li><a href="#the-april-2026-snapshot-at-the-top">The April 2026 snapshot at the top</a></li><li><a href="#why-arena-rankings-diverge-from-benchmark-rankings">Why Arena rankings diverge from benchmark rankings</a></li><li><a href="#gdpval-aa-elo-the-newer-pairwise-measure">GDPval-AA Elo, the newer pairwise measure</a></li><li><a href="#how-to-read-arena-elo-honestly">How to read Arena Elo honestly</a></li><li><a href="#the-critique-machine-access-and-selective-disclosure">The critique: machine access and selective disclosure</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>The LMSys Chatbot Arena is the most-referenced and least-understood ranking in AI. It is not a benchmark. It is a human preference poll, counted with a Bradley-Terry model that the public UI labels as &#8220;Elo.&#8221; As of April 19, 2026, Anthropic&#8217;s Claude Opus 4.7 Thinking sits at the top of the live text leaderboard at roughly 1505 Elo, with Anthropic models holding four of the top five slots inside a 20-point cluster that, statistically, is a coin flip.</p>
+<p>Two structural things sit on top of that number and deserve to sit on top of any analysis. First, lmarena.ai no longer serves a leaderboard. It 301-redirects to arena.ai, and neither domain ships a machine-readable API. Every published Arena ranking is a human-eyeball reading of a rendered web page, frozen the minute it was pulled. Second, Arena Elo updates continuously as new votes arrive, so the snapshot below reflects a fetch on April 17-19, 2026 and will have drifted by the time you finish this article.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Model</th>
+<th>Provider</th>
+<th>Elo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Claude Opus 4.7 Thinking</td>
+<td>Anthropic</td>
+<td>1505</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Claude Opus 4.6 Thinking</td>
+<td>Anthropic</td>
+<td>1503</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Claude Opus 4.7</td>
+<td>Anthropic</td>
+<td>1498</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Claude Opus 4.6</td>
+<td>Anthropic</td>
+<td>1497</td>
+</tr>
+<tr>
+<td>5</td>
+<td>muse-spark</td>
+<td>Meta</td>
+<td>1496</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Gemini 3.1 Pro Preview</td>
+<td>Google</td>
+<td>1492</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Gemini 3 Pro</td>
+<td>Google</td>
+<td>1486</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Grok 4.20 Beta1</td>
+<td>xAI</td>
+<td>1485</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GPT-5.4 High</td>
+<td>OpenAI</td>
+<td>1482</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Claude Sonnet 4.6 Thinking</td>
+<td>Anthropic</td>
+<td>1467</td>
+</tr>
+</tbody>
+</table></div><figcaption>Source: arena.ai/leaderboard/text, fetched April 17-19, 2026.</p>
+<p>Confidence intervals on individual entries range from approximately plus-or-minus 5 to plus-or-minus 11 Elo. Claude Mythos Preview is absent from Arena for the same reason it is absent from the Artificial Analysis Intelligence Index: Anthropic keeps it inside Project Glasswing partner access, not on public preference rails. All Arena Elos marked &#8220;reported&#8221; per the note on machine-access opacity.</figcaption></figure>
+<h2 id="what-lmsys-arena-actually-measures-and-how">What LMSys Arena actually measures, and how</h2>
+<p>The Arena came out of a UC Berkeley consortium. Chiang, Zheng, Sheng, Angelopoulos, Li, Li, Zhang, Zhu, Jordan, Gonzalez, and Stoica submitted the paper to arXiv on March 7, 2024, and it landed at ICML 2024. The platform itself had been running since late April 2023. As of paper submission, they had collected roughly 240,000 votes from over 90,000 users. The live site now reports more than 5.8 million votes across 635 tracked models.</p>
+<p>The mechanism is simple. A user types a prompt. Two anonymized models answer side-by-side. The user picks the better response, or ties, or says both were bad. The model identities reveal only after the vote. Aggregate those votes and you get a preference ranking.</p>
+<p>The scoring, however, is not really Elo. In December 2023, LMSys switched from rolling Elo updates to a Bradley-Terry model fitted to the full vote history, with maximum-likelihood estimation and bootstrap confidence intervals. The public-facing number is still called &#8220;Elo&#8221; because users expect that label, but under the hood it is a BT coefficient rescaled to look familiar. The switch makes rankings more stable and the ordering invariant to the sequence votes arrive in.</p>
+<p>On August 28, 2024, the team shipped &#8220;style control,&#8221; a regression add-on that separates the effect of presentation (answer length, markdown headers, bold, lists) from substance. Length turned out to be the dominant confound, with a coefficient in the 0.249 to 0.267 range across their fits. A model that writes long, well-formatted answers picks up Elo it did not earn on content. The style-control toggle on the Overall and Hard Prompts boards strips that away, and rankings shift visibly when you flip it.</p>
+<p>The other thing worth knowing is that there is no single Arena leaderboard. There is an Overall board, and then category boards for Hard Prompts, Coding, Math, Creative Writing, Multi-Turn, Longer Queries, and several languages. The orderings diverge, sometimes wildly. On the coding board as of the April 2026 scrape, Anthropic occupies all five top slots: Opus 4.6 at 1549, Opus 4.6 Thinking at 1545, Sonnet 4.6 at 1523, Claude 4.5 Thinking at 1491, Opus 4.5 at 1465. The Overall board looks roughly similar at the top but the margins shift.</p>
+<h2 id="the-april-2026-snapshot-at-the-top">The April 2026 snapshot at the top</h2>
+<p>The headline fact about the April 2026 Overall text leaderboard is how tight the top is. Rank 1 (Opus 4.7 Thinking, 1505) and rank 6 (Gemini 3.1 Pro Preview, 1492) are 13 Elo apart. Under Bradley-Terry, that translates to roughly a 52 percent expected win rate for the top model in a head-to-head. That is one point above random.</p>
+<p>Anthropic owns the top cluster. Opus 4.7 Thinking, Opus 4.6 Thinking, Opus 4.7 plain, and Opus 4.6 plain take ranks one through four. Meta&#8217;s &#8220;muse-spark&#8221; sits at five at 1496. The model label is opaque, and Meta has not publicly confirmed whether muse-spark is a Llama-5 variant, a research release, or one of the pre-release test variants flagged in the 2025 Leaderboard Illusion paper. The entry is simply there.</p>
+<p>Google&#8217;s Gemini 3.1 Pro Preview sits at six, Gemini 3 Pro at seven. xAI&#8217;s Grok 4.20 Beta1 at eight. OpenAI&#8217;s GPT-5.4 High at nine. Claude Sonnet 4.6 Thinking at ten. The entire top-ten spans about 38 Elo.</p>
+<p>Two notes are worth adding to that snapshot. Opus 4.7 launched on April 16-17, 2026, three days before this article&#8217;s fetch. It entered the live leaderboard near the top almost immediately, which is either a ringing endorsement from early voters or a signal about how sensitive the ranking is to a small number of preference votes early in a model&#8217;s life. Probably both. And Claude Mythos Preview does not appear on the board at all, because Anthropic restricted it to <a href="/claude-mythos-vs-gpt-5-4-cyber-anthropic-openai-cybersecurity-split/">Project Glasswing consortium partners only, outside the public preference rails</a>.</p>
+<h2 id="why-arena-rankings-diverge-from-benchmark-rankings">Why Arena rankings diverge from benchmark rankings</h2>
+<p>This is the part of the story the leaderboard does not tell you on its own. A model can be near the Arena top and mid-table on capability composites, or vice versa. Plot Arena Elo on one axis and a capability composite like <a href="/artificial-analysis-intelligence-index-april-2026-explained/">the Artificial Analysis Intelligence Index</a> on the other, and the cluster does not sit on a diagonal. It sprays.</p>
+<p><img loading="lazy" decoding="async" src="/wp-content/uploads/2026/04/08-arena-vs-index-scatter.webp" alt="Scatter plot showing Arena Elo on the x-axis versus Artificial Analysis Intelligence Index composite score on the y-axis for six frontier AI models as of April 2026. Claude Opus 4.7 Thinking at Arena 1505 and Intelligence Index 57. Claude Opus 4.6 Thinking at Arena 1503 and Index 53. Claude Opus 4.6 at Arena 1497 and Index 53. GPT-5.4 High at Arena 1482 and Index 57. Gemini 3.1 Pro Preview at Arena 1492 and Index 57, labeled as an outlier because its Index sits tied for first while its Arena rank sits in the middle of the cluster. Grok 4.20 Beta1 at Arena 1485 and Index 49, labeled as the opposite outlier because its Arena rank sits near the top while its Index sits well below the leaders. A dashed diagonal marks the reference line where a model with perfectly correlated preference and capability would sit. No model sits on the diagonal." width="1600" height="1280" /></p>
+<p>Two outliers carry the thesis. Gemini 3.1 Pro Preview ties for first on the Intelligence Index composite at 57, but sits sixth on Arena at 1492. Users voting side-by-side do not reward it the way capability evals do. Grok 4.20 Beta1 goes the other direction. It clocks Arena Elo 1485, tucked inside the top-ten cluster, while its Intelligence Index sits at 49, well below the three-way tie at 57. Voters like it more than the capability composite does.</p>
+<p>There are real reasons for the split. Arena prompts are drawn from whatever casual and professional users happen to type, so the distribution skews toward open-ended, conversational, &#8220;vibe-check&#8221; tasks. The Intelligence Index weights GDPval-AA at 16.7 percent, Terminal-Bench Hard at 16.7 percent, AA-Omniscience at 12.5 percent, HLE at 12.5 percent. Those are expert-vetted, hard, agentic or scientific. A model that writes warm, grammatically pristine conversational English and refuses gracefully will collect Arena votes it will not collect on Terminal-Bench Hard. A model tuned for agentic task completion in a shell sandbox will win capability weights without necessarily charming a user in a chat window.</p>
+<p>Gemini&#8217;s profile looks capability-heavy and preference-light. Grok&#8217;s looks preference-heavy and capability-light. Anthropic&#8217;s Opus variants cluster near the top on both axes, which is the closest thing to a diagonal-aligned lab in the current frontier. That convergence is unusual. It is easier to be good on one scoring system than both at once.</p>
+<h2 id="gdpval-aa-elo-the-newer-pairwise-measure">GDPval-AA Elo, the newer pairwise measure</h2>
+<p>A second Elo-style leaderboard is worth knowing about, because it shows how different a preference number looks when the voters are different. Artificial Analysis&#8217;s GDPval-AA uses the same Bradley-Terry fitted-model machinery as Chatbot Arena. The judging difference is what it evaluates.</p>
+<p>GDPval-AA runs 1,320 real-world, economically-valuable tasks spanning 44 occupations across nine major U.S. GDP-contributing industries. Models get shell access and web browsing via AA&#8217;s Stirrup harness. Blind pairwise comparisons between model outputs and reference outputs feed the Bradley-Terry fit. Bootstrap confidence intervals, anchor score set so GPT-5.1 Non-Reasoning equals exactly 1,000 Elo.</p>
+<p>As of the April 19, 2026 fetch, the top of GDPval-AA reads: Claude Opus 4.7 (Adaptive Reasoning Max Effort) at 1753. Claude Sonnet 4.6 (Adaptive Reasoning Max Effort) at 1675. GPT-5.4 xhigh at 1674. Claude Opus 4.6 (Adaptive Reasoning Max Effort) at 1619. Opus 4.7 has a 79-Elo lead on second place. Under Bradley-Terry, a 79-Elo gap is a 61 percent expected win rate.</p>
+<p>The thing worth noticing is Gemini 3.1 Pro Preview. It ties for first on the Intelligence Index composite at 57. On GDPval-AA it sits at 1314, a 439-Elo gap behind Opus 4.7, which maps to roughly a 92 percent expected win rate for the Anthropic model in a head-to-head agentic task. Same lab&#8217;s model tied for first on a capability composite; nearly saturated against on a pairwise agentic Elo. The same thing happens in the reverse direction when you move from GDPval-AA back to Chatbot Arena: Opus 4.7 at Arena 1505 holds a roughly coin-flip gap over Gemini at 1492, not the 92 percent that GDPval-AA implies. The two preference systems disagree because their task distributions disagree.</p>
+<p>Treat any headline number skeptically until you know which voter pool produced it.</p>
+<h2 id="how-to-read-arena-elo-honestly">How to read Arena Elo honestly</h2>
+<p>A few rules of thumb that hold up across snapshots.</p>
+<p>Twenty Elo is coin flip. If the top six models span 20 points, the rank order inside that cluster is a statement about sample size and user distribution, not model quality. Do not let a three-place swing from one week to the next change your procurement decision.</p>
+<p>Toggle style control for anything real. If you are evaluating a model for writing tasks where length and format discipline matter, the style-controlled rankings are the honest number. If you want a conversational &#8220;what do users like&#8221; read, leave it off.</p>
+<p>Check the category boards. A model that leads Overall and trails Coding by 40 Elo is telling you something. A lab that owns the Coding top-five and places sixth on Math is telling you something else. The Overall board compresses category signal into a single mean, and the mean hides most of the interesting structure.</p>
+<p>Anchor to capability composites before you anchor to Arena rank. The Arena answers &#8220;which model do users prefer when typing whatever they felt like typing.&#8221; <a href="/gpqa-diamond-score-explained-ai-benchmark-2026/">GPQA Diamond answers whether a model can beat a PhD on graduate science, which is a different question</a>. GDPval-AA answers whether a model can do a day of work. Decide what you are optimizing for, then pick the ranking that measures it.</p>
+<p>Watch the confidence intervals. The live leaderboard shows plus-or-minus margins for each entry, often plus-or-minus 5 to plus-or-minus 11 Elo. Many outlets that re-publish Arena rankings strip those intervals out. The intervals are the honest part of the number.</p>
+<p>Treat the leaderboard date as part of the claim. An Arena rank from February is not the same number as an Arena rank from April. Arena votes arrive continuously and the BT fit updates accordingly.</p>
+<h2 id="the-critique-machine-access-and-selective-disclosure">The critique: machine access and selective disclosure</h2>
+<p>The first layer of critique is the one above: the primary source is fetch-hostile. When the canonical URL for the most-cited AI ranking 301-redirects to a rebrand with no public machine-readable leaderboard, the &#8220;leaderboard&#8221; is effectively what one person with a browser says it is at a given moment. That is not a conspiracy; it is a technical choice. But it is a technical choice that makes the ranking harder to audit and easier to misquote.</p>
+<p>The second layer is academic. On April 29, 2025, a thirteen-author team led by Shivalika Singh at Cohere Labs, with co-authors from AI2, Princeton, Stanford, Waterloo, and UW, and Sara Hooker as senior author, posted &#8220;The Leaderboard Illusion&#8221; to arXiv. The paper runs sixty-eight pages. Its headline findings: Meta tested twenty-seven private Llama-4 variants on the Arena in the runup to the Llama-4 release and disclosed only the best one. Google received an estimated 19.2 percent of all Arena votes. OpenAI received 20.4 percent. Eighty-three open-weight models combined received 29.7 percent. Under the paper&#8217;s experimental setup, access to Arena data yielded up to 112 percent relative performance gains on the Arena distribution itself. The paper calls this &#8220;selective disclosure&#8221; and &#8220;sampling disparity.&#8221;</p>
+<p>LMArena responded on its official blog. The response argues the paper undercounts open-weight models (claiming 40.9 percent share vs the paper&#8217;s 8.8 percent), that pre-release testing boosts performance by only about 11 Elo after 50 tests and 3,000 votes rather than the paper&#8217;s larger numbers, and that &#8220;any model provider can submit as many public and private variants as they would like, as long as they have capacity for it.&#8221; They also note that their policy on evaluating unreleased models has been publicly posted since March 1, 2024.</p>
+<p>Simon Willison called LMArena&#8217;s response &#8220;disappointing&#8221; because it sidesteps the core complaint. Vendors can submit many variants, see which one performs best, and publish only that one. Even if every number in the Cohere paper were off by half, the selective-disclosure dynamic is real and the response does not refute it. The honest fix, per Willison, is a transparency footnote showing how many variants each vendor tested.</p>
+<p>Ray Perrault, co-director of the Stanford AI Index 2026, makes the broader point that applies to every AI ranking, Arena included. &#8220;Knowing that a benchmark for legal reasoning has 75 percent accuracy tells us little about how well it would fit in a law practice&#8217;s activities.&#8221; Arena&#8217;s 1505 Elo tells you Opus 4.7 Thinking is marginally preferred by Arena voters over its next closest peer. It does not tell you whether the model will hold up on your actual workload. No leaderboard can.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3><span class="ez-toc-section" id="What_is_the_LMSys_Arena_Elo_rating"></span><strong>What is the LMSys Arena Elo rating?</strong><span class="ez-toc-section-end"></span></h3>
+<p>It is a ranking score produced from pairwise human preference votes between two anonymized model responses to the same prompt. The &#8220;Elo&#8221; label is a UI convention. Since December 2023 the underlying math is a Bradley-Terry model fitted via maximum-likelihood estimation with bootstrap confidence intervals. LMSys Arena launched in April 2023 out of a UC Berkeley consortium led by Wei-Lin Chiang, Lianmin Zheng, and Ion Stoica. The paper appeared at ICML 2024.</p>
+<h3><span class="ez-toc-section" id="Which_model_leads_LMSys_Arena_in_April_2026"></span><strong>Which model leads LMSys Arena in April 2026?</strong><span class="ez-toc-section-end"></span></h3>
+<p>On the live arena.ai text leaderboard as of April 17-19, 2026, Claude Opus 4.7 Thinking leads at roughly 1505 Elo, followed by Claude Opus 4.6 Thinking at 1503, Claude Opus 4.7 at 1498, Claude Opus 4.6 at 1497, and Meta&#8217;s muse-spark at 1496. Anthropic holds four of the top five slots. All numbers marked &#8220;reported&#8221; because Arena Elo updates continuously and lmarena.ai no longer exposes a machine-readable leaderboard API.</p>
+<h3><span class="ez-toc-section" id="Why_does_the_leaderboard_rank_differ_from_capability_benchmarks"></span><strong>Why does the leaderboard rank differ from capability benchmarks?</strong><span class="ez-toc-section-end"></span></h3>
+<p>Arena prompts are drawn from whatever users happen to type, which skews toward conversational and open-ended tasks. Capability composites like the Artificial Analysis Intelligence Index weight expert-vetted evaluations such as GDPval-AA, Terminal-Bench Hard, HLE, and GPQA Diamond. The two distributions reward different strengths. Gemini 3.1 Pro Preview ties for first on the Intelligence Index at 57 but sits sixth on Arena. Grok 4.20 Beta1 sits in the Arena top ten but posts an Intelligence Index of 49.</p>
+<h3><span class="ez-toc-section" id="What_is_the_Leaderboard_Illusion_paper"></span><strong>What is the Leaderboard Illusion paper?</strong><span class="ez-toc-section-end"></span></h3>
+<p>A sixty-eight-page academic critique posted to arXiv on April 29, 2025 by thirteen authors led by Shivalika Singh at Cohere Labs, with Sara Hooker as senior author and collaborators from AI2, Princeton, Stanford, Waterloo, and UW. The paper documents twenty-seven private Meta Llama-4 variants tested on Arena before release with only the best one disclosed, along with an estimated 19.2 percent of votes going to Google and 20.4 percent to OpenAI versus 29.7 percent to 83 open-weight models combined. LMArena responded disputing several figures; Simon Willison called the response &#8220;disappointing&#8221; for sidestepping the selective-disclosure complaint.</p>
+<h3><span class="ez-toc-section" id="What_is_style_control_in_the_Arena"></span><strong>What is style control in the Arena?</strong><span class="ez-toc-section-end"></span></h3>
+<p>A regression toggle launched on August 28, 2024 that separates the effect of presentation (answer length, markdown headers, bold, lists) from substantive content in the Bradley-Terry fit. Length was the dominant confound, with a coefficient in the 0.249 to 0.267 range. Style-controlled rankings differ from the default Overall ranking, sometimes by several places.</p>
+<h3><span class="ez-toc-section" id="What_is_GDPval-AA_and_how_is_it_different_from_Chatbot_Arena"></span><strong>What is GDPval-AA and how is it different from Chatbot Arena?</strong><span class="ez-toc-section-end"></span></h3>
+<p>GDPval-AA is Artificial Analysis&#8217;s own pairwise leaderboard, fitted with the same Bradley-Terry machinery as Arena but judged on 1,320 real-world, economically-valuable tasks spanning 44 occupations across nine major U.S. GDP-contributing industries. Models get shell access and web browsing via AA&#8217;s Stirrup harness. As of April 19, 2026, Claude Opus 4.7 leads at 1753 Elo, followed by Claude Sonnet 4.6 at 1675, GPT-5.4 xhigh at 1674, and Claude Opus 4.6 at 1619. Gemini 3.1 Pro Preview sits at 1314, a 439-Elo gap behind Opus 4.7.</p>
+<h3><span class="ez-toc-section" id="Is_LMSys_Arena_Elo_reliable_for_model_selection"></span><strong>Is LMSys Arena Elo reliable for model selection?</strong><span class="ez-toc-section-end"></span></h3>
+<p>It is a useful signal, not a canonical ranking. A 20-Elo spread is roughly a coin flip, so fine-grained rank differences in the top cluster do not carry procurement weight. Toggle style control, check the category boards that match your actual workload, and treat Arena Elo as one of at least two or three rankings you cross-reference. The Intelligence Index, GDPval-AA, and task-specific benchmarks like Terminal-Bench Hard or SWE-bench Verified answer different questions. Pick the ranking that measures what you are optimizing for.</p>
+<p><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"LMSys Arena Elo in 2026: How to Actually Read the AI Leaderboard","description":"The LMSys Chatbot Arena ranking is a human preference poll scored with a Bradley-Terry model, not a benchmark. As of April 19, 2026 Claude Opus 4.7 Thinking leads at roughly 1505 Elo with Anthropic holding four of the top five slots inside a 20-point coin-flip cluster. What the leaderboard measures, how Arena rankings diverge from Intelligence Index capability scores, and what the Cohere 'Leaderboard Illusion' paper showed about selective disclosure.","image":["https://smartchunks.com/wp-content/uploads/2026/04/08-lmsys-arena.webp","https://smartchunks.com/wp-content/uploads/2026/04/08-arena-vs-index-scatter.webp"],"datePublished":"2026-04-19T18:30:29.806Z","dateModified":"2026-04-19T18:30:29.816Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","AI Benchmarks","Large Language Models","Content Automation","AI Tools","Editorial"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/lmsys-arena-elo-leaderboard-explained-2026/"}}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the LMSys Arena Elo rating?","acceptedAnswer":{"@type":"Answer","text":"It is a ranking score produced from pairwise human preference votes between two anonymized model responses to the same prompt. The \"Elo\" label is a UI convention. Since December 2023 the underlying math is a Bradley-Terry model fitted via maximum-likelihood estimation with bootstrap confidence intervals. LMSys Arena launched in April 2023 out of a UC Berkeley consortium led by Wei-Lin Chiang, Lianmin Zheng, and Ion Stoica. The paper appeared at ICML 2024."}},{"@type":"Question","name":"Which model leads LMSys Arena in April 2026?","acceptedAnswer":{"@type":"Answer","text":"On the live arena.ai text leaderboard as of April 17-19, 2026, Claude Opus 4.7 Thinking leads at roughly 1505 Elo, followed by Claude Opus 4.6 Thinking at 1503, Claude Opus 4.7 at 1498, Claude Opus 4.6 at 1497, and Meta's muse-spark at 1496. Anthropic holds four of the top five slots. All numbers marked \"reported\" because Arena Elo updates continuously and lmarena.ai no longer exposes a machine-readable leaderboard API."}},{"@type":"Question","name":"Why does the leaderboard rank differ from capability benchmarks?","acceptedAnswer":{"@type":"Answer","text":"Arena prompts are drawn from whatever users happen to type, which skews toward conversational and open-ended tasks. Capability composites like the Artificial Analysis Intelligence Index weight expert-vetted evaluations such as GDPval-AA, Terminal-Bench Hard, HLE, and GPQA Diamond. The two distributions reward different strengths. Gemini 3.1 Pro Preview ties for first on the Intelligence Index at 57 but sits sixth on Arena. Grok 4.20 Beta1 sits in the Arena top ten but posts an Intelligence Index of 49."}},{"@type":"Question","name":"What is the Leaderboard Illusion paper?","acceptedAnswer":{"@type":"Answer","text":"A sixty-eight-page academic critique posted to arXiv on April 29, 2025 by thirteen authors led by Shivalika Singh at Cohere Labs, with Sara Hooker as senior author and collaborators from AI2, Princeton, Stanford, Waterloo, and UW. The paper documents twenty-seven private Meta Llama-4 variants tested on Arena before release with only the best one disclosed, along with an estimated 19.2 percent of votes going to Google and 20.4 percent to OpenAI versus 29.7 percent to 83 open-weight models combined. LMArena responded disputing several figures; Simon Willison called the response \"disappointing\" for sidestepping the selective-disclosure complaint."}},{"@type":"Question","name":"What is style control in the Arena?","acceptedAnswer":{"@type":"Answer","text":"A regression toggle launched on August 28, 2024 that separates the effect of presentation (answer length, markdown headers, bold, lists) from substantive content in the Bradley-Terry fit. Length was the dominant confound, with a coefficient in the 0.249 to 0.267 range. Style-controlled rankings differ from the default Overall ranking, sometimes by several places."}},{"@type":"Question","name":"What is GDPval-AA and how is it different from Chatbot Arena?","acceptedAnswer":{"@type":"Answer","text":"GDPval-AA is Artificial Analysis's own pairwise leaderboard, fitted with the same Bradley-Terry machinery as Arena but judged on 1,320 real-world, economically-valuable tasks spanning 44 occupations across nine major U.S. GDP-contributing industries. Models get shell access and web browsing via AA's Stirrup harness. As of April 19, 2026, Claude Opus 4.7 leads at 1753 Elo, followed by Claude Sonnet 4.6 at 1675, GPT-5.4 xhigh at 1674, and Claude Opus 4.6 at 1619. Gemini 3.1 Pro Preview sits at 1314, a 439-Elo gap behind Opus 4.7."}},{"@type":"Question","name":"Is LMSys Arena Elo reliable for model selection?","acceptedAnswer":{"@type":"Answer","text":"It is a useful signal, not a canonical ranking. A 20-Elo spread is roughly a coin flip, so fine-grained rank differences in the top cluster do not carry procurement weight. Toggle style control, check the category boards that match your actual workload, and treat Arena Elo as one of at least two or three rankings you cross-reference. The Intelligence Index, GDPval-AA, and task-specific benchmarks like Terminal-Bench Hard or SWE-bench Verified answer different questions. Pick the ranking that measures what you are optimizing for."}}]}</script><br />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://smartchunks.com/category/analysis/"},{"@type":"ListItem","position":3,"name":"LMSys Arena Elo in 2026: How to Actually Read the AI Leaderboard"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Ai Benchmarks</span><span>Artificial Analysis</span><span>Claude Opus 4 7</span><span>Frontier Ai</span><span>Gemini 3 1 Pro</span><span>Gpt 5 4</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/artificial-analysis-intelligence-index-april-2026-explained/"><div class="poster__img"><img src="/posters/51337.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 19, 2026</span><span>16 min read</span></div><h3 class="poster__title">Artificial Analysis Intelligence Index April 2026: What the Numbers Actually Mean</h3></a><a class="poster" href="/gemini-3-1-pro-benchmarks-gpqa-hle-lmsys-frontiermath/"><div class="poster__img"><img src="/posters/51314.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 18, 2026</span><span>15 min read</span></div><h3 class="poster__title">Gemini 3.1 Pro Benchmark Results, Decoded: GPQA, HLE, LMSys, FrontierMath</h3></a><a class="poster" href="/how-to-read-ai-benchmark-without-being-fooled/"><div class="poster__img"><img src="/posters/51474.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Apr 27, 2026</span><span>23 min read</span></div><h3 class="poster__title">How to Read an AI Benchmark Without Being Fooled</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

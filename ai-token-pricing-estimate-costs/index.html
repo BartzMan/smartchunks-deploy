@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Token Pricing: Why A 9,500-Token Chat Bills 59,000</title>
+<meta name="description" content="AI token pricing explained with worked math: why output costs more than input, how to estimate tokens from words, and the hidden costs that inflate your bill.">
+<link rel="canonical" href="https://smartchunks.com/ai-token-pricing-estimate-costs/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Token Pricing: Why A 9,500-Token Chat Bills 59,000">
+<meta property="og:description" content="AI token pricing explained with worked math: why output costs more than input, how to estimate tokens from words, and the hidden costs that inflate your bill.">
+<meta property="og:url" content="https://smartchunks.com/ai-token-pricing-estimate-costs/">
+<meta property="og:image" content="https://smartchunks.com/wp-content/uploads/2026/11/ai-token-pricing-estimate-costs.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A 9,500-Token Chat Bills 59,000. Here’s Where the Rest Goes", "description": "AI token pricing explained with worked math: why output costs more than input, how to estimate tokens from words, and the hidden costs that inflate your bill.", "datePublished": "2026-11-18T07:00:08", "dateModified": "2026-11-18T07:00:08", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/wp-content/uploads/2026/11/ai-token-pricing-estimate-costs.webp"], "mainEntityOfPage": "https://smartchunks.com/ai-token-pricing-estimate-costs/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "A 9,500-Token Chat Bills 59,000. Here’s Where the Rest Goes", "item": "https://smartchunks.com/ai-token-pricing-estimate-costs/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">A 9,500-Token Chat Bills 59,000. Here’s Where the Rest Goes</h1>
+      <p class="art-dek">AI models charge by the token, and the visible text is only part of the bill. Here is the line-by-line math behind one request, one conversation and one month, plus a formula for estimating tokens before you build.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-11-18T07:00:08">Nov 18, 2026</time><span>10 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fai-token-pricing-estimate-costs%2F&amp;text=A%209%2C500-Token%20Chat%20Bills%2059%2C000.%20Here%E2%80%99s%20Where%20the%20Rest%20Goes" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fai-token-pricing-estimate-costs%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/wp-content/uploads/2026/11/ai-token-pricing-estimate-costs.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#what-is-a-token-in-plain-numbers">What is a token, in plain numbers?</a></li><li><a href="#why-ai-token-pricing-tracks-compute-not-words">Why AI token pricing tracks compute, not words</a></li><li><a href="#the-anatomy-of-one-api-request">The anatomy of one API request</a></li><li><a href="#the-line-items-people-forget">The line items people forget</a></li><li><a href="#what-caching-and-batching-actually-save">What caching and batching actually save</a></li><li><a href="#how-to-estimate-tokens-before-you-build">How to estimate tokens before you build</a></li><li><a href="#is-the-cheapest-per-token-model-actually-cheapest">Is the cheapest per-token model actually cheapest?</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Take one hypothetical ten-turn customer support chat, the most ordinary job an AI bot does, and compare what&#8217;s on screen with what&#8217;s on the invoice. Add up every word on screen, including the hidden instructions, and you get about 9,500 tokens of text. The API bill for that same chat counts roughly 59,000.</p>
+<p>Nobody is overcharging you. AI token pricing bills every token the model reads and every token it writes, on every single call. A chat model rereads the whole conversation each time it replies. Once you see where the extra 49,500 tokens come from, you can estimate any AI feature&#8217;s cost before you build it, and often cut that cost in half.</p>
+<h2 id="what-is-a-token-in-plain-numbers">What is a token, in plain numbers?</h2>
+<p>A token is a chunk of text the model processes as one unit. Sometimes it&#8217;s a whole word (&#8220;the&#8221;). Sometimes it&#8217;s a fragment (&#8220;unbeliev&#8221; + &#8220;able&#8221;). Spaces and punctuation get folded in too. The model never sees letters. It sees a sequence of token IDs.</p>
+<p>For English prose, OpenAI&#8217;s rule of thumb is that one token is about four characters, or about three-quarters of a word. Flip that around for estimating:</p>
+<ul>
+<li><strong>English prose:</strong> tokens ≈ words × 1.33. A 1,500-word article is roughly 2,000 tokens.</li>
+<li><strong>Code, JSON and markup:</strong> brackets, indentation and symbols each eat tokens. Characters ÷ 3 is a safer working estimate than ÷ 4.</li>
+<li><strong>Other languages:</strong> many non-English languages, especially those with non-Latin scripts, need noticeably more tokens to say the same thing. If your users write in Hindi, Japanese or Arabic, count a real sample rather than trusting the English ratio.</li>
+<li><strong>Images and files:</strong> these are converted into tokens too, scaled by resolution or page count. Anthropic, for example, counts an image in 28-by-28-pixel patches, so a larger image costs more tokens.</li>
+</ul>
+<p>One caveat. Each model family uses its own tokenizer, so identical text produces different counts across vendors, and sometimes across versions from the same vendor. Anthropic says the tokenizer in its newer models produces about 30% more tokens for the same text than the one before it. Rules of thumb get you to a budget. For a real number, paste sample text into a counter such as <a href="https://platform.openai.com/tokenizer" target="_blank" rel="noopener">OpenAI&#8217;s tokenizer tool</a>, or read the usage field the API returns with every response.</p>
+<h2 id="why-ai-token-pricing-tracks-compute-not-words">Why AI token pricing tracks compute, not words</h2>
+<p>Providers price per token because tokens are what cost them money. Every token passes through the full model. More tokens means more GPU time and more memory, almost linearly.</p>
+<p>The split between input and output prices comes from how inference actually runs. Input tokens are processed in one parallel sweep, called prefill. The GPU handles thousands of them at once, efficiently. Output tokens are generated one at a time, called decode. Each new token requires another pass through the model, and the hardware spends much of that time waiting on memory rather than calculating. (The prefill/decode split is so central to serving costs that engineers build whole systems around it, as in <a href="/fluidpd-in-place-elasticity-prefill-decode-llm-serving/">FluidPD&#8217;s approach to reassigning GPU roles mid-flight</a>.)</p>
+<p>That&#8217;s why output tokens cost several times more than input tokens. On current list prices at Anthropic, OpenAI and Google (see <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener">Anthropic&#8217;s API pricing page</a> for one example), output usually runs about five to eight times the input price. It&#8217;s also why, for most requests, your question is cheap to read and the answer is expensive to write.</p>
+<p>Long contexts carry a cost too. The model keeps a memory structure (the KV cache) for everything it has read, and that grows with every token. Some providers charge a higher rate above a certain prompt length: at the time of writing, OpenAI&#8217;s newest models above 272,000 input tokens, Gemini 3.1 Pro above 200,000 and Claude Haiku 5.5 above 100,000. Price is not the only downside, either: <a href="/ai-context-window-bigger-worse/">long contexts also blur the model&#8217;s focus</a>.</p>
+<h2 id="the-anatomy-of-one-api-request">The anatomy of one API request</h2>
+<p>Here is a single request to a support bot, priced against a hypothetical model at $3 per million input tokens and $15 per million output tokens. These are illustrative round numbers, not any vendor&#8217;s current rate card.</p>
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Line item</th>
+<th>Type</th>
+<th>Tokens</th>
+<th>Rate per million</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System prompt (instructions, tone, rules)</td>
+<td>Input</td>
+<td>1,500</td>
+<td>$3</td>
+<td>$0.0045</td>
+</tr>
+<tr>
+<td>Customer&#8217;s message</td>
+<td>Input</td>
+<td>500</td>
+<td>$3</td>
+<td>$0.0015</td>
+</tr>
+<tr>
+<td>Retrieved help-center articles</td>
+<td>Input</td>
+<td>4,000</td>
+<td>$3</td>
+<td>$0.0120</td>
+</tr>
+<tr>
+<td>Model&#8217;s answer</td>
+<td>Output</td>
+<td>800</td>
+<td>$15</td>
+<td>$0.0120</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>6,800</strong></td>
+<td></td>
+<td><strong>$0.0300</strong></td>
+</tr>
+</tbody>
+</table></div><figcaption>One hypothetical support-bot request. Output is 12% of the tokens and 40% of the cost.</figcaption></figure>
+<p>Three cents. That seems trivial, and per request it is. Two things in the table matter more than the total.</p>
+<p>First, the customer&#8217;s actual question is the smallest line. The scaffolding around it (instructions plus retrieved documents) is eleven times bigger. Second, the 800-token answer costs as much as 4,000 tokens of documents. If you only optimize prompt length, you&#8217;re working on the cheaper half of the bill.</p>
+<h2 id="the-line-items-people-forget">The line items people forget</h2>
+<p>The single request above is the honest case. Real applications add costs that never appear on screen.</p>
+<h3><span class="ez-toc-section" id="Conversation_history_is_re-billed_every_turn"></span>Conversation history is re-billed every turn<span class="ez-toc-section-end"></span></h3>
+<p>Language models are stateless. They don&#8217;t remember the previous message. To keep a conversation going, your app sends the entire history again with every new turn, and you pay input rates for all of it, every time.</p>
+<p>Run the numbers on a ten-turn chat. Keep the 1,500-token system prompt, and assume each turn adds a 300-token customer message and a 500-token reply.</p>
+<ul>
+<li>Turn 1 input: 1,500 + 300 = <strong>1,800 tokens</strong></li>
+<li>Turn 5 input: 1,500 + (4 × 800) + 300 = <strong>5,000 tokens</strong></li>
+<li>Turn 10 input: 1,500 + (9 × 800) + 300 = <strong>9,000 tokens</strong></li>
+</ul>
+<p>Summed across all ten turns, that&#8217;s 54,000 input tokens plus 5,000 output tokens. That&#8217;s the 59,000 from the opening, against 9,500 tokens of unique text. At our hypothetical rates, the chat costs $0.162 for input and $0.075 for output, or about $0.24 in total.</p>
+<p>The growth is quadratic. A 20-turn chat on the same pattern bills about 188,000 input tokens, not the 108,000 you&#8217;d get by simply doubling. Double the conversation and the input bill here more than triples, and the multiplier creeps toward four as chats get longer. This is why long-running agents get expensive fast.</p>
+<h3><span class="ez-toc-section" id="Thinking_tokens_are_invisible_but_billable"></span>Thinking tokens are invisible but billable<span class="ez-toc-section-end"></span></h3>
+<p>Reasoning models work through a problem before answering. Anthropic, OpenAI and Google all bill those intermediate thinking tokens as output tokens, even when the raw reasoning is hidden or only a summary comes back.</p>
+<p>Say a reasoning model thinks for 3,000 tokens before writing a 500-token answer. You pay output rates on 3,500 tokens: $0.0525 at our hypothetical $15 per million, versus $0.0075 for the answer alone. That&#8217;s seven times the cost for a reply that looks identical in length. The major APIs let you rein this in with an effort setting or a cap on output tokens. For routine questions, use it.</p>
+<h3><span class="ez-toc-section" id="System_prompts_tools_and_retrieved_documents"></span>System prompts, tools and retrieved documents<span class="ez-toc-section-end"></span></h3>
+<p>Every tool definition you give a model (its name, description and parameter schema) is input text, sent on every call. Ten tools with detailed schemas can add a few thousand tokens before the user types a word. The same goes for retrieval: pulling eight document chunks &#8220;to be safe&#8221; when three would answer the question multiplies the biggest line in the table above.</p>
+<h3><span class="ez-toc-section" id="Retries_and_failures"></span>Retries and failures<span class="ez-toc-section-end"></span></h3>
+<p>Malformed JSON, a failed tool call, a user hitting &#8220;regenerate&#8221;. Each one is a full request, billed in full, history included. Agent loops that retry on errors can quietly double a task&#8217;s token count. A budget without a retry buffer is a budget you will miss.</p>
+<h2 id="what-caching-and-batching-actually-save">What caching and batching actually save</h2>
+<p>The re-sent history problem has a direct fix. Prompt caching lets the provider store the processed version of a prompt prefix. When the next request starts with the same tokens, those cached tokens bill at a steep discount: Anthropic, OpenAI and Google all list cached input at 90% or more off the standard rate on current models. Writing to the cache can cost extra. Anthropic charges 1.25 times the input rate for a five-minute cache entry, and OpenAI does the same on GPT-5.6 and later models.</p>
+<p>Apply it to the ten-turn chat. Assume about 80% of input tokens are cache hits (the system prompt plus earlier turns), billed at 10% of the input rate, and ignore the small write premium to keep the arithmetic clean:</p>
+<ul>
+<li>Effective input rate: (0.2 × $3) + (0.8 × $0.30) = <strong>$0.84 per million</strong>, down from $3</li>
+<li>Input cost: 54,000 tokens × $0.84 per million = <strong>$0.045</strong>, down from $0.162</li>
+<li>Total chat cost: $0.045 + $0.075 = <strong>about $0.12</strong>, down from $0.24</li>
+</ul>
+<p>Caching halves the bill, and notice what happened to the balance. Output is now more than 60% of the cost. Once caching is on, answer length becomes the main lever.</p>
+<p>Caching only works if the start of your prompt stays byte-for-byte identical. Put stable content (instructions, tool definitions, reference documents) first and variable content (the user&#8217;s message, timestamps) last. A timestamp at the top of a system prompt breaks the cache on every call. <a href="/prompt-caching-worked-example-ai-bill/">This worked example of a support bot&#8217;s cache bill</a> shows one stray timestamp more than quadrupling the monthly total.</p>
+<p>Batching is the other discount. If results can wait hours rather than seconds, for jobs like tagging a product catalog, summarizing last week&#8217;s tickets or translating archives, batch APIs cut prices by about half. Anthropic, OpenAI and Google all price batch requests at roughly 50% of the standard rate.</p>
+<h2 id="how-to-estimate-tokens-before-you-build">How to estimate tokens before you build</h2>
+<p>The estimate takes five steps and fits on a napkin.</p>
+<ol>
+<li><strong>Write out one realistic request.</strong> Real system prompt, real retrieved documents, a real user message. Count it with a tokenizer, or use the words × 1.33 rule for a rough pass.</li>
+<li><strong>Estimate the output, then pad it.</strong> Generate ten sample answers and average them. Models run longer than you expect. Add thinking tokens if you&#8217;re using a reasoning model.</li>
+<li><strong>Model the conversation, not the message.</strong> If users go back and forth, use the history math above. Average turns per session matter more than average message length.</li>
+<li><strong>Multiply by volume.</strong> Requests per day × 30.</li>
+<li><strong>Add 20-30% for retries, regenerations and the long tail of unusually long sessions.</strong></li>
+</ol>
+<p>The formula behind it:</p>
+<pre><code>monthly cost = sessions × [(input tokens × input rate) + (output tokens × output rate)] ÷ 1,000,000 × 1.25</code></pre>
+<p>Scale up the support bot. Say it handles 300 chats a day, or 9,000 a month, at $0.24 each uncached. That comes to $2,160 a month before buffer, or about $2,700 with it. Turn on caching and the same traffic costs about $1,080, or $1,350 buffered. Cap answers at 300 tokens instead of 500 and output falls to $0.045 per chat. Shorter replies also shrink the history re-sent on later turns, so input drops to about 45,000 tokens. The cached total lands near $0.083 a chat, or about $750 a month before buffer.</p>
+<p>Each lever is a configuration change, not a rebuild. Without the breakdown, you wouldn&#8217;t know which one to pull.</p>
+<p>One scope note: none of this applies to flat-rate chat subscriptions, where you pay a monthly fee and hit message caps instead. Token math matters when you&#8217;re calling an API. For where flat-rate and free plans make sense, see this breakdown of <a href="/free-vs-paid-ai-models-building-websites-comparison/">free versus paid AI models for website work</a>.</p>
+<h2 id="is-the-cheapest-per-token-model-actually-cheapest">Is the cheapest per-token model actually cheapest?</h2>
+<p>Often, but not reliably. Per-token price is a rate. What you pay is rate × tokens used, and models differ widely in how many tokens they burn on the same task.</p>
+<p>A model at half the price that writes answers twice as long costs the same. One that needs a retry on a third of requests costs more. A reasoning model at a higher rate that solves a task in one pass can undercut a cheap model that takes four attempts plus your time reviewing the failures.</p>
+<p>Small models have become strong enough that routing helps. Send classification, extraction and short replies to a small model, and reserve the frontier model for the hard minority. Price cuts in that tier make this pattern more attractive. Claude Haiku 5.5 lists at a tenth of Haiku 4.5&#8217;s per-token price, though it also counts the same text as roughly 30% more tokens, which is why the real saving is smaller than the rate card suggests (more on <a href="/anthropic-claude-haiku-5-5-75-percent-cheaper/">Haiku 5.5&#8217;s lower running costs</a>).</p>
+<p>The fair comparison is cost per completed task. Run 50 real tasks through two candidate models, total the usage fields, and divide by the number of tasks each one got right. That number beats any rate card.</p>
+<p>When you price an AI feature, price the full conversation, measure real output length, and turn on caching before you decide anything else. If the cost still doesn&#8217;t work after those three steps, the problem is the feature design, not the model.</p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/ai-agents-vs-chatbots-vs-workflows/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-agents-vs-chatbots-vs-workflows.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 20, 2026</span><span>12 min read</span></div><h3 class="poster__title">AI Agents vs Chatbots vs Workflows: It’s Not About Intelligence</h3></a><a class="poster" href="/fine-tuning-vs-rag-vs-prompting/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/fine-tuning-vs-rag-vs-prompting.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 25, 2026</span><span>14 min read</span></div><h3 class="poster__title">Fine-Tuning Teaches Your Model to Sound Right, Not Be Right</h3></a><a class="poster" href="/why-ai-models-hallucinate-myths/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/why-ai-models-hallucinate-myths.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 27, 2026</span><span>12 min read</span></div><h3 class="poster__title">AI Hallucinations Aren’t Random. 8 Myths That Keep Burning You</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

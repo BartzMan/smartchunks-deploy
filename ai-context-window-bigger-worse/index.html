@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Context Window: Why The Model Misses What It Can See</title>
+<meta name="description" content="An AI context window is working memory, not storage. Here&#x27;s why bigger windows can backfire, from lost-in-the-middle to distractors, and what to do.">
+<link rel="canonical" href="https://smartchunks.com/ai-context-window-bigger-worse/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI Context Window: Why The Model Misses What It Can See">
+<meta property="og:description" content="An AI context window is working memory, not storage. Here&#x27;s why bigger windows can backfire, from lost-in-the-middle to distractors, and what to do.">
+<meta property="og:url" content="https://smartchunks.com/ai-context-window-bigger-worse/">
+<meta property="og:image" content="https://smartchunks.com/wp-content/uploads/2026/10/ai-context-window-bigger-worse-1.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Contract Fit. The AI Still Cited the Wrong Clause.", "description": "An AI context window is working memory, not storage. Here's why bigger windows can backfire, from lost-in-the-middle to distractors, and what to do.", "datePublished": "2026-10-19T07:00:10", "dateModified": "2026-10-19T07:00:10", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/wp-content/uploads/2026/10/ai-context-window-bigger-worse-1.webp"], "mainEntityOfPage": "https://smartchunks.com/ai-context-window-bigger-worse/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Analysis", "item": "https://smartchunks.com/analysis/"}, {"@type": "ListItem", "position": 3, "name": "The Contract Fit. The AI Still Cited the Wrong Clause.", "item": "https://smartchunks.com/ai-context-window-bigger-worse/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/" aria-current=page>Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/analysis/">Analysis</a>
+      <h1 class="art-title">The Contract Fit. The AI Still Cited the Wrong Clause.</h1>
+      <p class="art-dek">A context window is the model’s working memory, not a filing cabinet. Here’s what it holds, how attention spreads across it, and why stuffing it full can make answers worse.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-10-19T07:00:10">Oct 19, 2026</time><span>11 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fai-context-window-bigger-worse%2F&amp;text=The%20Contract%20Fit.%20The%20AI%20Still%20Cited%20the%20Wrong%20Clause." target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fai-context-window-bigger-worse%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/wp-content/uploads/2026/10/ai-context-window-bigger-worse-1.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#what-an-ai-context-window-actually-holds">What an AI context window actually holds</a></li><li><a href="#the-window-is-a-desk-not-a-filing-cabinet">The window is a desk, not a filing cabinet</a></li><li><a href="#how-a-model-reads-everything-at-once">How a model reads everything at once</a></li><li><a href="#why-a-bigger-context-window-can-make-answers-worse">Why a bigger context window can make answers worse</a></li><li><a href="#why-%e2%80%9cperfect-needle-in-a-haystack%e2%80%9d-scores-mislead">Why “perfect needle-in-a-haystack” scores mislead</a></li><li><a href="#when-a-huge-window-genuinely-earns-its-keep">When a huge window genuinely earns its keep</a></li><li><a href="#how-to-get-better-answers-from-long-prompts">How to get better answers from long prompts</a></li><li><a href="#fill-it-with-what-the-answer-needs">Fill it with what the answer needs</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<p>Picture it: you paste a 300-page supplier contract into a chatbot, ask which clause covers late-delivery penalties, and it can confidently cite the wrong one. The model didn&#8217;t run out of room. The contract fit with space to spare. It just didn&#8217;t use what it could see.</p>
+<p>That gap between what fits in an AI context window and what the model actually pays attention to is the most misunderstood idea in working with language models. The context window is the model&#8217;s working memory: every token it can see in one request. A bigger window lets you hand over more material. It doesn&#8217;t guarantee the model reads that material well, and past a certain point, more can make answers worse.</p>
+<h2 id="what-an-ai-context-window-actually-holds">What an AI context window actually holds</h2>
+<p>A context window is measured in tokens, not words or pages. A token is a chunk of text, often a word or a piece of one. For English prose, a common rule of thumb is about four characters, or roughly three-quarters of a word, per token. Code, tables and many non-English languages usually take more tokens per word, so the same &#8220;page&#8221; costs more.</p>
+<p>Frontier models now commonly offer windows from around 200,000 tokens up to 1 million. Anthropic&#8217;s current Claude models, for example, ship with a <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows" target="_blank" rel="noopener">1M-token context window</a> as standard, while some older ones stop at 200,000. At three-quarters of a word per token, a million tokens is roughly 750,000 words. That is several long novels in a single prompt.</p>
+<p>The number on the spec sheet is a shared budget, though, not free space for your documents. Everything in the request draws from it. Say you&#8217;re working with a 200,000-token window on a long research task:</p>
+<ul>
+<li><strong>System prompt and instructions:</strong> 2,000 tokens</li>
+<li><strong>Tool definitions</strong> (if the model can search, run code or call APIs): 6,000 tokens</li>
+<li><strong>Conversation so far:</strong> 35,000 tokens</li>
+<li><strong>Pasted documents and tool results:</strong> 120,000 tokens</li>
+<li><strong>Room reserved for the answer:</strong> 8,000 tokens</li>
+</ul>
+<p>That&#8217;s 171,000 tokens before you&#8217;ve typed your next question. The window isn&#8217;t full, but it&#8217;s crowded. And on most APIs, the tokens the model writes in its answer count against the same window, which is why a model can cut off mid-sentence when a prompt sits close to the limit.</p>
+<h2 id="the-window-is-a-desk-not-a-filing-cabinet">The window is a desk, not a filing cabinet</h2>
+<p>The single most useful mental model: a context window is a desk, not a memory.</p>
+<p>A language model has no recollection of your last request. Each call starts from nothing. When a chat app seems to remember the conversation, it is quietly resending the entire transcript every turn, so the model rereads everything from the top before it writes a single new word. &#8220;Memory&#8221; features work the same way under the hood: stored notes get pasted back into the context, where they take up desk space like anything else.</p>
+<p>Two consequences follow from this.</p>
+<p>First, when a conversation outgrows the window, something has to go. Apps handle this differently. Some drop the oldest messages, some summarize them, some refuse to continue. If an assistant suddenly forgets a constraint you set an hour ago, the likeliest explanation is that the message containing it is no longer on the desk.</p>
+<p>Second, everything on the desk gets processed every time. A 150,000-token conversation means 150,000 tokens of reading on every turn, whether or not the new question needs any of it.</p>
+<h2 id="how-a-model-reads-everything-at-once">How a model reads everything at once</h2>
+<p>The mechanism that lets a model use its context is called attention. As the model works out each new token, attention lets it weigh every earlier token and decide how much each one matters right now. That&#8217;s how a model can connect a pronoun on page 80 to a name on page 2.</p>
+<p>The detail that matters: within each attention step, those weights are normalized so they add up to a fixed total. Attention behaves less like a floodlight that can brighten everything and more like a fixed budget shared across everything in view. Add 100,000 tokens of loosely related material, and the relevant paragraph now competes with all of it for the same share.</p>
+<p>This is a simplification. Real models stack many attention layers and heads, and they can learn to focus sharply. But it explains the core tension. A bigger window raises the ceiling on what the model can see. It doesn&#8217;t raise the amount of focus available per token.</p>
+<p>There is also a physical cost. In a standard transformer, attention compute grows faster than prompt length: double the prompt and the attention work more than doubles. The memory needed to hold the model&#8217;s running notes on every token, the KV cache, grows with length too, which is why labs invest heavily in compressing it, as the <a href="/deepseek-v41-flash-552b-parameters-kv-cache-compression/">DeepSeek-V4.1-Flash KV cache compression work</a> shows.</p>
+<h2 id="why-a-bigger-context-window-can-make-answers-worse">Why a bigger context window can make answers worse</h2>
+<p>None of this means long context is broken. It means long context has failure modes that short prompts don&#8217;t, and they show up most when you fill the window just because you can.</p>
+<h3><span class="ez-toc-section" id="The_middle_of_the_prompt_gets_less_attention"></span>The middle of the prompt gets less attention<span class="ez-toc-section-end"></span></h3>
+<p>A 2023 paper led by Stanford researchers, &#8220;Lost in the Middle,&#8221; gave models a question plus a set of documents, one of which held the answer. Accuracy was highest when the relevant document sat at the very start or very end of the context and dropped noticeably when it sat in the middle, producing a U-shaped curve.</p>
+<figure class="sc-diagram"><svg viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative U-shaped curve: models use facts at the start and end of a long prompt more reliably than facts in the middle">
+<rect x="0" y="0" width="1200" height="675" fill="#ffffff"/>
+<line x1="150" y1="560" x2="1110" y2="560" stroke="#333333" stroke-width="4"/>
+<line x1="150" y1="80" x2="150" y2="560" stroke="#333333" stroke-width="4"/>
+<path d="M170 140 C 360 440, 860 440, 1090 120" fill="none" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+<text x="110" y="320" font-family="system-ui, sans-serif" font-size="34" fill="#333333" text-anchor="middle" transform="rotate(-90 110 320)">Chance the fact gets used</text>
+<text x="190" y="615" font-family="system-ui, sans-serif" font-size="38" fill="#333333" text-anchor="middle">Start</text>
+<text x="620" y="615" font-family="system-ui, sans-serif" font-size="38" fill="#333333" text-anchor="middle">Middle</text>
+<text x="1070" y="615" font-family="system-ui, sans-serif" font-size="38" fill="#333333" text-anchor="middle">End</text>
+<text x="620" y="440" font-family="system-ui, sans-serif" font-size="38" font-weight="600" fill="#b91c1c" text-anchor="middle">The dip: facts here get missed</text>
+</svg><figcaption>Illustrative shape based on the 2023 &#8220;Lost in the Middle&#8221; findings, not measured data for any current model. Test where your own model starts missing facts.</figcaption></figure>
+<p>Today&#8217;s models handle long inputs far better than the ones in that paper, but the problem hasn&#8217;t vanished. Anthropic&#8217;s own documentation warns that accuracy and recall degrade as token count grows, and calls the effect &#8220;context rot.&#8221; The practical upshot is simple: the more material you add, the more of it ends up in the middle.</p>
+<h3><span class="ez-toc-section" id="Near-misses_are_worse_than_noise"></span>Near-misses are worse than noise<span class="ez-toc-section-end"></span></h3>
+<p>Irrelevant filler costs you a little accuracy. The more dangerous material is the kind that looks like the answer but isn&#8217;t.</p>
+<p>Chroma&#8217;s July 2025 &#8220;Context Rot&#8221; report tested 18 models and found that performance grew less reliable as input length increased, even on simple tasks. It also found that a single distractor, a passage on the same topic that doesn&#8217;t actually answer the question, was enough to lower accuracy, and that the damage grew as inputs got longer.</p>
+<p>Think back to the contract. The late-delivery penalty clause is surrounded by a force-majeure clause, a warranty clause and a termination clause, all of which mention delays, penalties and dates. Paste in last year&#8217;s draft of the same contract as well, and every one of those clauses now has a near-twin with slightly different numbers. The problem is no longer just volume. It&#8217;s a set of plausible alternatives.</p>
+<h3><span class="ez-toc-section" id="Advertised_length_is_not_usable_length"></span>Advertised length is not usable length<span class="ez-toc-section-end"></span></h3>
+<p>A model accepting a million tokens tells you nothing about how well it reasons across a million tokens. NVIDIA&#8217;s RULER benchmark, published in 2024, tested 17 long-context models on harder tasks than simple retrieval, including multi-hop tracing and aggregation. Almost all of them showed large performance drops as context grew, and although every model claimed a window of at least 32,000 tokens, only about half still performed satisfactorily at that length.</p>
+<p>The gap tends to widen with task difficulty. Finding one fact is easier than counting how many times something happens across a document, which is easier than reasoning over facts scattered through it.</p>
+<h3><span class="ez-toc-section" id="Old_instructions_fade_in_long_chats"></span>Old instructions fade in long chats<span class="ez-toc-section-end"></span></h3>
+<p>In a long conversation, your opening instruction (&#8220;always answer in British English, never invent figures&#8221;) is one message among hundreds. Later turns may contradict it, intentionally or not, and if the app trims history, it may be gone entirely. Long chats also accumulate the model&#8217;s own earlier mistakes, which it can treat as established facts and build on.</p>
+<p>That&#8217;s why a fresh conversation with a tight summary often outperforms the same conversation continued for another hour.</p>
+<h3><span class="ez-toc-section" id="You_pay_for_every_token_every_turn"></span>You pay for every token, every turn<span class="ez-toc-section-end"></span></h3>
+<p>Because the full context is resent on every turn, long contexts multiply cost. Say input costs $3 per million tokens (a hypothetical rate) and you run a 20-turn session:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Context per turn</th>
+<th>Input tokens over 20 turns</th>
+<th>Input cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>150,000 tokens</td>
+<td>3,000,000</td>
+<td>$9.00</td>
+</tr>
+<tr>
+<td>20,000 tokens</td>
+<td>400,000</td>
+<td>$1.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some models also charge a higher per-token rate once a prompt crosses a length threshold. Google&#8217;s Gemini 3.1 Pro Preview, for example, doubles its input price above 200,000 tokens, and Anthropic&#8217;s Claude Haiku 5.5 charges more above 100,000. Prompt caching softens the hit when the same prefix repeats: major providers bill cached input tokens at a fraction of the normal rate, often around a tenth.</p>
+<p>Latency follows the same curve. Before a model writes its first word, it has to process the whole prompt, a stage called prefill. Long prompts mean a longer wait for that first token, which is why research such as <a href="/rbs-attention-radius-bounded-sparse-prefill-speedup/">RBS-Attention&#8217;s claimed prefill speedup</a> targets exactly that stage.</p>
+<h2 id="why-%e2%80%9cperfect-needle-in-a-haystack%e2%80%9d-scores-mislead">Why “perfect needle-in-a-haystack” scores mislead</h2>
+<p>Launch announcements love a green heatmap. The classic test, popularized by Greg Kamradt in November 2023, hides one sentence (the &#8220;needle&#8221;) at various depths in a long run of unrelated essays and asks the model to retrieve it. Many frontier models now score near-perfectly.</p>
+<p>That&#8217;s real progress, but it measures the easiest version of the problem. The needle is usually unrelated to the surrounding text, and the question often shares exact words with it. Your actual work rarely looks like that. Your needle is a clause surrounded by similar clauses, and your question is phrased differently from the text that answers it.</p>
+<p>Read a long-context score the way you&#8217;d read any benchmark: ask what it measures, and whether it resembles your task. The <a href="/how-to-read-ai-benchmark-without-being-fooled/">four-question method for reading AI benchmarks</a> applies directly here.</p>
+<h2 id="when-a-huge-window-genuinely-earns-its-keep">When a huge window genuinely earns its keep</h2>
+<p>Long context is valuable when the task needs the whole picture at once, not just one fact from it.</p>
+<ul>
+<li><strong>Cross-referencing within one document.</strong> &#8220;Do the payment terms in section 4 conflict with anything in the appendices?&#8221; requires seeing both at once. Chopping the document into pieces would hide the conflict.</li>
+<li><strong>Code changes that touch many files.</strong> Renaming a data model or changing an API contract ripples across a codebase. A coding agent that can hold the relevant files makes fewer broken edits, which is a big part of why long-running builds like the <a href="/build-saas-mvp-with-claude-code-realistic-walkthrough/">SaaS MVP walkthrough with Claude Code</a> depend on larger context.</li>
+<li><strong>Synthesis across sources.</strong> Summarizing themes across 40 customer interviews works better when the model can compare them directly, rather than summarizing each one in isolation.</li>
+<li><strong>One-off jobs.</strong> If you need an answer from a long document once, pasting it in beats building a search pipeline you&#8217;ll never reuse.</li>
+</ul>
+<p>The common thread: in each case, most of what&#8217;s in the window is relevant to the answer. The trouble starts when most of it isn&#8217;t.</p>
+<h2 id="how-to-get-better-answers-from-long-prompts">How to get better answers from long prompts</h2>
+<p>The fixes are mostly about curation and placement, and none require switching models.</p>
+<p><strong>Put documents first and the question last.</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">Anthropic&#8217;s prompting guidance</a> recommends placing long documents at the top of the prompt and the query at the end, and says queries at the end can improve response quality by up to 30% in its tests, especially with complex, multi-document inputs. Wrapping each document in clear labels (title, date, version) also helps the model tell near-twins apart.</p>
+<p><strong>Make the model find the evidence before answering.</strong> Asking for quotes first forces the model to locate the relevant passage instead of answering from a general impression:</p>
+<pre><code>Before answering, quote the exact passages from the contract
+that are relevant to late-delivery penalties, with their clause
+numbers. Then answer using only those quotes. If no passage
+covers it, say so.</code></pre>
+<p>As a bonus, the quotes let you check the answer in seconds.</p>
+<p><strong>Cut before you paste.</strong> Strip signature blocks, boilerplate, tables of contents, duplicate drafts and appendices you don&#8217;t need. Old versions of the same document are the worst offenders, because they&#8217;re the most convincing distractors.</p>
+<p><strong>Restart long chats on purpose.</strong> When a session runs long, ask the model for a summary of decisions, constraints and open questions, check it, and paste it into a fresh chat. You lose the clutter and keep the substance.</p>
+<p><strong>Use retrieval when most of your material is irrelevant to any given question.</strong> If you&#8217;re querying a knowledge base of 2,000 documents, search for the five that matter and pass only those. A big window is for material that belongs together, not a substitute for search.</p>
+<p><strong>Run your own needle test.</strong> Take a real document from your work, plant a specific fact you know (a fake invoice number, say) about halfway through, surrounded by similar-looking numbers, and ask for it with different wording. Try it at a few lengths. Ten minutes of this tells you more about a model&#8217;s usable context for your work than any spec sheet. If you&#8217;re comparing models for a specific job, the <a href="/ai-model-selection-framework-which-frontier-for-which-job/">AI model selection framework</a> covers how to fold tests like this into the decision.</p>
+<h2 id="fill-it-with-what-the-answer-needs">Fill it with what the answer needs</h2>
+<p>Context window size tells you the ceiling. Answer quality depends on what you put under it.</p>
+<p>Before pasting anything, apply one test: would a careful human expert need this page to answer the question? If yes, include it, and put it near the top or right before the question. If no, leave it out. It isn&#8217;t harmless padding. It&#8217;s a distractor you pay for on every turn.</p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Analysis</h2></div><div class="posters"><a class="poster" href="/ai-token-pricing-estimate-costs/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-token-pricing-estimate-costs.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 18, 2026</span><span>10 min read</span></div><h3 class="poster__title">A 9,500-Token Chat Bills 59,000. Here’s Where the Rest Goes</h3></a><a class="poster" href="/ai-agents-vs-chatbots-vs-workflows/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-agents-vs-chatbots-vs-workflows.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 20, 2026</span><span>12 min read</span></div><h3 class="poster__title">AI Agents vs Chatbots vs Workflows: It’s Not About Intelligence</h3></a><a class="poster" href="/fine-tuning-vs-rag-vs-prompting/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/fine-tuning-vs-rag-vs-prompting.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Analysis</span><span>Nov 25, 2026</span><span>14 min read</span></div><h3 class="poster__title">Fine-Tuning Teaches Your Model to Sound Right, Not Be Right</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

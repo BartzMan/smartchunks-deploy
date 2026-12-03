@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researchers Use Fisher Information Geodesics To Outperform Standard Neural Network Pruning | Smart Chunks</title>
+<meta name="description" content="A new arXiv paper (2609.16129) uses Fisher information geodesic distance to beat magnitude pruning and local Fisher information pruning across MNIST and CIFAR-10, in every configuration tested.">
+<link rel="canonical" href="https://smartchunks.com/fisher-information-geodesic-pruning-outperforms-magnitude-pruning/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Researchers Use Fisher Information Geodesics To Outperform Standard Neural Network Pruning | Smart Chunks">
+<meta property="og:description" content="A new arXiv paper (2609.16129) uses Fisher information geodesic distance to beat magnitude pruning and local Fisher information pruning across MNIST and CIFAR-10, in every configuration tested.">
+<meta property="og:url" content="https://smartchunks.com/fisher-information-geodesic-pruning-outperforms-magnitude-pruning/">
+<meta property="og:image" content="https://smartchunks.com/posters/52267.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Researchers Use Fisher Information Geodesics to Outperform Standard Neural Network Pruning", "description": "A new arXiv paper (2609.16129) uses Fisher information geodesic distance to beat magnitude pruning and local Fisher information pruning across MNIST and CIFAR-10, in every configuration tested.", "datePublished": "2026-09-16T09:04:12", "dateModified": "2026-09-16T09:04:12", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52267.jpg"], "mainEntityOfPage": "https://smartchunks.com/fisher-information-geodesic-pruning-outperforms-magnitude-pruning/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "Researchers Use Fisher Information Geodesics to Outperform Standard Neural Network Pruning", "item": "https://smartchunks.com/fisher-information-geodesic-pruning-outperforms-magnitude-pruning/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">Researchers Use Fisher Information Geodesics to Outperform Standard Neural Network Pruning</h1>
+      <p class="art-dek">A new arXiv paper ditches the old rule that small weights matter less than big ones. Instead, it measures the real geometric distance a model travels when a parameter hits zero, and beats magnitude pruning and local Fisher information pruning in every single test run.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-09-16T09:04:12">Sep 16, 2026</time><span>7 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ffisher-information-geodesic-pruning-outperforms-magnitude-pruning%2F&amp;text=Researchers%20Use%20Fisher%20Information%20Geodesics%20to%20Outperform%20Standard%20Neural%20Network%20Pruning" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ffisher-information-geodesic-pruning-outperforms-magnitude-pruning%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52267.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#measuring-what-a-cut-actually-costs">Measuring What a Cut Actually Costs</a></li><li><a href="#what-this-means">What This Means</a></li><li><a href="#why-magnitude-heuristics-stuck-around-this-long">Why Magnitude Heuristics Stuck Around This Long</a></li><li><a href="#three-things-that-will-decide-if-this-sticks">Three Things That Will Decide If This Sticks</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>A new arXiv paper swaps parameter-magnitude pruning for geodesic distance measured through the Fisher information metric, calculating how far a model actually moves through probability space when a given parameter hits zero.</li>
+<li>The method was tested on fully-connected networks and vision transformers across MNIST and CIFAR-10, using 5 random seeds and pruning ratios sweeping the full 0% to 100% range.</li>
+<li>It beat both magnitude pruning and local Fisher information pruning on accuracy and Matthews correlation coefficient in every architecture and dataset combination tested.</li>
+<li>The paper (arXiv:2609.16129) was submitted September 14, 2026. It doesn&#8217;t include a code release or address computational cost at larger model scales.</li>
+</ul>
+<h2 id="measuring-what-a-cut-actually-costs">Measuring What a Cut Actually Costs</h2>
+<p>Pruning is how you shrink a neural network without gutting what it can do. Cut enough dead weight and you get a smaller, faster model that still performs close to the original. The problem has always been deciding what counts as dead weight.</p>
+<p>Most pruning tools use a shortcut: if a parameter&#8217;s value is small, snip it. Cheap to compute. Also, according to this new paper, wrong more often than the field has wanted to admit. Local Fisher information pruning tried to improve on that by accounting for curvature near the current parameters, but it still only looks at the immediate neighborhood, not the full path the model takes when a weight disappears.</p>
+<p>The paper, titled &#8220;Optimal Pruning for Neural Architectures using Fisher Information Distances&#8221; (arXiv:2609.16129, submitted September 14, 2026), takes a different route entirely. It calculates the geodesic distance, through the Fisher information metric, between the unpruned model and the exact hypersurface where a chosen parameter equals zero. The authors put it plainly: &#8220;This distance determines the true change in the model, and its performance, under pruning.&#8221;</p>
+<p>They tested the idea on fully-connected networks and vision transformers, running both MNIST and CIFAR-10 through five random seeds while sweeping pruning ratios from 0% up to a full 100%. Across every single architecture and dataset combination, the geometric method beat magnitude pruning and local Fisher information pruning on both accuracy and the Matthews correlation coefficient, a metric that&#8217;s particularly good at exposing how badly a model handles imbalanced classes. In the authors&#8217; own words: &#8220;It outperforms pruning by parameter magnitude and by the local Fisher information alone in every architecture and dataset combination considered, on both accuracy and the Matthews correlation coefficient.&#8221;</p>
+<h2 id="what-this-means">What This Means</h2>
+<p>Why has magnitude pruning survived this long when everyone doing the work knows it&#8217;s a heuristic and not a principle? Mostly because it&#8217;s fast and it&#8217;s good enough, and good enough has a way of calcifying into standard practice. This paper is an argument that good enough has been leaving real performance on the table.</p>
+<p>Here&#8217;s an analogy that actually fits. Picture demolishing a building by first looking at which support beams are the thickest and assuming those are the ones holding everything up. That&#8217;s magnitude pruning. Local Fisher information pruning is a bit smarter: it checks how much each beam is currently flexing under load. But this new method runs an actual structural simulation, calculating how far the whole building would shift if you pulled each beam out entirely, and removes the ones that move the structure least, even the thick-looking ones. Size and local flex both turn out to be poor proxies for what really holds the thing up.</p>
+<p>I&#8217;ve sat through enough compression talks at ML conferences to be numb to claims of beating every baseline, because usually that phrase is hiding a compute cost nobody wants to mention on stage. What makes this one worth a second look is the sweep: five seeds, two architectures, two datasets, the full 0 to 100% range, and a clean win in every single cell of that grid. That&#8217;s not a cherry-picked result. That&#8217;s a pattern.</p>
+<p>The competitive framing here is straightforward. Magnitude pruning and local Fisher information pruning are the incumbents, the default tools most compression pipelines reach for because they&#8217;re cheap and well understood. This paper doesn&#8217;t claim those methods are broken. It claims they&#8217;re systematically leaving performance on the table because neither one accounts for the full geometric path a model travels when you zero out a parameter. If that holds up under scrutiny, both incumbents have a real problem: a more principled competitor that wins on accuracy and on Matthews correlation coefficient, every time, isn&#8217;t a marginal upgrade. It&#8217;s a replacement candidate.</p>
+<h2 id="why-magnitude-heuristics-stuck-around-this-long">Why Magnitude Heuristics Stuck Around This Long</h2>
+<p>Neural network pruning exists because bigger models cost more to run and more to store, and most of what makes them big turns out to be redundant once you look closely. Cutting parameters without wrecking accuracy has been a research goal since long before the current wave of massive models made it urgent again.</p>
+<p>The trouble is that standard heuristics, whether magnitude-based or local curvature-based, measure something local and assume it tells you about global behavior. A weight can look tiny and still sit at a point where the model&#8217;s output is extremely sensitive to it. A weight can look large and turn out to barely matter once you account for how the whole network compensates. Magnitude and local curvature just don&#8217;t capture that kind of global displacement.</p>
+<p>Fisher information geometry offers a different lens because it treats the model as sitting on a curved surface within probability distribution space, and it measures distance across that surface rather than distance in raw parameter values. That&#8217;s a fundamentally different question than &#8220;how big is this number,&#8221; and based on this paper&#8217;s results across two architectures and two datasets, it&#8217;s apparently a better one to ask.</p>
+<h2 id="three-things-that-will-decide-if-this-sticks">Three Things That Will Decide If This Sticks</h2>
+<p>The obvious next step is peer review, since this is a fresh arXiv submission and hasn&#8217;t gone through that filter yet. Papers that win every comparison in a small benchmark suite sometimes wobble once independent labs try to reproduce the numbers, so that&#8217;s worth tracking closely.</p>
+<p>The second thing to watch is scale. MNIST and CIFAR-10 are small, well-worn datasets, and fully-connected networks and vision transformers at this size are a long way from the billion-parameter language models where pruning costs actually bite hardest. Nobody has shown yet whether computing full geodesic distances stays computationally reasonable once the parameter count explodes, and the paper doesn&#8217;t spell out that tradeoff.</p>
+<p>Third: a code release. Right now there&#8217;s no public implementation to point to, and geometry-heavy methods like this one live or die on whether other researchers can actually run them without reinventing the math from scratch. If a working implementation shows up and someone tests it on a model with real production weight, that&#8217;s when this stops being an interesting arXiv result and starts being something compression engineers have to take seriously.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">I get skeptical every time a pruning paper claims to beat every baseline in every test, because that&#039;s usually where the compute cost is hiding. This one&#039;s math is elegant, and I actually buy the Fisher information framing over local curvature. What I&#039;m watching for is whether anyone runs this past CIFAR-10, because small benchmarks have fooled compression researchers before. If it holds at real scale, magnitude pruning as the default choice is finished.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_Fisher_information_geodesic_pruning"></span>What is Fisher information geodesic pruning?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It&#039;s a pruning method described in a new arXiv paper (2609.16129) that decides which parameters to remove based on the geodesic distance, measured through the Fisher information metric, between the current model and the point where a given parameter would equal zero. Instead of judging a weight by its size, it judges it by how much the model&#039;s actual behavior would shift if that weight disappeared.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_was_the_method_tested"></span>How was the method tested?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">The researchers ran it on fully-connected networks and vision transformers, using the MNIST and CIFAR-10 datasets, across five random seeds and pruning ratios spanning the full 0% to 100% range.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_did_it_beat_and_by_what_measure"></span>What did it beat, and by what measure?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It outperformed standard magnitude pruning and local Fisher information pruning in every architecture and dataset combination tested, judged on both raw accuracy and Matthews correlation coefficient.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Is_this_ready_for_production_use"></span>Is this ready for production use?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Not based on what&#039;s public right now. The paper is a research submission dated September 14, 2026, tested on relatively small benchmarks, and it doesn&#039;t address computational cost at larger model scales or include a code release.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://arxiv.org/abs/2609.16129" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[NO_COMPARISON_FACT | TITLE_LENGTH:90 | META_LENGTH:193] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/openai-huggingface-agent-breach-reproduction-alignment-audit/"><div class="poster__img"><img src="/posters/52293.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 30, 2026</span><span>7 min read</span></div><h3 class="poster__title">Researchers Reproduce the OpenAI-Hugging Face Agent Breach, Then Make It Cheaper to Catch Next Time</h3></a><a class="poster" href="/llm-decoding-speedup-hnsw-vector-index/"><div class="poster__img"><img src="/posters/52241.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 31, 2026</span><span>6 min read</span></div><h3 class="poster__title">Researchers Speed Up LLM Decoding by Up to 82% by Swapping in a Vector Search Trick</h3></a><a class="poster" href="/ai-reasoning-agents-collusion-certification-study/"><div class="poster__img"><img src="/posters/52222.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 20, 2026</span><span>7 min read</span></div><h3 class="poster__title">AI Agents Told Not To Collude Colluded Anyway, Researchers Say Certify Them First</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

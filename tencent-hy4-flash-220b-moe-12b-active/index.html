@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tencent&#x27;s Hy4 Flash Packs 220B Parameters But Wakes Only 12B Per Token | Smart Chunks</title>
+<meta name="description" content="Tencent&#x27;s Hy4 flash is a 220B MoE with 12B active parameters per token and 1M context. Here&#x27;s what the repo claims on cost and what still needs checking.">
+<link rel="canonical" href="https://smartchunks.com/tencent-hy4-flash-220b-moe-12b-active/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tencent&#x27;s Hy4 Flash Packs 220B Parameters But Wakes Only 12B Per Token | Smart Chunks">
+<meta property="og:description" content="Tencent&#x27;s Hy4 flash is a 220B MoE with 12B active parameters per token and 1M context. Here&#x27;s what the repo claims on cost and what still needs checking.">
+<meta property="og:url" content="https://smartchunks.com/tencent-hy4-flash-220b-moe-12b-active/">
+<meta property="og:image" content="https://smartchunks.com/posters/52383.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tencent’s Hy4 Flash Packs 220B Parameters but Wakes Only 12B per Token", "description": "Tencent's Hy4 flash is a 220B MoE with 12B active parameters per token and 1M context. Here's what the repo claims on cost and what still needs checking.", "datePublished": "2026-11-18T09:04:27", "dateModified": "2026-11-18T09:04:27", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52383.jpg"], "mainEntityOfPage": "https://smartchunks.com/tencent-hy4-flash-220b-moe-12b-active/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "Tencent’s Hy4 Flash Packs 220B Parameters but Wakes Only 12B per Token", "item": "https://smartchunks.com/tencent-hy4-flash-220b-moe-12b-active/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">Tencent’s Hy4 Flash Packs 220B Parameters but Wakes Only 12B per Token</h1>
+      <p class="art-dek">Tencent-Hunyuan’s Hy4 flash holds 220B parameters but activates only 12B per token. The repo claims big per-task savings over its own models, and those numbers still need outside checking.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-11-18T09:04:27">Nov 18, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ftencent-hy4-flash-220b-moe-12b-active%2F&amp;text=Tencent%E2%80%99s%20Hy4%20Flash%20Packs%20220B%20Parameters%20but%20Wakes%20Only%2012B%20per%20Token" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ftencent-hy4-flash-220b-moe-12b-active%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52383.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#a-220b-model-that-only-wakes-12b-at-a-time">A 220B model that only wakes 12B at a time</a></li><li><a href="#the-12b-number-is-the-headline-and-the-cost-claim-is-the-real-test">The 12B number is the headline, and the cost claim is the real test</a></li><li><a href="#where-hy4-flash-sits-in-hunyuans-push-toward-sparse-models">Where Hy4 flash sits in Hunyuan’s push toward sparse models</a></li><li><a href="#three-checks-that-will-settle-the-efficiency-story">Three checks that will settle the efficiency story</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>Tencent-Hunyuan&#8217;s repository describes Hy4 flash as its most cost-effective Hy model: 220B total parameters, 12B active per token.</li>
+<li>It takes text and image inputs and supports a context window of up to 1M tokens.</li>
+<li>The repo reports a WorkIndex score of 42.1 at 1/13 the cost per task of Hy4 preview and 1/20 of Hy4.</li>
+<li>Those figures come from Tencent&#8217;s own documentation, so treat them as self-reported until others reproduce them.</li>
+</ul>
+<h2 id="a-220b-model-that-only-wakes-12b-at-a-time">A 220B model that only wakes 12B at a time</h2>
+<p>Tencent-Hunyuan has published Hy4 flash in a <a href="https://github.com/Tencent-Hunyuan/Hy4-flash" target="_blank" rel="noopener">GitHub repository</a>, and the pitch is right there in the first line. &#8220;Hy4 flash is our most cost-effective Hy model to date, featuring 220B total parameters (including 64B Engram parameters) with just 12B active parameters per token.&#8221;</p>
+<p>The parameter accounting is unusually detailed. The language backbone holds 155.5B, Engram takes 63.5B, the vision encoder (ViT) adds 0.43B, and a built-in drafter called DFly2 adds 0.85B. Active parameters per token come to 11.3B for text plus 0.43B for vision.</p>
+<p>The backbone runs 42 layers: one dense feed-forward layer and 41 mixture-of-experts layers, linked by identity Hyper-Connections (iHC). Each MoE layer holds 512 routed experts and activates 16 per token. Those experts work in a lower-dimensional latent space, which the repo calls LatentMoE.</p>
+<p>The drafter is a 5-layer module for speculative decoding. The repo lists a decoding speed of 150 tokens per second, though the material I have doesn&#8217;t say what hardware or setup sits behind that figure. Attention is hybrid, mixing sparse and sliding-window attention.</p>
+<h2 id="the-12b-number-is-the-headline-and-the-cost-claim-is-the-real-test">The 12B number is the headline, and the cost claim is the real test</h2>
+<p>Total parameter counts have become a vanity metric. What you pay for at inference is closer to what fires per token, and 12B active out of 220B is a steep ratio. Picture a workshop with 512 labelled drawers of fasteners per bench. A good carpenter opens 16 for the job at hand, and a pegboard of pre-sorted common combinations covers the routine stuff. That&#8217;s roughly the bet here: huge storage, tiny working set.</p>
+<p>Does the bet pay off? Tencent says so. The repo reports a WorkIndex score of 42.1 at 1/13 the cost per task of Hy4 preview and 1/20 of Hy4. Those are comparisons against Tencent&#8217;s own models, which makes them useful but not neutral. Nobody outside Tencent has shown me how WorkIndex is built or what the cost basis includes.</p>
+<p>The competitive framing is where it gets interesting. The base-model benchmark table sets Hy4 flash Base against Hy4 Base, Hy3 preview Base, DeepSeek-V4-flash-Base and DeepSeek-V4-Pro-Base. Hy4 flash Base posts an 88.7 on MMLU. I don&#8217;t have the rival scores from the material, so I won&#8217;t pretend to rank anyone. But picking DeepSeek&#8217;s two V4 base models as yardsticks tells you who Tencent thinks it&#8217;s measured against.</p>
+<p>And the architecture story hangs together. The repo credits LatentMoE, hybrid attention and Engram n-gram embeddings with shrinking KV cache size and compute while keeping benchmark results competitive. Smaller KV cache matters most at long context, and this model advertises 1M tokens. Why else build it that way?</p>
+<p>I&#8217;d read the 1/13 and 1/20 figures as claims to test, not results to quote. A vendor-authored efficiency number is a starting bid. Still, an open repo with this much architectural detail is a bid that can be checked, which beats most launch-day marketing.</p>
+<p>Pressure lands on anyone selling large models at higher per-task prices. If an open 12B-active model gets near the quality of pricier siblings, the argument for paying for bigger active footprints gets harder to make. That&#8217;s a conditional, not a verdict. Independent runs will decide it.</p>
+<h2 id="where-hy4-flash-sits-in-hunyuans-push-toward-sparse-models">Where Hy4 flash sits in Hunyuan’s push toward sparse models</h2>
+<p>Tencent&#8217;s Hunyuan series has gone through several generations of open and proprietary models. Over that run the focus has drifted toward sparse architectures and efficiency work meant to cut inference costs. Hy4 flash looks like the sharpest expression of that direction so far, at least on paper.</p>
+<p>It also sits inside a family. The repo compares it against Hy4 and Hy3 preview, so this isn&#8217;t a standalone model but one tier of a lineup. The &#8220;most cost-effective&#8221; label is a claim about position within the Hy range, not a claim about the whole market.</p>
+<p>One practical gap: the repository page didn&#8217;t give us a release date we could verify, so I&#8217;m not putting one on this. What the page does give is architecture, parameter breakdowns and a benchmark table. That&#8217;s enough to describe the design. It isn&#8217;t enough to judge real-world quality, since the benchmark comparisons cover base models rather than deployed products.</p>
+<p>It&#8217;s also worth separating two ideas people mash together. Total parameters set how much the model can store, and the Engram portion alone is about 64B of that. Active parameters set how much work happens per token. A model can be big on the first and light on the second, which is exactly the trade Tencent is advertising.</p>
+<h2 id="three-checks-that-will-settle-the-efficiency-story">Three checks that will settle the efficiency story</h2>
+<p>First, watch for independent reproduction of the WorkIndex result and the cost-per-task math. If outside teams land near 1/13 and 1/20, the claim stands. If the gap narrows once the cost basis changes, that&#8217;s the story.</p>
+<p>Second, look for head-to-head results against the DeepSeek-V4 base models the repo already names. The benchmark table is Tencent&#8217;s framing. Third-party numbers on the same models would show whether the efficiency comes with a quality price.</p>
+<p>Third, track real deployment behavior: the 150 tokens-per-second figure, long-context performance near the 1M limit, and how the 220B total footprint behaves in practice. Cheap per token is one thing. Easy to host is another.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What caught my eye wasn&#039;t the 220B headline, it was how carefully Tencent itemised the parameters. Most launches wave a total and move on. Here you can add up the backbone, Engram, vision and drafter yourself. I like that. But I&#039;m holding the 1/13 and 1/20 cost claims at arm&#039;s length, because they&#039;re measured against Tencent&#039;s own models. I&#039;ll be watching for someone outside the company to rerun them.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_Hy4_flash"></span>What is Hy4 flash?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">It&#039;s a multimodal mixture-of-experts model from Tencent-Hunyuan that Tencent calls its most cost-effective Hy model to date. It has 220B total parameters, takes text and image inputs, and supports up to 1M tokens of context.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_many_parameters_does_Hy4_flash_activate_per_token"></span>How many parameters does Hy4 flash activate per token?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">About 12B: 11.3B for text and 0.43B for vision. Each MoE layer holds 512 routed experts and activates 16 per token.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_does_Tencent_compare_Hy4_flash_against"></span>What does Tencent compare Hy4 flash against?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">The base-model benchmark table compares Hy4 flash Base with Hy4 Base, Hy3 preview Base, DeepSeek-V4-flash-Base and DeepSeek-V4-Pro-Base. Hy4 flash Base scores 88.7 on MMLU.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Are_the_cost_claims_independently_verified"></span>Are the cost claims independently verified?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">No. The WorkIndex score of 42.1 at 1/13 the cost per task of Hy4 preview and 1/20 of Hy4 comes from Tencent&#039;s repository. Treat it as self-reported until outside groups reproduce it.</p>
+</div>
+</div>
+</div>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/ifm-k2-horizon-mova-36b-a4b-gguf-release/"><div class="poster__img"><img src="/posters/52249.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 4, 2026</span><span>6 min read</span></div><h3 class="poster__title">IFM’s K2-Horizon-MoVA-36B-A4B Goes Open: 36B Parameters, Only 4B Active</h3></a><a class="poster" href="/daisyrose-27b-rl-only-terminal-bench-4-1/"><div class="poster__img"><img src="/posters/52391.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 21, 2026</span><span>5 min read</span></div><h3 class="poster__title">RadixArk’s DaisyRose-27B Doubles Terminal Bench 4.1 Score With RL Only</h3></a><a class="poster" href="/deepseek-v41-flash-552b-parameters-kv-cache-compression/"><div class="poster__img"><img src="/posters/52257.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 10, 2026</span><span>6 min read</span></div><h3 class="poster__title">DeepSeek-V4.1-Flash Ships With 552B Parameters and 890-Byte KV Cache</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

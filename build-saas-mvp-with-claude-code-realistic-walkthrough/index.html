@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build A SaaS MVP With Claude Code: 14-Day Realistic Guide | Smart Chunks</title>
+<meta name="description" content="Build a real SaaS MVP with Claude Code in 14 days. Skip the hype - Stripe webhooks, RLS, honest API costs ($80–$250), and a full day-by-day walkthrough.">
+<link rel="canonical" href="https://smartchunks.com/build-saas-mvp-with-claude-code-realistic-walkthrough/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Build A SaaS MVP With Claude Code: 14-Day Realistic Guide | Smart Chunks">
+<meta property="og:description" content="Build a real SaaS MVP with Claude Code in 14 days. Skip the hype - Stripe webhooks, RLS, honest API costs ($80–$250), and a full day-by-day walkthrough.">
+<meta property="og:url" content="https://smartchunks.com/build-saas-mvp-with-claude-code-realistic-walkthrough/">
+<meta property="og:image" content="https://smartchunks.com/posters/51422.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "How to Build a SaaS MVP with Claude Code: A Realistic Walkthrough", "item": "https://smartchunks.com/build-saas-mvp-with-claude-code-realistic-walkthrough/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">How to Build a SaaS MVP with Claude Code: A Realistic Walkthrough</h1>
+      <p class="art-dek">Build a real SaaS MVP with Claude Code in 14 days. Skip the hype – Stripe webhooks, RLS, honest API costs ($80–$250), and a full day-by-day walkthrough.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-04-25T08:33:05">Apr 25, 2026</time><span>19 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fbuild-saas-mvp-with-claude-code-realistic-walkthrough%2F&amp;text=How%20to%20Build%20a%20SaaS%20MVP%20with%20Claude%20Code%3A%20A%20Realistic%20Walkthrough" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fbuild-saas-mvp-with-claude-code-realistic-walkthrough%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/51422.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-two-week-answer">The two-week answer</a></li><li><a href="#what-%e2%80%9csaas-mvp%e2%80%9d-realistically-means">What “SaaS MVP” realistically means</a></li><li><a href="#honest-scoping-the-8020-of-saas-mvps">Honest scoping, the 80/20 of SaaS MVPs</a></li><li><a href="#setting-up-claude-code-for-a-saas-project">Setting up Claude Code for a SaaS project</a></li><li><a href="#the-14-day-walkthrough">The 14-day walkthrough</a></li><li><a href="#the-claude-code-workflow-that-actually-works">The Claude Code workflow that actually works</a></li><li><a href="#the-integration-that-breaks-everyone-stripe-webhooks">The integration that breaks everyone, Stripe webhooks</a></li><li><a href="#cost-reality-check">Cost reality check</a></li><li><a href="#what-claude-code-will-not-do-for-you">What Claude Code will not do for you</a></li><li><a href="#frequently-asked-questions">Frequently asked questions</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+
+<p class="wp-block-paragraph">The &#8220;build a SaaS in a weekend with AI&#8221; pitch is mostly hype. Auth, payments, a database that survives a deploy, a webhook that does not silently double-charge a customer: those take real work, even with an agent that can edit twenty files in parallel. They also do not take six months. The honest range for a focused first version, with one developer and Claude Code on Pro or Max, is ten to eighteen days of concentrated work. This is the realistic walkthrough.</p>
+
+
+
+<h2 id="the-two-week-answer">The two-week answer</h2>
+
+
+
+<p class="wp-block-paragraph">Build a SaaS MVP with Claude Code in roughly fourteen days using Next.js 16 on the App Router, Supabase for Postgres plus Auth, Stripe for billing, and Vercel for hosting. Days 1 to 2 scope and scaffold. Days 3 to 6 build the one core feature. Days 7 to 9 wire magic-link auth with row-level security, then Stripe Checkout and webhook handlers. Days 10 to 14 polish, set up production secrets, ship to a real domain. Realistic API spend during the build: $80 to $250 with prompt caching on, $300+ without. Post-launch services run about $25/month for Supabase Pro plus $0 to $20 for Vercel. Stripe takes 2.9% plus 30 cents on every successful US card charge.</p>
+
+
+
+<figure class="wp-block-table">
+<div class="table"><table>
+<thead>
+<tr>
+<th>Stack option</th>
+<th>Recommended</th>
+<th>Alt 1</th>
+<th>Alt 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Frontend / framework</strong></td>
+<td>Next.js 16 (App Router, Turbopack, TypeScript)</td>
+<td>Remix on Vite</td>
+<td>SvelteKit</td>
+</tr>
+<tr>
+<td><strong>Database + auth</strong></td>
+<td>Supabase (Postgres, Auth, RLS)</td>
+<td>Neon Postgres + Clerk</td>
+<td>Supabase + Clerk (mix)</td>
+</tr>
+<tr>
+<td><strong>Billing</strong></td>
+<td>Stripe Checkout + Billing Portal</td>
+<td>Lemon Squeezy (MoR for VAT)</td>
+<td>Paddle (also MoR)</td>
+</tr>
+<tr>
+<td><strong>Hosting</strong></td>
+<td>Vercel (Hobby for build, Pro at launch)</td>
+<td>Railway</td>
+<td>Fly.io</td>
+</tr>
+<tr>
+<td><strong>Build-phase API spend</strong></td>
+<td>$80–$250 with caching on</td>
+<td>same (Claude Code is the variable, not the stack)</td>
+<td>same</td>
+</tr>
+<tr>
+<td><strong>Post-launch monthly services</strong></td>
+<td>$25 Supabase Pro + $0–$20 Vercel</td>
+<td>$0–$19 Neon + $25 Clerk</td>
+<td>$25 Supabase + $20 Vercel</td>
+</tr>
+<tr>
+<td><strong>Vendor lock-in</strong></td>
+<td>Moderate (Postgres portable, Auth less so)</td>
+<td>High on Clerk&#8217;s user model</td>
+<td>Moderate; Lemon Squeezy MoR is a tax win</td>
+</tr>
+<tr>
+<td><strong>Build speed with Claude Code</strong></td>
+<td>Fastest (CLAUDE.md is referenced by create-next-app)</td>
+<td>Fast; Remix patterns are well-known</td>
+<td>Slower; less Claude training data</td>
+</tr>
+<tr>
+<td><strong>Deploy story</strong></td>
+<td>Push to GitHub, Vercel deploys; Stripe CLI for webhook tunnel</td>
+<td>Railway from GitHub</td>
+<td>Fly launch from CLI</td>
+</tr>
+</tbody>
+</table></div><figcaption>The recommended stack for a 2026 SaaS MVP built with Claude Code, alongside two viable alternative stacks. The recommended column reflects what Claude Code, Next.js 16, and Supabase have converged on as a default in April 2026. Lemon Squeezy and Paddle are merchant-of-record options that handle international tax compliance in exchange for slightly higher per-transaction fees than vanilla Stripe.</figcaption></figure>
+
+
+
+<h2 id="what-%e2%80%9csaas-mvp%e2%80%9d-realistically-means">What “SaaS MVP” realistically means</h2>
+
+
+
+<p class="wp-block-paragraph">A SaaS MVP is a hosted application that solves one problem for a paying user. It has a sign-up flow that holds up against email spam, a database that persists data across deploys, a payment integration that takes real money and charges it again next month, and one feature that delivers value the moment a user logs in. Strip any and the thing is a demo with a Stripe button, not a SaaS.</p>
+
+
+
+<p class="wp-block-paragraph">That bar rules out a single-page Next.js app with a fake login, a Notion-template directory, a tool that generates PDFs and asks for a tip on Gumroad. Those can be useful. They are not SaaS, and a walkthrough that pretends they are sells a softer thing under a harder name.</p>
+
+
+
+<h2 id="honest-scoping-the-8020-of-saas-mvps">Honest scoping, the 80/20 of SaaS MVPs</h2>
+
+
+
+<p class="wp-block-paragraph">The most expensive mistake in MVP development is building features the first hundred users will not touch. Resist team accounts, role-based permissions, an audit log, a public API, light/dark themes, A/B testing. Those belong in months three through six.</p>
+
+
+
+<p class="wp-block-paragraph">What stays in scope: one core user-facing feature, magic-link auth, single-tenant data with row-level security, Stripe Checkout for a single paid plan, a usage dashboard, and a cancellation flow. Roughly eight components. Claude Code can scaffold all eight in two weeks if the prompts stay tight and the test data is realistic. Write the list on day one, paste it into your CLAUDE.md, let the agent see it before every session. Scope drift is what kills the timeline; every &#8220;while we&#8217;re at it&#8221; adds a day.</p>
+
+
+
+<h2 id="setting-up-claude-code-for-a-saas-project">Setting up Claude Code for a SaaS project</h2>
+
+
+
+<p class="wp-block-paragraph">Install Claude Code via the recommended path: <code>curl -fsSL https://claude.ai/install.sh | bash</code> on macOS or Linux, <code>irm https://claude.ai/install.ps1 | iex</code> on Windows PowerShell, or Homebrew (<code>brew install --cask claude-code</code>). The npm install still works but is no longer the recommended method as of April 2026.</p>
+
+
+
+<p class="wp-block-paragraph">Sign in with Pro or Max. Pro is $20/mo or $17 annual ($200 up front); Max starts at $100/mo with materially higher Claude Code caps. For a fourteen-day sprint at four to six hours daily, Pro is enough if you stay on Sonnet for routine work and reach for Opus for harder refactors. Max is the right call once you run parallel agent teams for review, lint, and security audits while editing. Leon Furze&#8217;s February 2026 write-up of building five static content sites with Claude Code ran on Max and noted the tool can spawn an &#8220;agent team&#8221; for parallel work. A SaaS MVP makes the pattern more useful, not less.</p>
+
+
+
+<p class="wp-block-paragraph">Scaffold the project: <code>pnpm create next-app@latest my-app --yes</code> (or npm/yarn/bun equivalents). The <code>--yes</code> flag accepts defaults: TypeScript, Tailwind CSS, ESLint, App Router, Turbopack, import alias <code>@/*</code>. create-next-app now ships an <code>AGENTS.md</code> with a <code>CLAUDE.md</code> that references it, so Claude Code reads framework conventions on first session. The two tools converged on a shared file; an agent opening your repo immediately knows how App Router, Server Components, and Turbopack work.</p>
+
+
+
+<p class="wp-block-paragraph">Add a project-level <code>CLAUDE.md</code> next to the auto-generated one. Put your eight-component scope list, the database schema as you build it, and a &#8220;do not do&#8221; section so the agent stops re-proposing rejected ideas. The CLAUDE.md is the agent&#8217;s memory across sessions; the more concrete, the less you correct.</p>
+
+
+
+<h2 id="the-14-day-walkthrough">The 14-day walkthrough</h2>
+
+
+
+<p class="wp-block-paragraph">Treat the day numbers as a representative middle case for one developer working four to six hours daily. Realistic scopes shift this to ten days at the optimistic end (you have built this stack before) or eighteen at the pessimistic end (your core feature has a non-trivial algorithm or third-party integration).</p>
+
+
+
+<img decoding="async" class="gb-media-aad5672f" alt="" src="/wp-content/uploads/2026/04/12-saas-gantt.webp">
+
+
+
+<p class="wp-block-paragraph"><strong>Day 1, scope and decisions.</strong> Product description, eight-component list, pricing model. Buy the domain, open the GitHub repo, open Stripe in test mode, open a Supabase project on Free, reserve the Vercel project name.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 2, scaffold and CLAUDE.md.</strong> Run create-next-app, push to GitHub, link to Vercel. Write the CLAUDE.md scope. Install <code>@supabase/supabase-js</code>, <code>stripe</code>, the Stripe CLI. First Claude Code session: ask for <code>lib/supabase/server.ts</code> and <code>lib/supabase/client.ts</code> following the App Router cookie-based session pattern. Verify the dev server. Commit.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 3, database schema and migrations.</strong> Three tables is usually enough: <code>profiles</code>, the core domain table, and <code>subscriptions</code> (the Stripe-mirror table). Write migrations as SQL files in <code>supabase/migrations</code>, apply via the Supabase SQL editor. Enable RLS on all three. Real policies land tomorrow.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 4, magic-link auth and RLS that actually works.</strong> Implement <code>signInWithOtp</code> with <code>emailRedirectTo</code> pointing at <code>/auth/callback</code>. Add the Site URL and callback to Supabase&#8217;s URL Configuration. Build the callback that exchanges the token hash via <code>verifyOtp({ type: 'email' })</code> and persists the session cookie. Smoke-test the loop end to end.</p>
+
+
+
+<p class="wp-block-paragraph">Then RLS. The pattern Supabase documents for user-scoped data is:</p>
+
+
+
+<pre class="wp-block-code"><code>alter table profiles enable row level security;
+
+create policy "User can see their own profile only."
+  on profiles for select
+  to authenticated
+  using ( (select auth.uid()) = user_id );
+
+create policy "Users can update their own profile."
+  on profiles for update
+  to authenticated
+  using ( (select auth.uid()) = user_id )
+  with check ( (select auth.uid()) = user_id );
+</code></pre>
+
+
+
+<p class="wp-block-paragraph">Targeting <code>to authenticated</code> scopes the policy to logged-in users; wrapping <code>auth.uid()</code> inside a SELECT lets Postgres cache the result per statement instead of per row (a documented Supabase performance recommendation). Repeat for the core domain table. Test by signing in as two emails and confirming user A cannot read user B&#8217;s rows.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 5, first 60% of the core feature.</strong> Data model plus create/read paths. Write the <code>app/(app)/dashboard/page.tsx</code> server component that lists the user&#8217;s data and the form that creates a row. Server actions, not API routes, for mutations.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 6, the other 40%, including the part that surprised you.</strong> Edit and delete, validation, error states, empty-state UI. One piece will turn out harder than the spec suggested. Budget half of day 6 for it.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 7, Stripe products and the buy button.</strong> Create the product and price (monthly plus annual) in Stripe&#8217;s test-mode dashboard. Pin price IDs into <code>lib/stripe/config.ts</code>. Build the upgrade button that POSTs to <code>/api/checkout</code>, which calls <code>stripe.checkout.sessions.create</code> with the price ID, user email, <code>success_url</code>, <code>cancel_url</code>. Test with card <code>4242 4242 4242 4242</code>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 8, webhooks.</strong> This gets its own H2 below. Plan the full day. The webhook is the one piece that has to be correct on the first try because Stripe&#8217;s retry logic punishes you if it isn&#8217;t.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 9, Customer Portal and cancellation.</strong> Stripe&#8217;s Billing Portal handles &#8220;update card&#8221;, &#8220;see invoices&#8221;, &#8220;cancel plan&#8221; out of the box. Build the route that creates a portal session and redirects. Cancellation flags <code>cancel_at_period_end = true</code> locally; the webhook clears access when Stripe fires <code>customer.subscription.deleted</code>.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 10, transactional email.</strong> Supabase handles magic links. Stripe sends the paid-signup receipt if you toggle &#8220;Email customers&#8221;. Production-grade transactional email goes post-launch.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 11, production environment and secrets.</strong> Stripe test to live keys. Set Vercel env vars: <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, <code>STRIPE_SECRET_KEY</code> (live), <code>STRIPE_WEBHOOK_SECRET</code> (live), service-role key for server-only writes. Register a live-mode webhook endpoint at <code>/api/stripe/webhook</code>. The signing secret differs from test mode; that is intentional.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 12, polish.</strong> Empty states. 404 page. Landing page above the fold. Pricing copy. Privacy policy and terms. Favicon. OG image. The &#8220;we are sorry&#8221; email for failed webhooks.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 13, smoke test in production.</strong> New email signup, magic-link flow, dashboard, core feature, upgrade, pay with a real card, confirm the webhook lands, confirm RLS holds across two accounts, cancel via the portal, refund yourself.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Day 14, launch.</strong> Point the domain at Vercel, confirm SSL, brand Stripe Checkout, post on whichever channel reaches the first hundred users. Open analytics. Wait.</p>
+
+
+
+<p class="wp-block-paragraph">Day 15 onwards is operations. Every fix gets weighed against, &#8220;will this make the next ten paying customers more likely to keep paying?&#8221; If no, it stays on the backlog.</p>
+
+
+
+<h2 id="the-claude-code-workflow-that-actually-works">The Claude Code workflow that actually works</h2>
+
+
+
+<p class="wp-block-paragraph">Furze&#8217;s pattern for static sites (&#8220;ask for changes either in bulk or one at a time&#8221;) holds for SaaS with one adjustment: SaaS work is changes in tight loops with the dev server running and the database state visible.</p>
+
+
+
+<p class="wp-block-paragraph"><code>next dev</code> in one terminal, <code>claude</code> in another. You give Claude Code the file and a one-paragraph description. It edits, you save, the dev server hot-reloads, you click the thing it changed, you tell it what is still wrong. Five iterations, ten minutes.</p>
+
+
+
+<p class="wp-block-paragraph">Three things this rewards. Plan mode for non-trivial changes (Shift+Tab forces an outline before files get touched; catches &#8220;I assumed your schema had a <code>created_at</code> column&#8221; mistakes pre-commit). Agent teams for parallel review (one agent for a security pass, one for lint, one for &#8220;does this match the CLAUDE.md scope&#8221;; merge results). Hooks for guardrails (pre-commit <code>npm run lint</code>, post-edit typechecker).</p>
+
+
+
+<p class="wp-block-paragraph">Furze noted, with mild horror, that &#8220;if you don&#8217;t know what you&#8217;re doing&#8230; you can inadvertently delete files, including critical system files.&#8221; Same risk applies here. Keep Claude Code on the default &#8220;ask before destructive actions&#8221; permission. Commit early and often.</p>
+
+
+
+<p class="wp-block-paragraph">For lighter examples of the same loop, <a href="/build-calculator-website-claude-ai-no-coding-guide/">a calculator website with Claude AI from prompt to deploy</a> and <a href="/build-html5-game-claude-code-prompt-to-playable/">a simple HTML5 game with Claude Code in one afternoon</a> walk through the specify-render-test-refine pattern on lighter scaffolds. The free-tier marketing-site equivalent, <a href="/build-portfolio-website-free-ai-models-2026-guide/">a portfolio website with free AI models in one to three hours</a>, shows the loop without auth or a database to keep aligned.</p>
+
+
+
+<h2 id="the-integration-that-breaks-everyone-stripe-webhooks">The integration that breaks everyone, Stripe webhooks</h2>
+
+
+
+<p class="wp-block-paragraph">Stripe webhooks are where Claude Code&#8217;s first attempt usually fails, and where copy-pasted Stack Overflow answers definitely fail. Five pieces have to be right.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Signature_verification_on_the_raw_body"></span>Signature verification, on the raw body<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Stripe signs every event with the signing secret and ships it in the <code>Stripe-Signature</code> header. To verify, you need the raw request body, the header, and the endpoint secret. Stripe&#8217;s docs are explicit: &#8220;Stripe requires the raw body of the request to perform signature verification.&#8221; Default timestamp tolerance is five minutes.</p>
+
+
+
+<p class="wp-block-paragraph">In Next.js 16&#8217;s App Router, this is the trap. Route handlers parse JSON if you call <code>request.json()</code>. You do not want that. You want <code>request.text()</code> to read the raw body, then pass that string to <code>stripe.webhooks.constructEvent(rawBody, signature, secret)</code>. Reading <code>request.json()</code> first and stringifying it back loses the original bytes; verification fails with <code>No signatures found matching the expected signature for payload.</code></p>
+
+
+
+<pre class="wp-block-code"><code>// app/api/stripe/webhook/route.ts
+import { NextRequest, NextResponse } from 'next/server';
+import Stripe from 'stripe';
+
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const secret = process.env.STRIPE_WEBHOOK_SECRET!;
+
+export async function POST(req: NextRequest) {
+  const body = await req.text();
+  const sig = req.headers.get('stripe-signature') ?? '';
+
+  let event: Stripe.Event;
+  try {
+    event = stripe.webhooks.constructEvent(body, sig, secret);
+  } catch (err) {
+    return new NextResponse(`Webhook Error: ${(err as Error).message}`, { status: 400 });
+  }
+
+  // Idempotency check first, then async dispatch
+  // ...
+  return NextResponse.json({ received: true });
+}
+</code></pre>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Idempotent_handlers_because_Stripe_will_resend"></span>Idempotent handlers, because Stripe will resend<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Stripe retries: live mode for up to three days with exponential backoff, sandbox three times over a few hours. Your endpoint will see the same event twice if it ever returns a non-2xx, and occasionally even when it returns 2xx. Guard &#8220;by logging the event IDs you&#8217;ve processed, and then not processing already-logged events.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">A <code>stripe_events</code> table with <code>event.id</code> as a unique constraint is the cleanest shape. Insert first; if it succeeds, do the work. If it conflicts, return 200 because someone already handled it. Postgres&#8217; <code>INSERT ... ON CONFLICT (id) DO NOTHING RETURNING id</code> collapses that into one round trip.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Return_2xx_before_the_slow_stuff"></span>Return 2xx before the slow stuff<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">The other Claude Code first-pass failure is awaiting a database write before responding. If your handler does <code>await sendEmail(...)</code> and the email service hiccups, you return 5xx, Stripe retries, your DB write fires twice, the user gets two welcome emails. The order: verify, dedupe, persist the event row, return 200, then dispatch the business logic to a queue. Stripe&#8217;s docs put it baldly: &#8220;Configure your handler to process incoming events with an asynchronous queue.&#8221;</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Test_and_live_modes_have_separate_signing_secrets"></span>Test and live modes have separate signing secrets<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Both can point at the same URL but the secrets differ. Set <code>STRIPE_WEBHOOK_SECRET</code> to the live secret in production and a different value in development. Mixing them up is the single most common postmortem cause when a working webhook breaks after a deploy.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Local_dev_uses_the_Stripe_CLI_not_ngrok"></span>Local dev uses the Stripe CLI, not ngrok<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph"><code>stripe listen --forward-to localhost:3000/api/stripe/webhook</code> prints <code>Ready! Your webhook signing secret is whsec_...</code> on first run. Paste it into <code>.env.local</code> as <code>STRIPE_WEBHOOK_SECRET</code>, restart <code>next dev</code>. The CLI tunnels live test events into your handler without exposing your laptop to the public internet.</p>
+
+
+
+<p class="wp-block-paragraph">Miss any one of the five and the webhook fails silently in a way that takes an afternoon to find. Spend the day budgeted on day 8.</p>
+
+
+
+<h2 id="cost-reality-check">Cost reality check</h2>
+
+
+
+<p class="wp-block-paragraph">The &#8220;hundreds in API spend&#8221; sticker shock is real but it is not a black box. Three buckets.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Build-phase_API_80_to_250_typical"></span>Build-phase API, $80 to $250 typical<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Anthropic&#8217;s rate card for Claude Opus 4.6 (and 4.7, same headline price) is $5 per million input tokens, $25 output. Cache reads are $0.50 per million, ten cents on the dollar. During Claude Code sessions, your input bill is dominated by re-reads of CLAUDE.md, the file under edit, and prior turn context. With prompt caching on (default), most re-reads bill at $0.50 per million instead of $5, the single biggest cost lever. The output side bills heavily during extended-thinking debugging; $25 per million adds up faster than developers expect.</p>
+
+
+
+<p class="wp-block-paragraph">For a 14-day build with caching on, roughly 60% of API spend lands in the messy middle (days 5 to 9 when feature, auth, and webhooks all need real iteration), 25% during polish-and-fix (days 11 to 13), the rest on lighter days. Heavy extended thinking during webhook debugging can push the total past $300; light plan-mode and one-shot edits keep it under $100.</p>
+
+
+
+<p class="wp-block-paragraph">Opus 4.7 caveat: Anthropic&#8217;s April 16, 2026 release ships at the same headline price as 4.6, but the new tokenizer &#8220;may use up to 35% more tokens for the same fixed text&#8221; per Anthropic&#8217;s docs. Same prompts cost more in dollars even at unchanged per-token rates. SWE-bench Verified jumped from 80.8% on 4.6 to 87.6% on 4.7, so the extra cost buys real capability. For the model trade-offs, <a href="/top-frontier-ai-models-april-2026-real-ranking/">the real ranking of top frontier AI models for April 2026, beyond marketing headlines</a> covers the Opus 4.6 vs 4.7 vs Sonnet 4.6 picture.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Post-launch_services_25_to_45_a_month"></span>Post-launch services, $25 to $45 a month<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Supabase Pro is $25/mo with 8 GB Postgres, 100,000 MAU for Auth, 100 GB storage, 250 GB egress. The free plan (500 MB DB, 50,000 MAU, 1 GB storage, 5 GB egress) pauses after seven days idle, which kills any production trajectory. Vercel Hobby is free at 100 GB Fast Data Transfer, 1M function invocations, 100 deploys/day. Vercel Pro is $20/user/mo with $20 of included usage credit and 1 TB transfer. Hobby works through the first hundred-ish paying customers, but Vercel reserves Hobby for non-commercial use, so plan the upgrade before serious revenue.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Transaction_fees_scaling_with_MRR"></span>Transaction fees, scaling with MRR<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Stripe takes 2.9% plus 30 cents on every successful US card charge. International cards add 1.5%. Currency conversion adds another 1%. A $20/mo subscription costs 88 cents in Stripe fees, or roughly $10.56 a year per subscriber. A hundred paying users at $20/mo is $2,000 in revenue and about $88 in fees; a thousand is $20,000 and about $880. Refunds: Stripe keeps the 30-cent fixed component. Disputes: $15, waived if you win.</p>
+
+
+
+<figure class="wp-block-image"><img loading="lazy" decoding="async" width="1600" height="1160" src="/wp-content/uploads/2026/04/12-saas-cost-ramp-1.webp" alt="Stacked bar chart showing twelve months of total monthly cost for a SaaS MVP built with Claude Code, broken into three buckets: Claude Code API spend, fixed services costs (Supabase Pro at $25 a month from month 2 onward, plus Vercel Pro at $20 a month from month 6 onward), and Stripe transaction fees scaling with paying-user count. Month 1 is the 14-day build month at roughly $200 in API spend, $0 services, $0 fees, no paying users. Months 2 through 5 hold services flat at $25 and ramp Stripe fees from $9 at 10 users to $70 at 80 users while API spend drops to $15 to $25 in maintenance mode. Month 6 services jump to $45 as Vercel Pro is added at 110 users, $97 in fees. Months 7 through 12 services hold flat at $45 while Stripe fees ramp from $123 at 140 users to $202 at 230 users. The chart visualises two patterns: build phase is API-heavy and one-time, and ops phase is services-flat with transaction fees becoming the largest cost component once paying users cross roughly fifty. All dollar figures are representative of vendor list prices verified April 2026." class="wp-image-51435" /><figcaption class="wp-element-caption">A representative twelve-month cost profile for a SaaS MVP built with Claude Code on Supabase, Vercel, and Stripe. API spend concentrates in month 1 then drops to maintenance level. Services hold flat once Supabase Pro and Vercel Pro are on. Transaction fees scale linearly with paying-user count and overtake services around the fifty-user mark. Sources: Anthropic API rate card, Supabase pricing, Vercel pricing, Stripe US pricing, all verified April 2026.</figcaption></figure>
+
+
+
+<h2 id="what-claude-code-will-not-do-for-you">What Claude Code will not do for you</h2>
+
+
+
+<p class="wp-block-paragraph">A short list, because the alternative is a longer disappointment.</p>
+
+
+
+<p class="wp-block-paragraph">It will not write your product spec. The CLAUDE.md you author is the spec; if it is vague the code will be vague.</p>
+
+
+
+<p class="wp-block-paragraph">It will not pick the price. Pricing is judgment about willingness to pay; Claude Code can A/B between $9, $19, and $29 in the codebase but it cannot tell you which one converts.</p>
+
+
+
+<p class="wp-block-paragraph">It will not stop you from leaking the Supabase service-role key. That key bypasses RLS; if it lands in client-side code, your database is open. Spawn a security agent that greps for <code>SERVICE_ROLE</code> in the client bundle on every PR.</p>
+
+
+
+<p class="wp-block-paragraph">It will not handle GDPR or CCPA. If you serve EU users, you need a privacy policy, a cookie-consent path, and a data-export endpoint. Termly generates the documents but you still wire the export and delete flows yourself.</p>
+
+
+
+<p class="wp-block-paragraph">It will not protect you from your own scope drift. The CLAUDE.md is the discipline; without it the agent will cheerfully build the team-accounts feature you said you wouldn&#8217;t.</p>
+
+
+
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Can_a_complete_beginner_build_a_SaaS_MVP_with_Claude_Code_in_two_weeks"></span>Can a complete beginner build a SaaS MVP with Claude Code in two weeks?<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">No, with one caveat. A beginner can ship a static brochure site with Claude Code in an afternoon. A SaaS MVP requires enough familiarity with Postgres, environment variables, and webhook concepts to recognize when the agent is wrong. Two weeks assumes the developer has shipped one production web app before. A first-timer can still finish, but plan four to six weeks and a few evenings of debugging the agent cannot solve alone.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Why_Nextjs_plus_Supabase_plus_Stripe_plus_Vercel_and_not_a_different_stack"></span>Why Next.js plus Supabase plus Stripe plus Vercel and not a different stack?<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Because as of April 2026 it has the most public training data, the cleanest integration story, and the fewest bespoke patterns. create-next-app ships an AGENTS.md and CLAUDE.md by default. Supabase wraps Postgres, Auth, and storage behind one SDK. Stripe&#8217;s docs are unusually complete. Vercel deploys Next.js without configuration. Swapping one is fine; swapping all four turns a fourteen-day build into a research project.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Should_I_use_the_Claude_API_directly_during_the_build_or_only_Claude_Code"></span>Should I use the Claude API directly during the build, or only Claude Code?<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">Use Claude Code on Pro or Max for the build. The flat fee is more predictable than the metered API at build-phase volumes. The Claude API matters if your SaaS calls Claude on behalf of users. Treat that as a separate cost line and apply prompt caching aggressively, because user-facing workloads have high cache hit rates on system prompts.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="Can_I_skip_auth_and_payments_and_call_it_a_SaaS_MVP"></span>Can I skip auth and payments and call it a SaaS MVP?<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">No. Auth and payments are what make a SaaS a SaaS. Without auth, it is a web tool; without payments, it is a free product. Both are deliberate categories. Ship the right thing under the right name.</p>
+
+
+
+<h3 class="wp-block-heading"><span class="ez-toc-section" id="How_does_Claude_Codes_agent-teams_pattern_change_the_build"></span>How does Claude Code&#8217;s agent-teams pattern change the build?<span class="ez-toc-section-end"></span></h3>
+
+
+
+<p class="wp-block-paragraph">It compresses review work. A solo developer can run lint, security audit, accessibility audit, and copy review in parallel rather than sequentially, which roughly doubles the safe-shipping rate in the second week. Parallel agents consume more tokens, so the cost-vs-time curve flattens. You trade dollars for days. On a SaaS MVP it handles RLS audits and Stripe-handler reviews particularly well.</p>
+
+
+
+<p class="wp-block-paragraph"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Build a SaaS MVP with Claude Code: A Realistic Walkthrough","description":"A focused SaaS MVP with magic-link auth, Stripe billing, and a Postgres database is a ten- to eighteen-day Claude Code build, not a weekend. The walkthrough covers Next.js 16 plus Supabase plus Stripe plus Vercel as the recommended 2026 stack, day-by-day deliverables across the 14-day spine, the five non-negotiable pieces of a production-grade Stripe webhook handler (raw-body signature verification, idempotent event-ID dedupe, return 2xx before slow work, separate test-vs-live signing secrets, Stripe CLI for local tunnels), and a three-bucket cost reality check (build-phase API spend $80 to $250 with prompt caching on, post-launch services $25 to $45 a month, Stripe fees of 2.9% plus 30 cents on every US card charge). Every dollar figure traces to a vendor page verified April 2026.","image":["https://smartchunks.com/wp-content/uploads/2026/04/12-saas-mvp.webp","https://smartchunks.com/wp-content/uploads/2026/04/12-saas-cost-ramp.webp"],"datePublished":"2026-04-25T07:28:09","dateModified":"2026-04-25T11:42:19.469Z","author":{"@type":"Person","name":"Sanket Chaukiyal","url":"https://smartchunks.com/author/sanket-chaukiyal/","image":"https://smartchunks.com/wp-content/uploads/sanket-chaukiyal-avatar.webp","sameAs":["https://www.linkedin.com/in/sanketchaukiyal/","https://x.com/SanketDecodes","https://www.facebook.com/sanketdecodes/"],"jobTitle":"AI Systems Builder and Editor","alumniOf":[{"@type":"CollegeOrUniversity","name":"Symbiosis Institute of Media and Communication"},{"@type":"CollegeOrUniversity","name":"Pune University"}],"knowsAbout":["Artificial Intelligence","Claude Code","Claude AI","SaaS","Next.js","Supabase","Stripe","Vercel","Web Development","AI Tools","Editorial"],"worksFor":{"@type":"Organization","name":"Smart Chunks","url":"https://smartchunks.com"}},"publisher":{"@type":"Organization","name":"Smart Chunks","logo":{"@type":"ImageObject","url":"https://smartchunks.com/wp-content/uploads/2024/07/cropped-cropped-Smart-Chunks-New-Logo_For-White-Backgrounds_344x180.webp"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://smartchunks.com/build-saas-mvp-with-claude-code-realistic-walkthrough/"}}</script><br>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can a complete beginner build a SaaS MVP with Claude Code in two weeks?","acceptedAnswer":{"@type":"Answer","text":"No, with one caveat. A beginner can ship a static brochure site with Claude Code in an afternoon. A SaaS MVP requires enough familiarity with Postgres, environment variables, and webhook concepts to recognize when the agent is wrong. Two weeks assumes the developer has shipped one production web app before. A first-timer can still finish, but plan four to six weeks and a few evenings of debugging the agent cannot solve alone."}},{"@type":"Question","name":"Why Next.js plus Supabase plus Stripe plus Vercel and not a different stack?","acceptedAnswer":{"@type":"Answer","text":"Because as of April 2026 it has the most public training data, the cleanest integration story, and the fewest bespoke patterns. create-next-app ships an AGENTS.md and CLAUDE.md by default. Supabase wraps Postgres, Auth, and storage behind one SDK. Stripe's docs are unusually complete. Vercel deploys Next.js without configuration. Swapping one is fine; swapping all four turns a fourteen-day build into a research project."}},{"@type":"Question","name":"Should I use the Claude API directly during the build, or only Claude Code?","acceptedAnswer":{"@type":"Answer","text":"Use Claude Code on Pro or Max for the build. The flat fee is more predictable than the metered API at build-phase volumes. The Claude API matters if your SaaS calls Claude on behalf of users. Treat that as a separate cost line and apply prompt caching aggressively, because user-facing workloads have high cache hit rates on system prompts."}},{"@type":"Question","name":"Can I skip auth and payments and call it a SaaS MVP?","acceptedAnswer":{"@type":"Answer","text":"No. Auth and payments are what make a SaaS a SaaS. Without auth, it is a web tool; without payments, it is a free product. Both are deliberate categories. Ship the right thing under the right name."}},{"@type":"Question","name":"How does Claude Code's agent-teams pattern change the build?","acceptedAnswer":{"@type":"Answer","text":"It compresses review work. A solo developer can run lint, security audit, accessibility audit, and copy review in parallel rather than sequentially, which roughly doubles the safe-shipping rate in the second week. Parallel agents consume more tokens, so the cost-vs-time curve flattens. You trade dollars for days. On a SaaS MVP it handles RLS audits and Stripe-handler reviews particularly well."}}]}</script><br>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://smartchunks.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://smartchunks.com/category/guides/"},{"@type":"ListItem","position":3,"name":"How to Build a SaaS MVP with Claude Code: A Realistic Walkthrough"}]}</script></p>
+</div>
+        <div class="art-end">
+          <div class="tags"><span>Ai Coding Agents</span><span>Claude Code</span><span>Nextjs</span><span>Opus 4 7</span><span>Saas Mvp</span><span>Stripe Webhooks</span></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/build-html5-game-claude-code-prompt-to-playable/"><div class="poster__img"><img src="/posters/51390.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Apr 23, 2026</span><span>17 min read</span></div><h3 class="poster__title">How to Build a Simple HTML5 Game with Claude Code: From Prompt to Playable</h3></a><a class="poster" href="/build-calculator-website-claude-ai-no-coding-guide/"><div class="poster__img"><img src="/posters/51383.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Apr 22, 2026</span><span>16 min read</span></div><h3 class="poster__title">How to Build a Calculator Website with Claude AI (No Coding, Start to Finish)</h3></a><a class="poster" href="/free-vs-paid-ai-models-building-websites-comparison/"><div class="poster__img"><img src="/posters/51440.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Apr 26, 2026</span><span>18 min read</span></div><h3 class="poster__title">Free vs Paid AI Models for Building Websites: When Each One Actually Wins</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

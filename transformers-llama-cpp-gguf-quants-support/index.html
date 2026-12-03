@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hugging Face Transformers Now Runs Llama.cpp&#x27;s GGUF Quants Natively | Smart Chunks</title>
+<meta name="description" content="Hugging Face Transformers now natively supports llama.cpp GGUF quantized models, reusing ggml kernels for near-native speed on Apple Silicon and letting developers fine-tune quantized checkpoints in PyTorch.">
+<link rel="canonical" href="https://smartchunks.com/transformers-llama-cpp-gguf-quants-support/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hugging Face Transformers Now Runs Llama.cpp&#x27;s GGUF Quants Natively | Smart Chunks">
+<meta property="og:description" content="Hugging Face Transformers now natively supports llama.cpp GGUF quantized models, reusing ggml kernels for near-native speed on Apple Silicon and letting developers fine-tune quantized checkpoints in PyTorch.">
+<meta property="og:url" content="https://smartchunks.com/transformers-llama-cpp-gguf-quants-support/">
+<meta property="og:image" content="https://smartchunks.com/posters/52279.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Hugging Face Transformers Now Runs llama.cpp’s GGUF Quants Natively", "description": "Hugging Face Transformers now natively supports llama.cpp GGUF quantized models, reusing ggml kernels for near-native speed on Apple Silicon and letting developers fine-tune quantized checkpoints in PyTorch.", "datePublished": "2026-09-22T09:03:33", "dateModified": "2026-09-22T09:03:33", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52279.jpg"], "mainEntityOfPage": "https://smartchunks.com/transformers-llama-cpp-gguf-quants-support/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "Hugging Face Transformers Now Runs llama.cpp’s GGUF Quants Natively", "item": "https://smartchunks.com/transformers-llama-cpp-gguf-quants-support/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">Hugging Face Transformers Now Runs llama.cpp’s GGUF Quants Natively</h1>
+      <p class="art-dek">Hugging Face Transformers can now load and serve llama.cpp’s GGUF quantized models directly, reusing the original ggml kernels to close the speed gap while opening quantized checkpoints up to fine-tuning and evaluation inside standard PyTorch workflows.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-09-22T09:03:33">Sep 22, 2026</time><span>7 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ftransformers-llama-cpp-gguf-quants-support%2F&amp;text=Hugging%20Face%20Transformers%20Now%20Runs%20llama.cpp%E2%80%99s%20GGUF%20Quants%20Natively" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ftransformers-llama-cpp-gguf-quants-support%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52279.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#what-hugging-face-just-shipped">What Hugging Face Just Shipped</a></li><li><a href="#the-bridge-between-two-codebases">The Bridge Between Two Codebases</a></li><li><a href="#why-gguf-became-the-format-everyone-quantizes-to">Why GGUF Became the Format Everyone Quantizes To</a></li><li><a href="#what-to-track-from-here">What to Track From Here</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>Hugging Face Transformers now loads GGUF quantized checkpoints directly through <code>from_pretrained</code>, no separate llama.cpp build required.</li>
+<li>The integration reuses llama.cpp&#8217;s own ggml kernels via the <code>kernels</code> library, aiming to close the speed gap instead of settling for a slow compatibility layer.</li>
+<li>Initial optimization targets Apple Silicon and Qwen3.5 architecture models, benchmarked on a MacBook Pro M2 Max with 32 GB unified memory.</li>
+<li>GGUF models can also be served through <code>transformers serve</code> with an OpenAI-compatible API, so desktop apps like Jan or Pi can talk to them.</li>
+</ul>
+<h2 id="what-hugging-face-just-shipped">What Hugging Face Just Shipped</h2>
+<p>Transformers can now open GGUF files the same way it opens any other checkpoint. You point <code>from_pretrained</code> at a quantized model, and it loads, no llama.cpp binary sitting off to the side doing the actual work in secret.</p>
+<p>The team put it plainly in their announcement: &#8220;We&#8217;re adding support for running GGUF models efficiently in transformers, so you can use checkpoints sized for your laptop&#8217;s memory through the familiar transformers APIs.&#8221; That&#8217;s the whole pitch, really. Small files, big library, one workflow.</p>
+<p>Under the hood, this isn&#8217;t a reimplementation. Hugging Face says the plan is to reuse llama.cpp&#8217;s own kernels rather than write a slower Python-native imitation: &#8220;To bring performance close to llama.cpp, we&#8217;re reusing its underlying ggml kernels through the kernels library, and reducing overhead in generate.&#8221; That distinction matters more than it sounds. A compatibility layer that loads GGUF but runs at a crawl would be a novelty. Borrowing the actual kernels is an attempt at something usable.</p>
+<p>The numbers give a sense of scale. A Qwen3.5-4B model ships as an 8.42 GB file at BF16 precision. Quantized down, it shrinks to 2.74 GB at Q4_K_M, with intermediate quantization levels landing at 3.53 GB and 3.14 GB along the way. That&#8217;s the difference between a model that fits on a laptop and one that doesn&#8217;t, and it&#8217;s the entire reason GGUF exists in the first place.</p>
+<p>On the serving side, <code>transformers serve</code> now exposes GGUF models through an OpenAI-compatible API, which means desktop inference clients like Jan or Pi can point at a Transformers-served model without any translation layer. Initial optimization work has focused on Apple Silicon, using ggml&#8217;s Metal kernels, with throughput testing done on a MacBook Pro M2 Max carrying 32 GB of unified memory.</p>
+<h2 id="the-bridge-between-two-codebases">The Bridge Between Two Codebases</h2>
+<p>For years, GGUF and Transformers lived in separate houses. llama.cpp people quantized, tuned, and shipped in C++. Transformers people trained, fine-tuned, and evaluated in Python. If you wanted to do both to the same model, you converted formats, lost fidelity somewhere in the process, or just kept two entirely different toolchains open and cursed quietly.</p>
+<p>I&#8217;ve spent enough time babysitting llama.cpp builds on random Macs just to sanity-check a quantized checkpoint to know exactly how much friction that created. This removes a step that never should have taken as long as it did to remove.</p>
+<p>Think of it like finally building a universal power adapter for a country that&#8217;s used a dozen incompatible plug shapes for a decade. The appliance itself doesn&#8217;t change. You just stop carrying a suitcase full of adapters everywhere you go. That&#8217;s what this integration does for GGUF files inside the Transformers world: the model doesn&#8217;t get better, the friction of using it just disappears.</p>
+<p>Hugging Face is careful not to oversell this as a replacement. Its own competitive framing says llama.cpp remains the primary recommended standalone engine when raw local inference performance is the only goal. Fair enough, that engine has years of Metal and CUDA tuning behind it specifically for that job. What Transformers adds instead is everything llama.cpp was never built to do: inspecting activations layer by layer, fine-tuning a quantized checkpoint, prototyping a custom layer on top of it, or running an eval suite, all without leaving the Python API most ML engineers already live in.</p>
+<p>Is that a bigger deal than it sounds? I&#8217;d argue yes. Quantized models have mostly been treated as finished products, things you download and run, not things you poke at. Making them inspectable and fine-tunable inside a standard workflow changes what people do with the smallest, cheapest versions of a model, not just how fast those versions run.</p>
+<p>The narrow initial scope is honest, too. Apple Silicon first, Qwen3.5 architecture first, benchmarked on one specific machine. That&#8217;s not a company claiming universal support on day one. It&#8217;s a company shipping the case they&#8217;ve actually tested and leaving the rest for later.</p>
+<h2 id="why-gguf-became-the-format-everyone-quantizes-to">Why GGUF Became the Format Everyone Quantizes To</h2>
+<p>GGUF exists because most people running AI models locally aren&#8217;t running them on a server farm. They&#8217;re running them on a MacBook, a gaming PC, or whatever machine happens to be on the desk. Quantization shrinks a model&#8217;s weights down from full precision to smaller representations, trading a bit of accuracy for a lot less memory and disk space.</p>
+<p>llama.cpp popularized GGUF as the container format for exactly that trade-off. It became the default way to package a quantized model so any compatible engine could load it without needing to know how the original model was trained or in what framework. That&#8217;s the whole appeal: one file format, many quantization levels, portable across whatever hardware you&#8217;ve got.</p>
+<p>But GGUF&#8217;s popularity created a split ecosystem. The people building and quantizing models often work in C++ tooling. The people training, evaluating, and fine-tuning models mostly work in Python, inside libraries like Transformers. Bridging that split without sacrificing speed has been the hard part, and it&#8217;s the part this update is actually trying to solve, not just paper over.</p>
+<h2 id="what-to-track-from-here">What to Track From Here</h2>
+<p>Watch whether this optimization work spreads beyond Apple Silicon. Metal kernels on a MacBook Pro are one environment; CUDA on a desktop GPU or a cheap ARM board are very different tests, and Hugging Face hasn&#8217;t published numbers there yet.</p>
+<p>Watch which model architectures get support after Qwen3.5. If this stays a one-family showcase, it&#8217;s a demo. If Llama, Mistral, and Gemma variants show up in GGUF form inside Transformers within a few months, it&#8217;s a real platform shift.</p>
+<p>And watch the actual throughput comparisons against raw llama.cpp once independent benchmarks show up. &#8220;Close to llama.cpp&#8221; is the claim right now. Whether that holds under real workloads, with real context lengths and real batch sizes, is the number that will decide if developers switch or just keep both tools installed out of habit.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What gets me about this one isn&#039;t the feature, it&#039;s the honesty of the scope. Apple Silicon first, one model family first, benchmarked on one specific laptop. I&#039;d rather see that than a company claiming universal support it hasn&#039;t tested. My real question is whether Transformers actually holds throughput parity once someone runs this on a GPU box with a long context window, because that&#039;s the test that decides if anyone drops llama.cpp entirely instead of just keeping both installed.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_exactly_did_Hugging_Face_add_support_for"></span>What exactly did Hugging Face add support for?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Transformers can now load GGUF quantized model checkpoints directly through from_pretrained, and serve them through transformers serve with an OpenAI-compatible API, without requiring a separate llama.cpp installation.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Do_you_still_need_llamacpp_installed_to_use_this"></span>Do you still need llama.cpp installed to use this?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">No. The point of the integration is that Transformers reuses llama.cpp&#039;s underlying ggml kernels through the kernels library internally, so the GGUF file loads and runs inside the standard Transformers workflow on its own.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Which_models_and_hardware_work_best_right_now"></span>Which models and hardware work best right now?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Initial optimization is focused on Apple Silicon using ggml Metal kernels, with the Qwen3.5 architecture as the tested case. Benchmarks were run on a MacBook Pro M2 Max with 32 GB of unified memory, and a Qwen3.5-4B checkpoint ranges from 8.42 GB at BF16 down to 2.74 GB at Q4_K_M.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Can_you_fine-tune_or_evaluate_a_GGUF_model_through_Transformers_now"></span>Can you fine-tune or evaluate a GGUF model through Transformers now?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Yes, that&#039;s the core advantage over using llama.cpp alone. Bringing GGUF into Transformers lets developers inspect activations, fine-tune, prototype custom layers, and run evals in PyTorch without switching out of the standard API.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://huggingface.co/blog/transformers-llama-cpp-quants" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[META_LENGTH:207] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/hugging-face-transformers-glm-5-3-flash-support/"><div class="poster__img"><img src="/posters/52234.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Aug 27, 2026</span><span>7 min read</span></div><h3 class="poster__title">Hugging Face Adds GLM-5.3-Flash as Z.ai Claims Claude Opus 4.8 Parity</h3></a><a class="poster" href="/aaif-adopts-four-ai-agent-projects-opensandbox-agent-skills-openenv-open-responses/"><div class="poster__img"><img src="/posters/52352.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Oct 25, 2026</span><span>5 min read</span></div><h3 class="poster__title">Alibaba, Anthropic, Hugging Face and OpenAI Donate 4 Projects to AAIF</h3></a><a class="poster" href="/gigachat-4-708b-a41b-hugging-face-sglang/"><div class="poster__img"><img src="/posters/52411.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 27, 2026</span><span>6 min read</span></div><h3 class="poster__title">GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>

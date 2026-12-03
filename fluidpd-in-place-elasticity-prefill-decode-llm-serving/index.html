@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FluidPD Lets LLM Servers Reassign GPU Roles Mid-Flight To Dodge Latency Violations | Smart Chunks</title>
+<meta name="description" content="FluidPD reallocates prefill and decode GPU capacity in place using FluidToken and FluidRole, lifting SLO attainment by up to 94.6 percentage points over static SGLang on Azure traces.">
+<link rel="canonical" href="https://smartchunks.com/fluidpd-in-place-elasticity-prefill-decode-llm-serving/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FluidPD Lets LLM Servers Reassign GPU Roles Mid-Flight To Dodge Latency Violations | Smart Chunks">
+<meta property="og:description" content="FluidPD reallocates prefill and decode GPU capacity in place using FluidToken and FluidRole, lifting SLO attainment by up to 94.6 percentage points over static SGLang on Azure traces.">
+<meta property="og:url" content="https://smartchunks.com/fluidpd-in-place-elasticity-prefill-decode-llm-serving/">
+<meta property="og:image" content="https://smartchunks.com/posters/52309.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=202612030926">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "FluidPD Lets LLM Servers Reassign GPU Roles Mid-Flight to Dodge Latency Violations", "description": "FluidPD reallocates prefill and decode GPU capacity in place using FluidToken and FluidRole, lifting SLO attainment by up to 94.6 percentage points over static SGLang on Azure traces.", "datePublished": "2026-10-08T09:03:30", "dateModified": "2026-10-08T09:03:30", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/52309.jpg"], "mainEntityOfPage": "https://smartchunks.com/fluidpd-in-place-elasticity-prefill-decode-llm-serving/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "FluidPD Lets LLM Servers Reassign GPU Roles Mid-Flight to Dodge Latency Violations", "item": "https://smartchunks.com/fluidpd-in-place-elasticity-prefill-decode-llm-serving/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Thursday, December 3</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/isaacus-kanon-2-5-embedder-legal-benchmark-83-7/"><time>Nov 30</time>Isaacus Says Kanon 2.5 Embedder Tops Legal Benchmark at 83.7%</a><a href="/uk-committee-demands-unredacted-metr-report-anthropic/"><time>Nov 29</time>UK Committee Demands Unredacted METR Report From Anthropic</a><a href="/openai-countersues-apple-trade-secrets-supplier-pressure/"><time>Nov 28</time>OpenAI Countersues Apple, Alleging Trade Secret Theft and Supplier Pressure</a><a href="/gigachat-4-708b-a41b-hugging-face-sglang/"><time>Nov 27</time>GigaChat 4 Lands on Hugging Face: 708B Parameters, MIT License, SGLang Ready</a><a href="/jetbrains-kotlin-benchmark-2-agents-gamed-open-source/"><time>Nov 26</time>JetBrains Revamps Kotlin Benchmark After Agents Game Public Tasks</a><a href="/sglang-consortium-nine-founding-members-v1-0/"><time>Nov 25</time>SGLang Consortium Launches With Nine Founders, Including NVIDIA, AMD and Intel</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">FluidPD Lets LLM Servers Reassign GPU Roles Mid-Flight to Dodge Latency Violations</h1>
+      <p class="art-dek">A new paper claims GPUs serving LLMs can swap between prefill and decode jobs on the fly, no restarts needed, and that the trick closed a massive SLO gap against static SGLang on real Azure traffic.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-10-08T09:03:30">Oct 8, 2026</time><span>6 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ffluidpd-in-place-elasticity-prefill-decode-llm-serving%2F&amp;text=FluidPD%20Lets%20LLM%20Servers%20Reassign%20GPU%20Roles%20Mid-Flight%20to%20Dodge%20Latency%20Violations" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ffluidpd-in-place-elasticity-prefill-decode-llm-serving%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/52309.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#the-fix-fluidtoken-and-fluidrole">The Fix: FluidToken and FluidRole</a></li><li><a href="#the-math-problem-nobody-wants-to-admit-they-have">The Math Problem Nobody Wants to Admit They Have</a></li><li><a href="#why-prefill-and-decode-got-split-up-in-the-first-place">Why Prefill and Decode Got Split Up in the First Place</a></li><li><a href="#where-fluidpd-goes-from-here">Where FluidPD Goes From Here</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose">
+<h2 id="tldr">TL;DR</h2>
+<ul>
+<li>A new paper introduces FluidPD, an architecture that reallocates GPU capacity between prefill and decode workers while serving stays live.</li>
+<li>Two mechanisms do the work: FluidToken shifts overflow prefill jobs onto decode workers temporarily, and FluidRole flips a worker&#8217;s entire job without restarting it.</li>
+<li>On production Azure traffic traces, FluidPD pushed SLO attainment up to 94.6 percentage points higher than static SGLang.</li>
+<li>No extra GPUs, no model reloads, no engine restarts. Same hardware, used smarter.</li>
+</ul>
+<h2 id="the-fix-fluidtoken-and-fluidrole">The Fix: FluidToken and FluidRole</h2>
+<p>Researchers behind FluidPD (arXiv 2610.06917, posted October 2) went after a headache anyone running a disaggregated LLM serving stack already knows well. Split your inference pipeline into prefill workers and decode workers, pick a ratio between them, and you&#8217;re stuck with that ratio until someone manually changes it. Traffic doesn&#8217;t cooperate with that plan.</p>
+<p>FluidPD handles the problem with two separate mechanisms built for two separate timescales. For quick spikes, there&#8217;s FluidToken. As the paper puts it: &#8220;FluidToken handles transient imbalance by offloading a bounded portion of prefill computation to decode workers when decode-side slack is available.&#8221; It&#8217;s a pressure valve, not a structural change. The moment a prefill surge hits but decode workers happen to be sitting idle, some of that prefill work just flows over to them.</p>
+<p>For longer shifts, the system reaches for something heavier: FluidRole. The paper describes it this way: &#8220;FluidRole handles sustained imbalance by reassigning running workers between prefill and decode roles in place, avoiding model reload and engine restart.&#8221; That last part is the whole point. Reassigning a GPU&#8217;s job without reloading the model or restarting the serving engine means the switch happens in seconds, not minutes, and without the usual blackout window.</p>
+<p>The team tested all this against static SGLang, a widely used disaggregated serving baseline, using production Azure trace workloads rather than synthetic traffic. The headline number: &#8220;Across production Azure trace workloads, FluidPD improves overall SLO attainment over static SGLang by up to 94.6 percentage points, demonstrating that SLO-aware in-place P/D elasticity improves service quality without provisioning additional workers.&#8221;</p>
+<h2 id="the-math-problem-nobody-wants-to-admit-they-have">The Math Problem Nobody Wants to Admit They Have</h2>
+<p>Here&#8217;s the thing about fixed prefill-to-decode ratios: they&#8217;re a bet on traffic patterns staying put, and traffic never stays put. I&#8217;ve sat through enough infrastructure postmortems to know that most wasted GPU capacity doesn&#8217;t come from a bad model. It comes from a serving team guessing wrong about the shape of demand three weeks ago and never revisiting the guess.</p>
+<p>Think of it like a toll plaza with fixed lanes. Some lanes are marked for cars, some for trucks, and the split was decided based on last month&#8217;s traffic. Then a convoy of trucks shows up during what&#8217;s usually a car-heavy commute. The truck lanes back up for miles while the car lanes sit nearly empty, and you can&#8217;t just move the cones without shutting the highway down for an hour. That&#8217;s static disaggregation. FluidRole is the crew that repaints the lane markings while traffic keeps moving.</p>
+<p>Why does this matter more than it sounds like it should? Because the competitive context here is autoscaling, and autoscaling has a structural weakness: it reacts slowly, it needs spare GPUs sitting around waiting to be summoned, and it simply can&#8217;t address imbalances that resolve themselves in seconds. A phase mismatch that lasts ninety seconds will be over before a new instance finishes booting. FluidPD doesn&#8217;t wait for new capacity. It works with what&#8217;s already running.</p>
+<p>Is a 94.6 percentage point swing in SLO attainment the kind of number that holds up outside Azure&#8217;s specific trace data? That&#8217;s the open question, and it&#8217;s a fair one to ask of any single-provider benchmark. But the direction of the result lines up with something operators have suspected for a while: the bottleneck in LLM serving increasingly isn&#8217;t raw compute, it&#8217;s how intelligently that compute gets pointed at the right phase of the right request at the right moment.</p>
+<h2 id="why-prefill-and-decode-got-split-up-in-the-first-place">Why Prefill and Decode Got Split Up in the First Place</h2>
+<p>Prefill-decode disaggregation exists because the two phases of LLM inference want different things. Prefill is compute-heavy and bursty, chewing through the full input prompt in one go. Decode is memory-bound and incremental, generating one token at a time over a much longer stretch. Cramming both onto the same worker pool creates interference: a long decode job can stall a latency-sensitive prefill request, or vice versa.</p>
+<p>Splitting them into dedicated worker pools solved that interference problem, and it became standard practice in serving frameworks like SGLang. But it introduced a new one. Once you&#8217;ve drawn a line between prefill workers and decode workers, you have to decide how many of each to run, and that decision gets baked in. Production LLM traffic doesn&#8217;t arrive in neat, predictable waves. A burst of long documents being summarized looks nothing like a wave of short chat replies, and the ratio between prefill and decode demand can swing hard within minutes.</p>
+<p>Static allocation means someone is always wrong about that ratio at any given moment, either over-provisioned on one side and wasting GPU cycles, or under-provisioned on the other and violating latency SLOs. FluidPD&#8217;s pitch is that the fix doesn&#8217;t require predicting traffic better. It requires making the worker pool itself flexible enough that the prediction matters less.</p>
+<h2 id="where-fluidpd-goes-from-here">Where FluidPD Goes From Here</h2>
+<p>A few things are worth watching as this research moves past the paper stage. First, whether FluidToken and FluidRole get built into mainstream serving frameworks beyond the SGLang comparison used here, since adoption by an existing open-source project would matter more than the benchmark itself. Second, whether the 94.6 percentage point gain holds up against other workload traces beyond Azure&#8217;s, given that trace-specific tuning can inflate single-benchmark numbers. Third, whether the pressure-index logic that decides when to offload versus when to fully reassign a role generalizes cleanly to larger clusters, where coordination overhead tends to bite hardest.</p>
+<p>None of that undermines what&#8217;s here. It&#8217;s a research paper, not a shipped product, and the authors are upfront that their numbers come from a specific trace set rather than a universal guarantee. But the mechanism itself, giving a GPU worker the ability to change jobs without a cold restart, addresses a real operational gap that autoscaling alone never closed.</p>
+<aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">I keep coming back to how unglamorous this fix is, and I mean that as a compliment. Nobody&#039;s claiming a smarter model here, just a smarter way to point GPUs that are already running. That 94.6 point number deserves a raised eyebrow until it&#039;s tested on traffic that isn&#039;t Azure&#039;s own trace set. What I&#039;m watching for is whether any serving framework actually ships this, because a paper that stays a paper doesn&#039;t save anyone a GPU bill.</p><p class="ed-note__by">&#8211; Sanket Chaukiyal, founder, SmartChunks</p></aside>
+<div itemscope itemtype="https://schema.org/FAQPage">
+<h2 id="faq">FAQ</h2>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_is_FluidPD"></span>What is FluidPD?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">FluidPD is a research architecture for prefill-decode disaggregated LLM serving that reallocates capacity between prefill and decode workers in place, without adding hardware or restarting engines.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="How_is_FluidPD_different_from_autoscaling"></span>How is FluidPD different from autoscaling?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Autoscaling adds or removes entire GPU instances and reacts on a slower timescale, often requiring spare capacity on standby. FluidPD instead shifts work and roles within the existing worker pool, which the paper argues handles short-timescale imbalances autoscaling can&#039;t catch in time.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="What_results_did_the_researchers_report"></span>What results did the researchers report?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">Tested against static SGLang on production Azure trace workloads, FluidPD improved overall SLO attainment by up to 94.6 percentage points, according to the paper.</p>
+</div>
+</div>
+<div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+<h3 itemprop="name"><span class="ez-toc-section" id="Is_FluidPD_available_to_use_in_production_today"></span>Is FluidPD available to use in production today?<span class="ez-toc-section-end"></span></h3>
+<div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
+<p itemprop="text">The fact pack describes this as a research paper (arXiv 2610.06917) evaluated on Azure traces. It does not state that FluidPD has shipped as open-source or production software, so availability beyond the research setting isn&#039;t confirmed.</p>
+</div>
+</div>
+</div>
+<hr>
+<p>Source: <a href="https://arxiv.org/abs/2610.06917" target="_blank" rel="noopener noreferrer">arXiv</a></p>
+<p><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[TITLE_LENGTH:82 | META_LENGTH:183] faq_schema=rebuilt --></p>
+</div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/liquid-ai-lfm2-5-vl-dspark-vision-language-speedup/"><div class="poster__img"><img src="/posters/52285.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 26, 2026</span><span>6 min read</span></div><h3 class="poster__title">Liquid AI’s DSpark Model Speeds Up Vision AI Latency Up to 3.13x</h3></a><a class="poster" href="/nvidia-cuda-rust-gpu-kernels-two-tracks/"><div class="poster__img"><img src="/posters/52253.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 8, 2026</span><span>6 min read</span></div><h3 class="poster__title">NVIDIA Adds Native Rust Support to CUDA With Two Separate GPU Kernel Tracks</h3></a><a class="poster" href="/shn5-lossless-bf16-61gb-moe-16gb-gpu/"><div class="poster__img"><img src="/posters/52370.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 14, 2026</span><span>6 min read</span></div><h3 class="poster__title">Lossless.shn5 Shrinks BF16 Models 1.5x to Fit a 61GB MoE on a 16GB GPU</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=202612030926" defer></script>
+</body>
+</html>
