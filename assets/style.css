@@ -367,6 +367,13 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ticker a::before{content:"";width:8px;height:8px;background:var(--red);align-self:center}
 
 .strip__grid--4{grid-template-columns:repeat(4,1fr)}
+.strip__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:24px}
+.strip__label{display:inline-flex;align-items:center;gap:10px;margin:0;font:800 14px var(--display);font-stretch:85%;letter-spacing:.07em;text-transform:uppercase;color:#f2f2ef}
+.strip__label::before{content:"";width:10px;height:10px;background:var(--red)}
+.strip__all{font-size:13px;font-weight:600;color:#a6a7ab}
+.strip__all::after{content:" \2192"}
+.strip__all:hover{color:#ff4a4b}
+.strip__head + .strip__grid .strip__item{padding-top:16px}
 
 /* Cover grid, magazine style */
 .cover{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;border-top:3px solid var(--ink);padding-top:28px;margin-top:-8px}
