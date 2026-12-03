@@ -55,7 +55,7 @@ if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|S
       <span class="date-line">Thursday, December 3</span>
       <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
       <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
-      
+      <a class="btn" href="/#newsletter">Subscribe</a>
       <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
     </div>
   </div>
@@ -73,7 +73,14 @@ if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|S
   <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
 </div>
 <main id="main"><article class="wrap page">
-  <h1 class="art-title">Contact Us</h1><div class="prose"><p>Questions, corrections, tips or a story we should look at: send them here and you'll get a reply from a person.</p><p>Email <a href="mailto:info@smartchunks.com">info@smartchunks.com</a>.</p></div></article></main>
+  <h1 class="art-title">Contact Us</h1><div class="prose"><p>Questions, corrections, tips or a story we should look at: send them here and you'll get a reply from a person.</p><div class="contact-form signup"><form data-endpoint="https://n8n.thevoxfitness.com/webhook/sc-forms" data-form="contact">
+              <label>Name<input name="name" required autocomplete="name"></label>
+              <label>Email<input name="email" type="email" required autocomplete="email"></label>
+              <label>Message<textarea name="message" rows="6" required></textarea></label>
+              <input class="sr" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button class="btn btn--red" type="submit">Send message</button></form>
+              <p class="signup__done">Message sent. You'll hear back within two working days.</p>
+              <p class="form-error" hidden>That didn't go through. Check your connection and try again.</p></div></div></article></main>
 <footer class="foot" id="about">
   <div class="wrap">
     <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
