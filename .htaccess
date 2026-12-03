@@ -3,6 +3,11 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 
+# The old WordPress site used the LiteSpeed page cache. Never serve those stored pages again.
+<IfModule LiteSpeed>
+CacheLookup public off
+</IfModule>
+
 RewriteEngine On
 
 # www -> smartchunks.com (WordPress did this before)
