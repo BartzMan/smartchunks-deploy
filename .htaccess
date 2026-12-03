@@ -24,6 +24,10 @@ RewriteRule ^news-feed/?$ /ai-news/ [R=301,L]
 RewriteRule ^home/?$ / [R=301,L]
 RewriteRule ^tag/ / [R=301,L]
 RewriteRule ^author/ /about/ [R=301,L]
+RewriteRule ^blogging\-and\-online\-business/guest\-posting\-and\-collaboration\-strategies/?$ / [R=301,L]
+RewriteRule ^tmp\-5kn6x47jxtnnjqo/?$ /ai-news/ [R=301,L]
+RewriteRule ^ai\-applications/ai\-in\-business/?$ / [R=301,L]
+RewriteRule ^samsung\-galaxy\-s26\-agentic\-ai\-mwc\-2026/?$ / [R=301,L]
 RewriteRule ^page/[0-9]+/?$ / [R=301,L]
 
 # One RSS feed at /feed/; every WordPress feed variant (comments, sections, posts, rss2, atom) points to it
