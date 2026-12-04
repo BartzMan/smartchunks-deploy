@@ -311,5 +311,13 @@ RewriteRule ^(wp-[a-z-]+|xmlrpc)\.php$ - [G,L]
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt|json)$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
+    # Cloudflare only (never sent to visitors): keep pages 10 min, and if the server errors (the random 525s),
+    # keep serving the stored copy for up to a day. A Cloudflare cache rule makes pages eligible for cache.
+    Header set Cloudflare-CDN-Cache-Control "max-age=600, stale-while-revalidate=60, stale-if-error=86400"
   </FilesMatch>
+  # Never store "not found": n8n polls a new story's address until it goes live.
+  <Files "404.html">
+    Header set Cache-Control "no-store"
+    Header set Cloudflare-CDN-Cache-Control "no-store"
+  </Files>
 </IfModule>
