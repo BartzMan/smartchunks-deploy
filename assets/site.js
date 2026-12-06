@@ -86,20 +86,70 @@
     });
   });
 
-  // Newsletter (demo: no backend yet)
   // Forms post JSON to the webhook in data-endpoint; success is shown only when the server accepts it.
+  // Cloudflare Turnstile (data-sitekey): loads when a form comes near the screen or is touched, runs silently
+  // (shows a box only if Cloudflare needs a click), and its one-time token goes with the form as cf_token.
+  var TS_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__scTsReady';
+  var tsWait = null;
+  function loadTs() {
+    if (window.turnstile && window.turnstile.render) return Promise.resolve(window.turnstile);
+    if (tsWait) return tsWait;
+    tsWait = new Promise(function (ok, fail) {
+      window.__scTsReady = function () { ok(window.turnstile); };
+      var s = document.createElement('script'); s.src = TS_SRC; s.async = true; s.defer = true;
+      s.onerror = function () { tsWait = null; fail(new Error('turnstile-blocked')); };
+      document.head.appendChild(s);
+      setTimeout(function () { if (!window.turnstile) { tsWait = null; fail(new Error('turnstile-timeout')); } }, 12000);
+    });
+    return tsWait;
+  }
   $$('form[data-endpoint]').forEach(function (f) {
+    var key = f.getAttribute('data-sitekey'), st = { token: '', widget: null, started: false };
+    function start() {
+      if (!key || st.started) return; st.started = true;
+      var box = document.createElement('div'); box.className = 'ts-box'; f.appendChild(box);
+      loadTs().then(function (ts) {
+        st.widget = ts.render(box, {
+          sitekey: key, action: f.getAttribute('data-form') || 'form', appearance: 'interaction-only',
+          callback: function (t) { st.token = t; },
+          'expired-callback': function () { st.token = ''; },
+          'error-callback': function () { st.token = ''; }
+        });
+      }).catch(function () { st.started = false; if (box.parentNode) box.parentNode.removeChild(box); });
+    }
+    if (key) {
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (en) {
+          if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); start(); }
+        }, { rootMargin: '400px' });
+        io.observe(f);
+      } else start();
+      f.addEventListener('focusin', start);
+    }
+    function token() { // wait up to 10 s for Turnstile to finish
+      return new Promise(function (ok) {
+        if (!key) return ok('');
+        start(); var n = 0;
+        (function poll() { if (st.token || n++ > 40) return ok(st.token); setTimeout(poll, 250); })();
+      });
+    }
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = f.querySelector('[type=submit]'), err = f.parentNode.querySelector('.form-error');
-      var data = {}; new FormData(f).forEach(function (v, k) { data[k] = v; });
+      var data = {}; new FormData(f).forEach(function (v, k) { if (k !== 'cf-turnstile-response') data[k] = v; });
       if (data.website) return; // honeypot filled: a bot
       data.form = f.getAttribute('data-form'); data.page = location.href;
       btn.disabled = true; if (err) err.hidden = true;
-      fetch(f.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      token().then(function (t) {
+        data.cf_token = t;
+        return fetch(f.getAttribute('data-endpoint'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      })
         .then(function (r) { if (!r.ok) throw r; f.parentNode.classList.add('is-done'); })
         .catch(function () { if (err) err.hidden = false; })
-        .then(function () { btn.disabled = false; });
+        .then(function () {
+          btn.disabled = false; st.token = ''; // a token works once; get a fresh one for any retry
+          if (st.widget !== null && window.turnstile) { try { window.turnstile.reset(st.widget); } catch (x) { /* ignore */ } }
+        });
     });
   });
 

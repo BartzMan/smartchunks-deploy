@@ -351,6 +351,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .hero__title .ln > span{transform:none}
 }
+.ts-box:empty{display:none}
 /* A+ layer on top of site.css: cover grid, numbers band, Swiss tracker, section blocks, briefing band. */
 
 /* Ticker under the masthead band */
