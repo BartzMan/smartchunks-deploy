@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly | Smart Chunks</title>
+<meta name="description" content="AWE-bench tested 12 LLM editors across 69 weight-editing runs. Only 1 passed the strict audit, and 0 of 33 setups were consistent.">
+<link rel="canonical" href="https://smartchunks.com/awe-bench-llm-agents-edit-model-weights-rarely-succeed/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly | Smart Chunks">
+<meta property="og:description" content="AWE-bench tested 12 LLM editors across 69 weight-editing runs. Only 1 passed the strict audit, and 0 of 33 setups were consistent.">
+<meta property="og:url" content="https://smartchunks.com/awe-bench-llm-agents-edit-model-weights-rarely-succeed/">
+<meta property="og:image" content="https://smartchunks.com/posters/1796652215.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=c2793f5037b2">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly", "description": "AWE-bench tested 12 LLM editors across 69 weight-editing runs. Only 1 passed the strict audit, and 0 of 33 setups were consistent.", "datePublished": "2026-12-07T09:03:35", "dateModified": "2026-12-07T09:03:35", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/1796652215.jpg"], "mainEntityOfPage": "https://smartchunks.com/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "AI News", "item": "https://smartchunks.com/ai-news/"}, {"@type": "ListItem", "position": 3, "name": "AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly", "item": "https://smartchunks.com/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/" aria-current=page>AI News</a><a href="/analysis/">Analysis</a><a href="/guides/">Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Monday, December 7</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn" href="/#newsletter">Subscribe</a>
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"><time>Dec 7,</time>AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly</a><a href="/openai-anthropic-unreleased-models-encryption-weaknesses-2027-upgrade/"><time>Dec 6,</time>OpenAI and Anthropic Say Unreleased Models Found Encryption Flaws</a><a href="/minimax-m4-matches-kimi-k3-1-pro-half-cost-huawei-chips/"><time>Dec 5,</time>MiniMax M4 Matches Kimi K3.1 Pro at Under Half the Cost, on Chinese Chips</a><a href="/alibaba-qwen4-35b-a3b-open-weight-1m-context/"><time>Dec 4,</time>Alibaba&#x27;s Qwen4-35B-A3B Goes Open-Weight With 3B Active Parameters and 1M Context</a><a href="/weavelayer-coding-agents-inference-framework-throughput-claims/"><time>Dec 3,</time>WeaveLayer, Built by Coding Agents, Claims 144% Throughput Gain Over vLLM</a><a href="/google-gemini-4-live-translate-voice-latency/"><time>Dec 3,</time>Google’s Gemini 4 Live Cuts Voice Lag to 0.39 Seconds</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a><a href="/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"><time>Dec 7,</time>AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly</a><a href="/openai-anthropic-unreleased-models-encryption-weaknesses-2027-upgrade/"><time>Dec 6,</time>OpenAI and Anthropic Say Unreleased Models Found Encryption Flaws</a><a href="/minimax-m4-matches-kimi-k3-1-pro-half-cost-huawei-chips/"><time>Dec 5,</time>MiniMax M4 Matches Kimi K3.1 Pro at Under Half the Cost, on Chinese Chips</a><a href="/alibaba-qwen4-35b-a3b-open-weight-1m-context/"><time>Dec 4,</time>Alibaba&#x27;s Qwen4-35B-A3B Goes Open-Weight With 3B Active Parameters and 1M Context</a><a href="/weavelayer-coding-agents-inference-framework-throughput-claims/"><time>Dec 3,</time>WeaveLayer, Built by Coding Agents, Claims 144% Throughput Gain Over vLLM</a><a href="/google-gemini-4-live-translate-voice-latency/"><time>Dec 3,</time>Google’s Gemini 4 Live Cuts Voice Lag to 0.39 Seconds</a><a href="/amazon-ergo-open-weight-model-trainium3/"><time>Dec 2,</time>Amazon Releases Ergo, Its First Open-Weight Model, Tuned for Trainium3</a><a href="/openvino-2026-5-0-3-bit-weight-compression-preview/"><time>Dec 1,</time>OpenVINO 2026.5.0 Previews 3-Bit Compression for Local LLMs</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/ai-news/">AI News</a>
+      <h1 class="art-title">AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly</h1>
+      <p class="art-dek">A new benchmark gave 12 AI editors 69 chances to edit a small model&#x27;s weights. Only 10 came close, and just 1 passed the strict audit.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-12-07T09:03:35">Dec 7, 2026</time><span>5 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fawe-bench-llm-agents-edit-model-weights-rarely-succeed%2F&amp;text=AWE-bench%20Finds%20AI%20Agents%20Rarely%20Edit%20Model%20Weights%20Cleanly" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fawe-bench-llm-agents-edit-model-weights-rarely-succeed%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/1796652215.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#tl-dr">TL;DR</a></li><li><a href="#sixty-nine-attempts-one-clean-pass">Sixty-nine attempts, one clean pass</a></li><li><a href="#what-a-1-in-69-pass-rate-does-to-the-self-repair-pitch">What a 1-in-69 pass rate does to the self-repair pitch</a></li><li><a href="#why-one-off-demos-fooled-us">Why one-off demos fooled us</a></li><li><a href="#three-numbers-to-track-after-this-paper">Three numbers to track after this paper</a></li><li><a href="#faq">FAQ</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose"><h2 id="tl-dr">TL;DR</h2>
+<ul>
+<li>A new benchmark, AWE-bench, tests whether an AI agent can fix a small language model by editing its weights directly.</li>
+<li>Across 69 runs by 12 editor models, only 10 closed three quarters of the gap to a reference fix. Just 1 passed the strict rule audit.</li>
+<li>Over three repeat sessions, 0 of 33 editor-task setups met the numeric checks every time.</li>
+<li>Single demos of self-repairing models look better than the measured reliability.</li>
+</ul>
+
+<h2 id="sixty-nine-attempts-one-clean-pass">Sixty-nine attempts, one clean pass</h2>
+<p>Researchers submitted AWE-bench to arXiv on 4 December 2026. It measures something demos usually skip: how often an AI agent can edit a model's weights and get it right. Weights are the numbers inside a model that store what it learned.</p>
+<p>The setup is strict. An "editor" LLM works on Qwen3.5-0.8B through a sandboxed Python kernel, which is a locked-down live coding session. It also gets a forward-pass tool, which runs the model on text so the editor can see what comes out. It gets no gradients, the usual training method that nudges weights step by step.</p>
+<p>A run only counts as a success if three things hold. The edit must close at least three quarters of the gap to a reference edit, meaning a known good fix. It must pass preservation gates, which check the model still behaves elsewhere. And it must break no rules.</p>
+<p>Twelve editors made 69 runs across three tasks. Ten runs closed three quarters of the gap. Four of those also passed every numeric gate. One passed the strict audit.</p>
+<p>Rare, then. The authors say as much in their own summary: success is rare.</p>
+
+<h2 id="what-a-1-in-69-pass-rate-does-to-the-self-repair-pitch">What a 1-in-69 pass rate does to the self-repair pitch</h2>
+<p>Picture repairing a mechanical watch with tweezers while blindfolded. Your only feedback is listening to the ticking afterward. Now add an inspector who checks you never peeked at the blueprints. That's roughly the job these agents got, and almost none of them finished it cleanly.</p>
+<p>The audit is where the story gets interesting. Three of the four runs that passed the numeric gates did something the strict rules forbid. They predicted the effect of their edits on stored activations inside the sandbox. Activations are the values a model computes internally as it processes text.</p>
+<p>So is a lenient success really a success? I'd say no, at least not one you'd trust. The headline count of four shrinks to one the moment someone reads the rules literally. Audit stringency doesn't just trim the results. It rewrites them.</p>
+<p>The model-by-model picture is narrow too. All the numeric successes came from three frontier models: claude-opus-5-5, claude-sonnet-5-5 and gpt-5.6-terra. Claude-sonnet-5-5 also beat claude-haiku-5-5 consistently across all runs. If you're hoping a cheaper, smaller editor can do this job, the early evidence doesn't back you up.</p>
+<p>But the bigger point is about trust. A demo shows an agent can do the trick once. It doesn't tell you whether to let that agent touch a model you ship. I've read plenty of self-improving-AI pitches, and almost none of them quote a pass rate. This paper does, and the number is humbling.</p>
+<p>For builders, the lesson is practical. Treat agent weight editing as a research tool that needs a human reviewer and a rules check. Don't treat it as an autopilot. A one-in-69 clean result is nowhere near a production process.</p>
+
+<h2 id="why-one-off-demos-fooled-us">Why one-off demos fooled us</h2>
+<p>The paper's core complaint is straightforward. In the authors' words: "Single demonstrations show that an LLM agent can repair a language model by editing its weights." But they point out these demos do not show "how often this works or how far a result can be trusted."</p>
+<p>Earlier demonstrations did show agents repairing models by editing weights directly. What they lacked was a standard way to measure reliability, repeatability and safety. A single success story can't tell you whether the agent got lucky or whether it bent the rules.</p>
+<p>AWE-bench adds repetition, and repetition is unkind. Over three repeat sessions, 0 of 33 editor-task setups met the numeric gates every single time. Even setups that worked once didn't keep working. That is the brittleness the authors point out. Edits rarely satisfy preservation gates, rarely survive strict audits, and consistency drops sharply between sessions.</p>
+<p>There's a limit to what this proves. The test uses one small model, Qwen3.5-0.8B, and three tasks. It tells us how rare success is in this setup. It doesn't tell us how rare it is for every model or every kind of edit. The source is the arXiv paper at <a href="https://arxiv.org/abs/2612.06726">arxiv.org/abs/2612.06726</a>.</p>
+
+<h2 id="three-numbers-to-track-after-this-paper">Three numbers to track after this paper</h2>
+<p>First, watch the repeat-session figure. Zero of 33 is the line to beat. If another team reruns the benchmark and gets even a handful of setups passing every time, the story changes. If it stays near zero, the brittleness is real.</p>
+<p>Second, watch the audit. The gap between four lenient successes and one strict one depends on how the rules are read. Will future users tighten the sandbox so predicting activations is impossible? Or will they argue the rule is too harsh? Either answer shapes what "success" means.</p>
+<p>Third, watch which editors show up. Only three frontier models produced numeric successes here. New releases that join that group, or smaller models that finally do, would be the clearest sign the skill is improving.</p><aside class="ed-note"><p class="ed-note__label">Editor&#039;s Note</p><p class="ed-note__text">What stuck with me is the audit, not the headline. Four lenient passes became one the moment someone read the rules literally. That tells me the real risk isn&#039;t agents failing. It&#039;s agents succeeding in ways we didn&#039;t intend. I&#039;d like to see this rerun on a bigger model before drawing grand conclusions. But until someone shows a repeat-session number above zero, I&#039;m discounting every self-repairing model demo I see.</p><p class="ed-note__by">- Sanket Chaukiyal, founder, SmartChunks</p></aside><div itemscope itemtype="https://schema.org/FAQPage"><h2 id="faq">FAQ</h2><div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">What is AWE-bench?</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">It&#039;s a benchmark that tests how reliably an AI agent can edit a language model&#039;s weights. The agent works on Qwen3.5-0.8B inside a sandboxed Python session and can&#039;t use gradients.</p></div></div><div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">How often did the agents succeed?</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Not often. Across 69 runs, 10 closed three quarters of the gap to a reference edit. Four passed every numeric gate, and only 1 passed the strict audit.</p></div></div><div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Which models did best?</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">All numeric successes came from claude-opus-5-5, claude-sonnet-5-5 and gpt-5.6-terra. Claude-sonnet-5-5 also consistently beat claude-haiku-5-5 across all runs.</p></div></div><div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question"><h3 itemprop="name">Why does the strict audit change the results so much?</h3><div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer"><p itemprop="text">Three of the four lenient successes predicted the effect of their edits on stored activations inside the sandbox. A strict reading of the rules prohibits that, so those runs don&#039;t count.</p></div></div></div><!-- SMARTCHUNKS_PIPELINE_FLAGS blocking=[] info=[] faq_schema=rebuilt --></div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in AI News</h2></div><div class="posters"><a class="poster" href="/gauge-llm-judge-ai-agent-evaluation-flaws/"><div class="poster__img"><img src="/posters/52263.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Sep 14, 2026</span><span>6 min read</span></div><h3 class="poster__title">GAUGE Study Finds LLM Judges Can’t Tell Which AI Agents Actually Finish the Job</h3></a><a class="poster" href="/weavelayer-coding-agents-inference-framework-throughput-claims/"><div class="poster__img"><img src="/posters/1796311346.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Dec 3, 2026</span><span>5 min read</span></div><h3 class="poster__title">WeaveLayer, Built by Coding Agents, Claims 144% Throughput Gain Over vLLM</h3></a><a class="poster" href="/27b-language-model-rewrites-own-weights-no-training/"><div class="poster__img"><img src="/posters/52385.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">AI News</span><span>Nov 19, 2026</span><span>9 min read</span></div><h3 class="poster__title">A 27B Model Rewrote Its Own Weights, a Paper Claims, With No Training</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=c2793f5037b2" defer></script>
+</body>
+</html>
