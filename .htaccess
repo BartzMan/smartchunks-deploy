@@ -44,6 +44,8 @@ RewriteRule ^sitemap\.xml$ /sitemap_index.xml [R=301,L]
 RewriteRule ^(post|page|category)-sitemap[0-9]+\.xml$ /$1-sitemap.xml [R=301,L]
 
 # WordPress short links: ?p=ID and ?page_id=ID -> the article; unknown IDs -> home
+RewriteCond %{QUERY_STRING} (^|&)p=1796738765(&|$)
+RewriteRule ^(index\.php)?$ /cohere-transcribe-2-nano-open-weight-speech-recognition/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)p=1796652215(&|$)
 RewriteRule ^(index\.php)?$ /awe-bench-llm-agents-edit-model-weights-rarely-succeed/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)p=1796565853(&|$)
