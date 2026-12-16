@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
 <title>Smart Chunks</title><link>https://smartchunks.com/</link><description>AI news, analysis and guides, explained in pieces.</description><language>en</language>
-<atom:link href="https://smartchunks.com/feed/" rel="self" type="application/rss+xml"/><item><title>Same Model, Same Output, $138 vs $69: The Batch vs Real-Time Trade</title><link>https://smartchunks.com/batch-vs-real-time-ai-cost/</link><guid isPermaLink="true">https://smartchunks.com/batch-vs-real-time-ai-cost/</guid>
+<atom:link href="https://smartchunks.com/feed/" rel="self" type="application/rss+xml"/><item><title>Same Model, Same Output, $69 vs $138: The Batch vs Real-Time Trade</title><link>https://smartchunks.com/batch-vs-real-time-ai-cost/</link><guid isPermaLink="true">https://smartchunks.com/batch-vs-real-time-ai-cost/</guid>
 <pubDate>Wed, 16 Dec 2026 07:00:01 +0000</pubDate>
 <category>Guides</category><dc:creator>Sanket Chaukiyal</dc:creator><description>Batch APIs can cut your model bill roughly in half, but the discount is not free. Here is the full cost breakdown, including the engineering hours and the break-even point.</description></item><item><title>DeepSeek&#x27;s V4.1-Flash-1214 Lets Its Open Model Call Several Tools at Once</title><link>https://smartchunks.com/deepseek-v4-1-flash-1214-parallel-tool-calls/</link><guid isPermaLink="true">https://smartchunks.com/deepseek-v4-1-flash-1214-parallel-tool-calls/</guid>
 <pubDate>Tue, 15 Dec 2026 09:03:51 +0000</pubDate>
