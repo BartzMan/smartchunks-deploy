@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch vs Real-Time AI: Same Model, Same Output, $138 vs $69</title>
+<meta name="description" content="Batch vs real-time AI processing, priced out: worked cost breakdowns, the hidden engineering bill, and a simple rule for when the 50% batch discount pays.">
+<link rel="canonical" href="https://smartchunks.com/batch-vs-real-time-ai-cost/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Batch vs Real-Time AI: Same Model, Same Output, $138 vs $69">
+<meta property="og:description" content="Batch vs real-time AI processing, priced out: worked cost breakdowns, the hidden engineering bill, and a simple rule for when the 50% batch discount pays.">
+<meta property="og:url" content="https://smartchunks.com/batch-vs-real-time-ai-cost/">
+<meta property="og:image" content="https://smartchunks.com/posters/1797422401.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=c2793f5037b2">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Same Model, Same Output, $138 vs $69: The Batch vs Real-Time Trade", "description": "Batch vs real-time AI processing, priced out: worked cost breakdowns, the hidden engineering bill, and a simple rule for when the 50% batch discount pays.", "datePublished": "2026-12-16T07:00:01", "dateModified": "2026-12-16T07:00:01", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/1797422401.jpg"], "mainEntityOfPage": "https://smartchunks.com/batch-vs-real-time-ai-cost/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Same Model, Same Output, $138 vs $69: The Batch vs Real-Time Trade", "item": "https://smartchunks.com/batch-vs-real-time-ai-cost/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Wednesday, December 16</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn" href="/#newsletter">Subscribe</a>
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/deepseek-v4-1-flash-1214-parallel-tool-calls/"><time>Dec 15</time>DeepSeek&#x27;s V4.1-Flash-1214 Lets Its Open Model Call Several Tools at Once</a><a href="/thinking-machines-lab-inkling-2-small-open-weights/"><time>Dec 13</time>Thinking Machines Lab Opens Inkling 2 Small: 594B Parameters, Apache-2.0</a><a href="/openai-gpt-6-3-astra-audio-video-persistent-mode/"><time>Dec 12</time>GPT-6.3 Astra Trails Claude Fable 5.2 by One Point at a Quarter of the Cost</a><a href="/anthropic-automated-ai-research-risk-uncertain/"><time>Dec 11</time>Anthropic Says Risk From AI Building AI Is Now &#x27;Uncertain&#x27;</a><a href="/deepmind-alphafold-kinome-cell-signaling-150-million-predictions/"><time>Dec 10</time>DeepMind&#x27;s AlphaFold Kinome Maps Cell Signaling With 150M Predictions</a><a href="/google-nano-banana-3-layered-image-editing/"><time>Dec 9,</time>Google&#x27;s Nano Banana 3 Splits AI Images Into Editable Layers</a><a href="/cohere-transcribe-2-nano-open-weight-speech-recognition/"><time>Dec 8,</time>Cohere&#x27;s Transcribe 2 Claims the Top Open Speech Spot, and Nano Shrinks 4x</a><a href="/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"><time>Dec 7,</time>AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly</a><a href="/deepseek-v4-1-flash-1214-parallel-tool-calls/"><time>Dec 15</time>DeepSeek&#x27;s V4.1-Flash-1214 Lets Its Open Model Call Several Tools at Once</a><a href="/thinking-machines-lab-inkling-2-small-open-weights/"><time>Dec 13</time>Thinking Machines Lab Opens Inkling 2 Small: 594B Parameters, Apache-2.0</a><a href="/openai-gpt-6-3-astra-audio-video-persistent-mode/"><time>Dec 12</time>GPT-6.3 Astra Trails Claude Fable 5.2 by One Point at a Quarter of the Cost</a><a href="/anthropic-automated-ai-research-risk-uncertain/"><time>Dec 11</time>Anthropic Says Risk From AI Building AI Is Now &#x27;Uncertain&#x27;</a><a href="/deepmind-alphafold-kinome-cell-signaling-150-million-predictions/"><time>Dec 10</time>DeepMind&#x27;s AlphaFold Kinome Maps Cell Signaling With 150M Predictions</a><a href="/google-nano-banana-3-layered-image-editing/"><time>Dec 9,</time>Google&#x27;s Nano Banana 3 Splits AI Images Into Editable Layers</a><a href="/cohere-transcribe-2-nano-open-weight-speech-recognition/"><time>Dec 8,</time>Cohere&#x27;s Transcribe 2 Claims the Top Open Speech Spot, and Nano Shrinks 4x</a><a href="/awe-bench-llm-agents-edit-model-weights-rarely-succeed/"><time>Dec 7,</time>AWE-bench Finds AI Agents Rarely Edit Model Weights Cleanly</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">Same Model, Same Output, $138 vs $69: The Batch vs Real-Time Trade</h1>
+      <p class="art-dek">Batch APIs can cut your model bill roughly in half, but the discount is not free. Here is the full cost breakdown, including the engineering hours and the break-even point.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-12-16T07:00:01">Dec 16, 2026</time><span>9 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fbatch-vs-real-time-ai-cost%2F&amp;text=Same%20Model%2C%20Same%20Output%2C%20%24138%20vs%20%2469%3A%20The%20Batch%20vs%20Real-Time%20Trade" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fbatch-vs-real-time-ai-cost%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/1797422401.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#you-are-paying-a-premium-for-now">You are paying a premium for &quot;now&quot;</a></li><li><a href="#what-a-batch-api-actually-changes">What a batch API actually changes</a></li><li><a href="#cost-breakdown-1-a-one-off-catalog-rewrite">Cost breakdown 1: a one-off catalog rewrite</a></li><li><a href="#cost-breakdown-2-a-daily-job-where-savings-compound">Cost breakdown 2: a daily job, where savings compound</a></li><li><a href="#stack-the-discounts-caching-plus-batch">Stack the discounts: caching plus batch</a></li><li><a href="#batch-vs-real-time-ai-costs-that-never-appear-on-the-pricing-page">Batch vs real-time AI costs that never appear on the pricing page</a></li><li><a href="#the-break-even-rule-hours-of-setup-vs-dollars-per-run">The break-even rule: hours of setup vs dollars per run</a></li><li><a href="#which-jobs-belong-in-which-lane">Which jobs belong in which lane</a></li><li><a href="#the-rule-to-tape-above-your-desk">The rule to tape above your desk</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose"><p>Say you need 20,000 product descriptions rewritten, and one of two identical routes quietly costs twice as much. You use the same model, the same prompt and get the same output either way. One route costs $138. The other costs $69. The only difference is whether you need the answers in four seconds or by tomorrow morning.</p>
+
+<p>That is the batch vs real-time AI trade in one sentence. Real-time API calls return answers in seconds at full price. Batch APIs accept a big pile of requests, process them when the provider has spare capacity, and charge you less for the patience. As of December 2026, OpenAI, Anthropic and Google all price that discount at 50% off standard input and output token rates. Whether that discount is worth taking depends on three numbers, and only one of them shows up on the pricing page.</p>
+
+<h2 id="you-are-paying-a-premium-for-now">You are paying a premium for &quot;now&quot;</h2>
+
+<p>Every real-time request asks the provider to find GPU capacity immediately, even at peak demand. That is expensive to guarantee. A batch job lets the provider slot your work into quiet periods, which keeps their hardware busy around the clock. Part of that efficiency gets passed back to you as a lower per-token price.</p>
+
+<p>So the question is never "which is cheaper?" Batch is cheaper per token, almost always. The real question is whether anyone, human or system, is actually waiting on the answer. If nobody is waiting, you are paying extra for speed nobody uses.</p>
+
+<h2 id="what-a-batch-api-actually-changes">What a batch API actually changes</h2>
+
+<p>The model is identical. The output quality is identical. What changes is the delivery contract.</p>
+
+<ul>
+<li><strong>Submission:</strong> you upload many requests at once, usually as a file where each line is one request tagged with your own ID.</li>
+<li><strong>Turnaround:</strong> the provider promises results within a window rather than in seconds. Twenty-four hours is the common ceiling: OpenAI and Anthropic both use a 24-hour window, and Google targets 24 hours. Many batches finish far sooner, but you should plan around the ceiling, not the typical case.</li>
+<li><strong>Retrieval:</strong> you poll for completion, download the results, and match each answer back to its request ID. Results do not necessarily come back in the order you sent them.</li>
+<li><strong>Limits:</strong> batches have caps on request count and file size. As of December 2026, Anthropic allows up to 100,000 requests or 256 MB per batch, whichever comes first, and OpenAI allows up to 50,000 requests and 200 MB per input file.</li>
+</ul>
+
+<p>Some providers also sell a middle lane: cheaper-than-standard, slower-than-standard requests that still come back synchronously, just with looser latency and availability guarantees. Google's Gemini API offers a Flex tier at a 50% discount. OpenAI's flex processing, priced at Batch API rates, is being wound down as of December 2026 and won't be added to future models. If your provider has one, it can capture part of the discount without a full batch pipeline.</p>
+
+<h2 id="cost-breakdown-1-a-one-off-catalog-rewrite">Cost breakdown 1: a one-off catalog rewrite</h2>
+
+<p>Here is the scenario from the top, with the math shown. The prices are hypothetical round numbers, chosen to be easy to follow. Swap in your own model's rates.</p>
+
+<ul>
+<li>Hypothetical real-time price: $3 per million input tokens, $15 per million output tokens</li>
+<li>Hypothetical batch price: half that, so $1.50 input and $7.50 output</li>
+<li>Job: 20,000 products, each with an 800-token prompt and a 300-token rewrite</li>
+</ul>
+
+<p>Total input is 20,000 × 800 = 16 million tokens. Total output is 20,000 × 300 = 6 million tokens.</p>
+
+<ul>
+<li><strong>Real-time:</strong> (16 × $3) + (6 × $15) = $48 + $90 = <strong>$138</strong></li>
+<li><strong>Batch:</strong> (16 × $1.50) + (6 × $7.50) = $24 + $45 = <strong>$69</strong></li>
+</ul>
+
+<p>Note where the money goes. Output is 27% of the tokens but 65% of the bill. That ratio matters later, because it decides which optimizations move the needle.</p>
+
+<p>Now the counter-intuitive part. For a one-off job this size, $69 of savings may not justify building anything. If you have never written a batch pipeline, a simple script that fires real-time requests with modest concurrency will finish the job this afternoon. Saving $69 by spending half a day learning a new workflow is a bad trade at almost any hourly rate.</p>
+
+<p>Scale changes the answer fast. Make it 2 million products and the gap becomes $13,800 vs $6,900. Nobody leaves $6,900 on the table to save a few hours of setup.</p>
+
+<h2 id="cost-breakdown-2-a-daily-job-where-savings-compound">Cost breakdown 2: a daily job, where savings compound</h2>
+
+<p>Recurring work is where batch earns its keep. Consider a support team that runs every incoming ticket through a model overnight to tag category, urgency and sentiment for the morning queue.</p>
+
+<ul>
+<li>3,000 tickets a day</li>
+<li>1,500 input tokens each (instructions plus the ticket)</li>
+<li>200 output tokens each (structured tags)</li>
+</ul>
+
+<p>Daily input: 4.5 million tokens. Daily output: 600,000 tokens.</p>
+
+<ul>
+<li><strong>Real-time:</strong> (4.5 × $3) + (0.6 × $15) = $13.50 + $9 = $22.50 a day, about <strong>$675 a month</strong></li>
+<li><strong>Batch:</strong> half that, about <strong>$338 a month</strong></li>
+</ul>
+
+<p>Nobody reads these tags until 9 a.m. A real-time call at 2 a.m. buys nothing. This is the cleanest batch case there is: the deadline is hours away and the volume repeats every day.</p>
+
+<p>Contrast that with a live chat assistant answering the same customers. There, a reply that arrives tomorrow is a failed product. Same company, same model, opposite lane.</p>
+
+<h2 id="stack-the-discounts-caching-plus-batch">Stack the discounts: caching plus batch</h2>
+
+<p>The ticket job has a hidden inefficiency. Of those 1,500 input tokens, say 1,200 are the same instructions every time, and only 300 are the actual ticket. Prompt caching lets you pay a fraction of the input price for repeated prefixes. Cache reads are commonly priced at around 10% of the normal input rate, and on some newer models even less. On some providers, caching and batch discounts stack. On Anthropic, for example, a cache read inside a batch is billed at a tenth of the already-halved batch input rate.</p>
+
+<p>Run the ticket numbers again, ignoring the small one-time cost of writing the cache:</p>
+
+<ul>
+<li>Cached instructions: 1,200 × 3,000 = 3.6M tokens at $0.30 per million = $1.08</li>
+<li>Unique ticket text: 0.9M tokens at $3 = $2.70</li>
+<li>Output unchanged at $9</li>
+</ul>
+
+<div class="table"><table>
+<thead>
+<tr><th>Setup</th><th>Daily cost</th><th>Monthly cost</th><th>Results arrive</th></tr>
+</thead>
+<tbody>
+<tr><td>Real-time, no caching</td><td>$22.50</td><td>~$675</td><td>Seconds</td></tr>
+<tr><td>Batch, no caching</td><td>$11.25</td><td>~$338</td><td>Within the batch window</td></tr>
+<tr><td>Real-time with caching</td><td>$12.78</td><td>~$383</td><td>Seconds</td></tr>
+<tr><td>Batch with caching</td><td>~$6.39</td><td>~$192</td><td>Within the batch window</td></tr>
+</tbody>
+</table></div>
+
+<p>Two lessons sit in that table. First, caching alone gets you most of the way to batch pricing without giving up speed, which makes it the first lever to pull for any real-time workload with a long, repeated system prompt. Second, once caching has shrunk the input bill, output is roughly 70% of what's left. Batch is one of the few levers that cuts output cost directly.</p>
+
+<p>The other big output lever is model choice. A smaller model on a classification job like this can cut the per-token price more than batch does, and the two combine. For a closer look at small-model costs, see <a href="/anthropic-claude-haiku-5-5-75-percent-cheaper/">how Anthropic's Haiku 5.5 pricing reshapes small-model costs</a>. For matching tasks to model tiers generally, the <a href="/ai-model-selection-framework-which-frontier-for-which-job/">AI model selection framework</a> is the place to start.</p>
+
+<h2 id="batch-vs-real-time-ai-costs-that-never-appear-on-the-pricing-page">Batch vs real-time AI costs that never appear on the pricing page</h2>
+
+<p>The per-token discount is the visible half of the trade. These are the invisible costs on each side.</p>
+
+<h3>What batch costs you</h3>
+
+<ul>
+<li><strong>Engineering time.</strong> A production batch pipeline needs code to build the request file, submit it, poll for status, download results, match them to records by ID, and handle partial failures. Call it a day of work for a competent developer, more if your data is messy.</li>
+<li><strong>Failure handling.</strong> Individual requests inside a batch can error or expire. You need logic to find them and resubmit, ideally into the next batch. A pipeline that silently drops 2% of records costs more than it saves.</li>
+<li><strong>Slow feedback loops.</strong> If you discover a prompt bug after the batch returns, you have lost hours, not seconds. The fix is procedural: iterate on 20 to 50 samples in real time until the output is right, then batch the remainder.</li>
+<li><strong>Stale results.</strong> Data that changes during the batch window, such as prices, inventory or ticket status, can be outdated by the time the answer lands.</li>
+</ul>
+
+<h3>What real-time costs you</h3>
+
+<ul>
+<li><strong>Rate limits.</strong> Fire 20,000 requests at a real-time endpoint and you will hit per-minute token limits. Now you are writing retry and backoff logic anyway, which is half a batch pipeline without the discount.</li>
+<li><strong>Concurrency plumbing.</strong> Parallel requests mean managing workers, timeouts and partial failures in your own code.</li>
+<li><strong>Paying for unused speed.</strong> The full-price premium on any job where no one is waiting.</li>
+</ul>
+
+<p>That rate-limit point flips the usual intuition. For large jobs, batch is often the <em>simpler</em> option, because the provider handles throughput and you skip the retry machinery.</p>
+
+<h2 id="the-break-even-rule-hours-of-setup-vs-dollars-per-run">The break-even rule: hours of setup vs dollars per run</h2>
+
+<p>Turn the hidden engineering cost into a number and the decision becomes arithmetic.</p>
+
+<p>Say building and testing a batch pipeline takes 8 hours, and your time is worth $75 an hour. That is a $600 one-time cost.</p>
+
+<ul>
+<li><strong>Catalog rewrite at 20,000 items:</strong> saves $69 per run. Break-even after about 9 runs. If you do it twice a year, skip it.</li>
+<li><strong>Daily ticket tagging:</strong> saves about $337 a month without caching. Break-even in under two months, then pure savings.</li>
+<li><strong>Catalog at 2 million items:</strong> saves $6,900 on the first run. Break-even before lunch.</li>
+</ul>
+
+<p>The formula is simple: <code>setup cost ÷ savings per run = runs to break even</code>. If the answer is less than the number of times you will realistically run the job in the next quarter, build it. Once the pipeline exists, the setup cost is gone for every future job, which is why teams that batch one workload tend to batch everything eligible.</p>
+
+<p>Builders shipping their first product should weigh this against everything else competing for those 8 hours. In an early build like the one in <a href="/build-saas-mvp-with-claude-code-realistic-walkthrough/">this realistic SaaS MVP walkthrough with Claude Code</a>, API spend is usually small enough that real-time everywhere is fine. Batch becomes worth it when usage, and the bill, grows.</p>
+
+<h2 id="which-jobs-belong-in-which-lane">Which jobs belong in which lane</h2>
+
+<p>Sort by one question: who is waiting, and for how long?</p>
+
+<p><strong>Batch lane (deadline in hours or days):</strong></p>
+<ul>
+<li>Bulk content generation: product copy, meta descriptions, translations</li>
+<li>Overnight classification and tagging of tickets, reviews, leads</li>
+<li>Running evaluation sets to compare prompts or models</li>
+<li>Generating embeddings for a document archive</li>
+<li>Summarizing call transcripts or logs for a daily report</li>
+<li>Backfills: reprocessing old records with a new prompt</li>
+</ul>
+
+<p><strong>Real-time lane (a person or system is blocked):</strong></p>
+<ul>
+<li>Chat interfaces and assistants</li>
+<li>Coding agents and anything inside an interactive loop</li>
+<li>Agent steps where one model call feeds the next decision</li>
+<li>User-triggered actions: "rewrite this paragraph," "summarize this email"</li>
+<li>Prompt development and debugging</li>
+</ul>
+
+<p><strong>The awkward middle (minutes to an hour):</strong> things like processing a newly uploaded document while the user does something else. Check for a flex or low-priority tier first. If none exists, real-time with caching usually wins, because a 24-hour ceiling is a risky promise to make to a user who will return in ten minutes.</p>
+
+<p>One more option sits outside both lanes. If you run open-weight models on your own hardware, there is no batch discount to claim. Batching becomes a throughput technique: packing more requests through the same GPU at once. That changes the economics completely, and <a href="/open-source-vs-closed-source-ai-2026-gap-closed/">the open-source vs closed-source comparison</a> covers when self-hosting starts to pay.</p>
+
+<h2 id="the-rule-to-tape-above-your-desk">The rule to tape above your desk</h2>
+
+<p>Before any model call goes into production, write down when its answer is actually needed. If the answer is "before a human looks at it tomorrow," it belongs in a batch, as long as the job repeats or is big enough that one run covers the setup. If the answer is "while someone waits," pay for real-time, and turn on caching the same day. The expensive mistake is not choosing the wrong lane. It is never asking the question, and paying the "now" premium on work that could have waited until morning.</p></div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/ai-api-vs-subscription-free-tier/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/ai-api-vs-subscription-free-tier.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 23, 2026</span><span>11 min read</span></div><h3 class="poster__title">The API Is Cheaper, Until Your Chat Gets Long</h3></a><a class="poster" href="/write-a-system-prompt-that-works/"><div class="poster__img"><img src="/wp-content/uploads/2026/11/write-a-system-prompt-that-works.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Nov 16, 2026</span><span>15 min read</span></div><h3 class="poster__title">‘You Are a Helpful Assistant’ Does Almost Nothing. Try This</h3></a><a class="poster" href="/rag-explained-ai-answers-your-documents/"><div class="poster__img"><img src="/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Oct 23, 2026</span><span>12 min read</span></div><h3 class="poster__title">Your Docs Chatbot Cited the Handbook and Still Got It Wrong</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=c2793f5037b2" defer></script>
+</body>
+</html>
