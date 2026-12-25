@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Structured Outputs Pass the Schema and Still Get Data Wrong</title>
+<meta name="description" content="JSON mode guarantees valid JSON, not correct JSON. Here are the 9 structured outputs mistakes that break production pipelines, and the fix for each one.">
+<link rel="canonical" href="https://smartchunks.com/structured-outputs-json-mode-mistakes/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Structured Outputs Pass the Schema and Still Get Data Wrong">
+<meta property="og:description" content="JSON mode guarantees valid JSON, not correct JSON. Here are the 9 structured outputs mistakes that break production pipelines, and the fix for each one.">
+<meta property="og:url" content="https://smartchunks.com/structured-outputs-json-mode-mistakes/">
+<meta property="og:image" content="https://smartchunks.com/posters/1798200002.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=c2793f5037b2">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Every Response Passed the Schema. The Data Was Still Wrong.", "description": "JSON mode guarantees valid JSON, not correct JSON. Here are the 9 structured outputs mistakes that break production pipelines, and the fix for each one.", "datePublished": "2026-12-25T07:00:02", "dateModified": "2026-12-25T07:00:02", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/1798200002.jpg"], "mainEntityOfPage": "https://smartchunks.com/structured-outputs-json-mode-mistakes/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Every Response Passed the Schema. The Data Was Still Wrong.", "item": "https://smartchunks.com/structured-outputs-json-mode-mistakes/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Friday, December 25</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn" href="/#newsletter">Subscribe</a>
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/metr-audit-anthropic-no-subversion-monitoring-harder/"><time>Dec 24</time>METR Audit of Anthropic Finds No AI Subversion, but Watching Gets Harder</a><a href="/anthropic-claude-opus-5-6-sonnet-5-6-launch/"><time>Dec 23</time>Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Flat Prices</a><a href="/openai-voyager-program-gpt-ada-partner-access/"><time>Dec 22</time>OpenAI&#x27;s Voyager Program Gives Partners Early Access to Unreleased GPT-Ada</a><a href="/meta-muse-glimmer-1-5-runs-locally-24gb-gpu/"><time>Dec 21</time>Meta Says Glimmer 1.5 Runs Locally on One 24GB Graphics Card</a><a href="/google-gemini-helium-matches-claude-opus-5-5-third-of-cost/"><time>Dec 20</time>Google&#x27;s Gemini Helium Matches Claude Opus 5.5 on One Index at a Third of the Cost</a><a href="/anthropic-block-claude-llm-pretraining-research/"><time>Dec 19</time>Anthropic Will Block Claude From Helping With LLM Pretraining Research</a><a href="/mistral-5-flash-tops-open-models-outside-china-intelligence-index/"><time>Dec 18</time>Mistral 5 Flash Tops Open Models Built Outside China on Intelligence Index</a><a href="/gemini-titanium-cyber-model-fairwind-beacon-restricted-access/"><time>Dec 17</time>Gemini Titanium Found 140 Chromium Bugs, and Google Is Rationing Access</a><a href="/metr-audit-anthropic-no-subversion-monitoring-harder/"><time>Dec 24</time>METR Audit of Anthropic Finds No AI Subversion, but Watching Gets Harder</a><a href="/anthropic-claude-opus-5-6-sonnet-5-6-launch/"><time>Dec 23</time>Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Flat Prices</a><a href="/openai-voyager-program-gpt-ada-partner-access/"><time>Dec 22</time>OpenAI&#x27;s Voyager Program Gives Partners Early Access to Unreleased GPT-Ada</a><a href="/meta-muse-glimmer-1-5-runs-locally-24gb-gpu/"><time>Dec 21</time>Meta Says Glimmer 1.5 Runs Locally on One 24GB Graphics Card</a><a href="/google-gemini-helium-matches-claude-opus-5-5-third-of-cost/"><time>Dec 20</time>Google&#x27;s Gemini Helium Matches Claude Opus 5.5 on One Index at a Third of the Cost</a><a href="/anthropic-block-claude-llm-pretraining-research/"><time>Dec 19</time>Anthropic Will Block Claude From Helping With LLM Pretraining Research</a><a href="/mistral-5-flash-tops-open-models-outside-china-intelligence-index/"><time>Dec 18</time>Mistral 5 Flash Tops Open Models Built Outside China on Intelligence Index</a><a href="/gemini-titanium-cyber-model-fairwind-beacon-restricted-access/"><time>Dec 17</time>Gemini Titanium Found 140 Chromium Bugs, and Google Is Rationing Access</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">Every Response Passed the Schema. The Data Was Still Wrong.</h1>
+      <p class="art-dek">JSON mode and structured outputs stop broken syntax. They do not stop wrong answers. These are the nine setup mistakes that quietly corrupt structured AI pipelines, with a fix for each.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-12-25T07:00:02">Dec 25, 2026</time><span>11 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Fstructured-outputs-json-mode-mistakes%2F&amp;text=Every%20Response%20Passed%20the%20Schema.%20The%20Data%20Was%20Still%20Wrong." target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Fstructured-outputs-json-mode-mistakes%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/1798200002.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#json-mode-vs-structured-outputs-what-each-one-actually-promises">JSON mode vs structured outputs: what each one actually promises</a></li><li><a href="#mistake-1-asking-nicely-for-json-and-scraping-it-with-regex">Mistake 1: Asking nicely for JSON and scraping it with regex</a></li><li><a href="#mistake-2-assuming-json-mode-enforces-your-schema">Mistake 2: Assuming JSON mode enforces your schema</a></li><li><a href="#mistake-3-confusing-a-valid-shape-with-a-true-answer">Mistake 3: Confusing a valid shape with a true answer</a></li><li><a href="#mistake-4-putting-the-answer-field-before-the-reasoning">Mistake 4: Putting the answer field before the reasoning</a></li><li><a href="#mistake-5-enums-with-no-way-out">Mistake 5: Enums with no way out</a></li><li><a href="#mistake-6-field-names-that-only-make-sense-to-you">Mistake 6: Field names that only make sense to you</a></li><li><a href="#mistake-7-trusting-schema-keywords-your-provider-ignores">Mistake 7: Trusting schema keywords your provider ignores</a></li><li><a href="#mistake-8-never-checking-why-generation-stopped">Mistake 8: Never checking why generation stopped</a></li><li><a href="#mistake-9-one-giant-schema-for-every-task">Mistake 9: One giant schema for every task</a></li><li><a href="#the-rule-that-prevents-most-of-these-mistakes">The rule that prevents most of these mistakes</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose"><p>Your invoice extractor returns perfectly valid JSON on every call, without a single parse error or crash. Then finance notices that a few percent of invoices came through with a total of 0.00, a vendor called "Unknown Vendor" and a due date nobody can find on the PDF. Nothing crashed. Every response passed the schema. The data was still wrong.</p>
+
+<p>That is the failure mode most teams never plan for. Structured outputs and JSON mode solve one problem very well: they stop a model from emitting broken syntax. They do not make the content correct, and several common setup choices make the content worse. Below are the nine mistakes that break structured pipelines in production, roughly in the order teams run into them.</p>
+
+<h2 id="json-mode-vs-structured-outputs-what-each-one-actually-promises">JSON mode vs structured outputs: what each one actually promises</h2>
+
+<p>There are three levels of "give me JSON," and they promise very different things.</p>
+
+<p><strong>Prompt-only.</strong> You write "respond only in JSON" and hope. The model usually complies, and sometimes it wraps the output in a markdown fence, adds a friendly sentence first, or drops a closing brace.</p>
+
+<p><strong>JSON mode.</strong> The API constrains generation so the output is syntactically valid JSON. It says nothing about which keys appear, what types they hold, or whether the object matches what your code expects.</p>
+
+<p><strong>Schema-constrained output.</strong> You hand the API a JSON Schema, and the provider uses constrained decoding to keep every token consistent with that schema. As of December 2026, OpenAI calls this Structured Outputs with <code>strict: true</code>, Google exposes it through response schema settings in the Gemini API (<code>responseSchema</code>, or <code>responseJsonSchema</code> for standard JSON Schema), and Anthropic supports it through tool input schemas and a dedicated JSON Schema output format (<code>output_config.format</code>). Open-weight stacks get the same effect from grammar-based decoding in tools like llama.cpp (via its GBNF grammars), vLLM and Outlines.</p>
+
+<p>The mechanism matters for everything that follows. At each step, the model proposes a probability for every possible next token. Constrained decoding masks out every token that would break the grammar, then samples from what is left. The model cannot write an invalid structure. It can still write a confidently wrong value inside a perfectly valid structure.</p>
+
+<div class="table"><table>
+<thead>
+<tr><th>Approach</th><th>Guarantees</th><th>Does not guarantee</th><th>Use it when</th></tr>
+</thead>
+<tbody>
+<tr><td>Prompt-only</td><td>Nothing</td><td>Valid syntax, shape, truth</td><td>Quick prototypes, models with no native option</td></tr>
+<tr><td>JSON mode</td><td>Parseable JSON (if generation finishes)</td><td>Your keys, your types, truth</td><td>Loose, exploratory output you inspect by hand</td></tr>
+<tr><td>Schema-constrained</td><td>Matches the supported parts of your schema (if generation finishes)</td><td>Truth, unsupported constraints, completeness after truncation</td><td>Anything a program consumes</td></tr>
+</tbody>
+</table></div>
+
+<p>Notice the "if generation finishes" caveat. It comes back in mistake eight.</p>
+
+<h2 id="mistake-1-asking-nicely-for-json-and-scraping-it-with-regex">Mistake 1: Asking nicely for JSON and scraping it with regex</h2>
+
+<p>The oldest pattern still ships in a surprising amount of production code: a prompt that ends with "Return only valid JSON, no explanation," followed by a regex that strips markdown fences and grabs whatever sits between the first <code>{</code> and the last <code>}</code>.</p>
+
+<p>It works most of the time, and that is the trap. The failure rate is low enough to pass a demo and high enough to page someone at volume. Run the arithmetic on an illustrative case: a 1-in-200 parse failure on 50,000 calls a day is 250 broken records daily, each needing a retry or a human.</p>
+
+<p><strong>The fix:</strong> if your provider offers native schema-constrained output, use it and delete the regex. If you run a model without a native option, use a grammar-constrained server or a library that validates and retries automatically, rather than parsing by hand. Choosing a model partly on whether it supports constrained output is a legitimate criterion, and it belongs in your <a href="/ai-model-selection-framework-which-frontier-for-which-job/">framework for picking which model handles which job</a>.</p>
+
+<h2 id="mistake-2-assuming-json-mode-enforces-your-schema">Mistake 2: Assuming JSON mode enforces your schema</h2>
+
+<p>JSON mode is a syntax guarantee. That is all.</p>
+
+<p>Ask for <code>{"sentiment": "positive" | "negative"}</code> under plain JSON mode, and over enough calls you will receive <code>{"Sentiment": "Positive"}</code>, <code>{"sentiment": "mixed"}</code>, <code>{"result": {"sentiment": "negative"}}</code> and, occasionally, <code>{}</code>. Every one parses. None of them is what your code expects.</p>
+
+<p>OpenAI's JSON mode also has a quirk that trips people up: it expects the word "JSON" to appear somewhere in your messages, and the API returns an error without it. That rule is a hint about what JSON mode really is, a nudge plus a syntax filter, not a contract.</p>
+
+<p><strong>The fix:</strong> if a program reads the output, use schema-constrained mode. Reserve JSON mode for cases where a human looks at the result or where any reasonable shape is acceptable.</p>
+
+<h2 id="mistake-3-confusing-a-valid-shape-with-a-true-answer">Mistake 3: Confusing a valid shape with a true answer</h2>
+
+<p>This is the invoice problem from the top, and it is the most expensive mistake on the list.</p>
+
+<p>When every field is required and every type is non-nullable, you have told the model it must produce a number for <code>total</code>, even when no total is visible. Constrained decoding enforces that literally. The model cannot write "I don't know," so it writes 0, or a subtotal, or a number it half-remembers from a similar document. The schema made hallucination the only legal move.</p>
+
+<p>Compare these two field definitions:</p>
+
+<pre><code>"total": { "type": "number" }</code></pre>
+
+<pre><code>"total_amount": {
+  "type": ["number", "null"],
+  "description": "Grand total including tax, as printed. null if no total is visible."
+},
+"total_evidence": {
+  "type": ["string", "null"],
+  "description": "The exact text the total was read from. null if total_amount is null."
+}</code></pre>
+
+<p>The second version gives the model an honest exit and gives your code something to audit. A non-null total with a null evidence string is an instant red flag you can route to review.</p>
+
+<p>Strict modes often require every property to be listed as required (OpenAI's Structured Outputs does), so "optional" has to be expressed as a type that allows <code>null</code> rather than by omitting the key. Read your provider's rules here, because getting this wrong pushes you straight back into forced answers.</p>
+
+<p>If your inputs are PDFs, the parser upstream can also be the culprit, feeding the model mangled text that no schema can rescue. The <a href="/parsebench-document-parsing-benchmark-ai-agents/">ParseBench coverage on whether your PDF parser is lying to your agent</a> is worth reading before you blame the model.</p>
+
+<h2 id="mistake-4-putting-the-answer-field-before-the-reasoning">Mistake 4: Putting the answer field before the reasoning</h2>
+
+<p>Models generate left to right. Field order in your schema is the order in which the model commits to things.</p>
+
+<p>Take a support-ticket triage schema:</p>
+
+<pre><code>{ "decision": "refund", "reasoning": "Customer was charged twice..." }</code></pre>
+
+<p>Here the model picks <code>decision</code> first, then writes a justification for a choice it has already made. The reasoning becomes a rationalization, not a path to the answer. Flip the order:</p>
+
+<pre><code>{ "reasoning": "Charge appears twice on 3 March...", "decision": "refund" }</code></pre>
+
+<p>Now the decision is generated after, and conditioned on, the reasoning tokens. On ambiguous inputs this can change the answer, not just the explanation.</p>
+
+<p>There is a second, subtler cost. Tight format constraints can reduce reasoning quality on harder tasks compared with letting the model think in free text. The 2024 paper "Let Me Speak Freely?", which studied format-restricted generation, found that stricter constraints generally caused larger drops on reasoning tasks, while classification tasks were less affected. For simple extraction it rarely matters. For multi-step judgment it can.</p>
+
+<p><strong>The fix:</strong> put reasoning or evidence fields first. For genuinely hard decisions, split the job into two calls: one free-text call to reason, then a cheap constrained call to extract the decision into your schema. If the model you're using has a separate reasoning or thinking mode, let that do the thinking and keep the schema for the result.</p>
+
+<h2 id="mistake-5-enums-with-no-way-out">Mistake 5: Enums with no way out</h2>
+
+<p>Enums are one of the best tools in a schema. They are also a quiet source of misclassification.</p>
+
+<p>Say you classify incoming emails into <code>["billing", "technical", "sales"]</code>. A message arrives that is spam, or a job application, or a complaint about a delivery driver. The model has three legal tokens and must pick one. You get a confident <code>"sales"</code>, and your dashboard now overstates sales leads.</p>
+
+<p><strong>The fix:</strong> every classification enum gets an escape hatch, such as <code>"other"</code> or <code>"unclear"</code>, and your code treats that value as a signal rather than an error. Track how often it appears. If "other" climbs past a level you care about, your categories no longer match reality, and that is far more useful to know than a dashboard full of quietly wrong labels.</p>
+
+<h2 id="mistake-6-field-names-that-only-make-sense-to-you">Mistake 6: Field names that only make sense to you</h2>
+
+<p>The model reads your schema as part of its instructions. Key names and descriptions are prompt text, whether you meant them that way or not.</p>
+
+<p>A field called <code>status</code> with type string tells the model almost nothing. Status of what? In what vocabulary? A field called <code>shipment_status</code> with an enum of <code>["in_transit", "delivered", "returned", "unknown"]</code> and a one-line description tells it nearly everything.</p>
+
+<p>The same goes for formats. <code>"date": {"type": "string"}</code> invites "next Tuesday," "03/04/26" (March or April?) and "2026-04-03" in the same column. Write the format into the description: "ISO 8601 date, YYYY-MM-DD." Do not assume a <code>format</code> keyword alone will enforce it, which brings us to the next mistake.</p>
+
+<h2 id="mistake-7-trusting-schema-keywords-your-provider-ignores">Mistake 7: Trusting schema keywords your provider ignores</h2>
+
+<p>JSON Schema is a large specification. Constrained decoding engines support a subset of it, and the subset differs by provider and changes over time.</p>
+
+<p>Keywords like <code>pattern</code>, <code>minLength</code>, <code>minimum</code>, <code>maxItems</code> or <code>format</code> may be enforced, partially enforced, rejected with an error, or accepted and silently ignored, depending on where you send the request. The silent case is the dangerous one. You write <code>"minimum": 0</code> on a price field, the API accepts the schema without complaint, and a negative price sails through months later.</p>
+
+<p><strong>The fix:</strong> validate every response in your own code, every time, with a real validator such as Pydantic in Python or Zod in TypeScript. Treat the API's guarantee as a first filter that makes validation failures rare, not as a replacement for validation. Business rules like "due date must be after issue date" or "line items must sum to the subtotal" can never live in a JSON Schema anyway. They belong in code.</p>
+
+<p>This applies doubly if you swap providers or move to a self-hosted open-weight model. Grammar engines vary more across that boundary than most people expect, which is one of the practical gaps worth weighing in the <a href="/open-source-vs-closed-source-ai-2026-gap-closed/">open-source vs closed-source decision</a>.</p>
+
+<h2 id="mistake-8-never-checking-why-generation-stopped">Mistake 8: Never checking why generation stopped</h2>
+
+<p>Every guarantee above comes with an asterisk: it holds only if the model finishes.</p>
+
+<p>Set a 500-token output limit, then ask the model to extract 40 line items from a long invoice. Somewhere around item 18, it hits the ceiling and stops mid-string. JSON mode cannot close the brackets for you. You get a truncated, unparseable payload, or worse, a client library that "repairs" it into a valid object with 18 items and no sign that 22 are missing.</p>
+
+<p>Refusals are the other early exit. If the model declines a request on safety grounds, some APIs return the refusal in a separate field instead of filling your schema; OpenAI's Structured Outputs, for example, uses a dedicated <code>refusal</code> field. Code that only reads the content field will see nothing, or crash.</p>
+
+<p><strong>The fix:</strong> check the stop reason on every response before you parse. OpenAI's Chat Completions API reports it as <code>finish_reason</code> (the Responses API marks cut-off output through its <code>status</code> and <code>incomplete_details</code> fields), and Anthropic reports it as <code>stop_reason</code>. A value indicating a length or token limit, such as Anthropic's <code>max_tokens</code>, means the output is incomplete, full stop. Size your output limit generously for list-heavy schemas, and for long documents, extract in chunks rather than all at once.</p>
+
+<h2 id="mistake-9-one-giant-schema-for-every-task">Mistake 9: One giant schema for every task</h2>
+
+<p>It is tempting to build a single master schema: 60 fields, four levels of nesting, optional sub-objects for every document type you might ever see. One call, everything extracted.</p>
+
+<p>That design costs you three ways.</p>
+
+<p><strong>Latency.</strong> Some providers process and cache each new schema before first use, so the first request with a fresh or changed schema can be noticeably slower. When OpenAI launched Structured Outputs, it said typical schemas take under 10 seconds to process on the first request and complex ones up to a minute. Large, deeply nested schemas make this worse, and some providers reject overly complex schemas, such as very deep nesting or very large enums, with an error at request time.</p>
+
+<p><strong>Cost.</strong> The schema typically counts toward input tokens on every call. In an illustrative case where your master schema is 1,500 tokens and you run 100,000 calls a month, that is 150 million input tokens spent describing fields most documents never use.</p>
+
+<p><strong>Quality.</strong> Sixty fields means sixty chances to hallucinate a value the document never contained, and attention spread across fields that do not apply. A receipt does not need contract-clause fields.</p>
+
+<p><strong>The fix:</strong> classify first with a tiny schema (document type plus an "other" option), then route to a small, task-specific schema. Two short calls are often cheaper and more accurate than one bloated call. And version your schemas. When you rename a field, downstream code that expected the old name breaks quietly, so put a <code>schema_version</code> in your stored records and change it deliberately. If you are wiring this into an app you're building with an agent, the same discipline shows up in <a href="/build-saas-mvp-with-claude-code-realistic-walkthrough/">a realistic SaaS MVP build with Claude Code</a>, where small typed interfaces save days of debugging later.</p>
+
+<h2 id="the-rule-that-prevents-most-of-these-mistakes">The rule that prevents most of these mistakes</h2>
+
+<p>Split the job cleanly. Let the API constrain syntax, and make your own code responsible for meaning.</p>
+
+<p>In practice, that means three checks before any structured response touches a database: the stop reason says the model finished, your validator says the object matches the schema and your business rules, and any field that can be unknown actually had the option to be null.</p>
+
+<p>If a wrong value would cost you money, apply one test to every field in your schema: can the model honestly say "not found" here? If the answer is no, you have not built a structured output. You have built a form that forces the model to make something up.</p></div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/rag-explained-ai-answers-your-documents/"><div class="poster__img"><img src="/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Oct 23, 2026</span><span>12 min read</span></div><h3 class="poster__title">Your Docs Chatbot Cited the Handbook and Still Got It Wrong</h3></a><a class="poster" href="/test-ai-model-on-real-work/"><div class="poster__img"><img src="/posters/1797854402.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Dec 21, 2026</span><span>12 min read</span></div><h3 class="poster__title">The Top-Ranked AI Model Can Still Fail Your Work on Day Three</h3></a><a class="poster" href="/batch-vs-real-time-ai-cost/"><div class="poster__img"><img src="/posters/1797422401.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Dec 16, 2026</span><span>9 min read</span></div><h3 class="poster__title">Same Model, Same Output, $69 vs $138: The Batch vs Real-Time Trade</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=c2793f5037b2" defer></script>
+</body>
+</html>
