@@ -63,6 +63,8 @@ RewriteRule ^sitemap\.xml$ /sitemap_index.xml [R=301,L]
 RewriteRule ^(post|page|category)-sitemap[0-9]+\.xml$ /$1-sitemap.xml [R=301,L]
 
 # WordPress short links: ?p=ID and ?page_id=ID -> the article; unknown IDs -> home
+RewriteCond %{QUERY_STRING} (^|&)p=1798553026(&|$)
+RewriteRule ^(index\.php)?$ /anthropic-pulls-claude-desktop-umber-finch-device-check/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)p=1798466628(&|$)
 RewriteRule ^(index\.php)?$ /google-deepmind-gemini-safeguards-encryption-breaking/? [R=301,L]
 RewriteCond %{QUERY_STRING} (^|&)p=1798459203(&|$)
