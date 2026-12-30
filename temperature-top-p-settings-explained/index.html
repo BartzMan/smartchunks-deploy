@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature and Top-p: Why 0 Won&#x27;t Make Your AI Accurate</title>
+<meta name="description" content="Temperature and top-p decide how an AI model picks each word. What they actually do, which other settings matter, and exactly when to change them.">
+<link rel="canonical" href="https://smartchunks.com/temperature-top-p-settings-explained/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Smart Chunks">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Temperature and Top-p: Why 0 Won&#x27;t Make Your AI Accurate">
+<meta property="og:description" content="Temperature and top-p decide how an AI model picks each word. What they actually do, which other settings matter, and exactly when to change them.">
+<meta property="og:url" content="https://smartchunks.com/temperature-top-p-settings-explained/">
+<meta property="og:image" content="https://smartchunks.com/posters/1798632002.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f1ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="alternate" type="application/rss+xml" title="Smart Chunks" href="/feed/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=c2793f5037b2">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('sc-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="google-adsense-account" content="ca-pub-5751158438555196">
+<meta name="google-site-verification" content="KGAqNYhfdt-DMfWUk2s9ClfCut29MBn3OZ2TyKcOIJI">
+<meta name="p:domain_verify" content="fd0d68b7b6b48d5eccf8bb381da66220">
+<meta name="impact-site-verification" value="2ddc39e1-fb7e-4af2-97b9-f876591a57a2">
+<meta property="fb:admins" content="100085154420730">
+<meta name="twitter:site" content="@SmartChunksBlog">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,region:["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH"]});gtag('consent','default',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});if(location.hostname==='smartchunks.com'){gtag('js',new Date());gtag('config','G-EXEM15YE71');}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EXEM15YE71"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5751158438555196" crossorigin="anonymous"></script>
+<script>(function(){if(location.hostname!=='smartchunks.com')return;var done=false;function load(){if(done)return;done=true;
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
+s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','5344453222313012');fbq('track','PageView');}
+function viaConsent(){var n=0;(function wait(){if(typeof window.__tcfapi==='function'){window.__tcfapi('addEventListener',2,function(tc,ok){
+if(!ok||!tc||(tc.eventStatus!=='tcloaded'&&tc.eventStatus!=='useractioncomplete'))return;
+var c=(tc.purpose&&tc.purpose.consents)||{};if(tc.gdprApplies===false||(c[1]&&c[3]&&c[4]))load();});}
+else if(n++<40)setTimeout(wait,250);})();}
+fetch('/cdn-cgi/trace').then(function(r){return r.text();}).then(function(t){var m=/loc=([A-Z]{2})/.exec(t);
+if(m&&!/^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH)$/.test(m[1]))load();else viaConsent();}).catch(viaConsent);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Temperature 0 Won't Make Your AI Accurate, Just Consistently Wrong", "description": "Temperature and top-p decide how an AI model picks each word. What they actually do, which other settings matter, and exactly when to change them.", "datePublished": "2026-12-30T07:00:02", "dateModified": "2026-12-30T07:00:02", "author": {"@type": "Person", "name": "Sanket Chaukiyal", "url": "https://smartchunks.com/about/"}, "publisher": {"@type": "Organization", "name": "Smart Chunks", "logo": {"@type": "ImageObject", "url": "https://smartchunks.com/favicon.svg"}}, "image": ["https://smartchunks.com/posters/1798632002.jpg"], "mainEntityOfPage": "https://smartchunks.com/temperature-top-p-settings-explained/"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://smartchunks.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://smartchunks.com/guides/"}, {"@type": "ListItem", "position": 3, "name": "Temperature 0 Won't Make Your AI Accurate, Just Consistently Wrong", "item": "https://smartchunks.com/temperature-top-p-settings-explained/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast__row">
+    <a class="logo" href="/" aria-label="Smart Chunks home"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+    <nav class="nav" aria-label="Sections"><a href="/ai-news/">AI News</a><a href="/analysis/">Analysis</a><a href="/guides/" aria-current=page>Guides</a><a href="/about/">About</a></nav>
+    <div class="mast__tools">
+      <span class="date-line">Wednesday, December 30</span>
+      <button class="icon-btn" data-search aria-label="Search (press /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <a class="btn" href="/#newsletter">Subscribe</a>
+      <button class="icon-btn menu-btn" data-menu aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    </div>
+  </div>
+  <div class="band"></div>
+</header>
+<div class="ticker" aria-label="Latest headlines"><span class="ticker__tag">Latest</span><div class="ticker__track"><div class="ticker__run"><a href="/anthropic-pulls-claude-desktop-umber-finch-device-check/"><time>Dec 29</time>Anthropic Pulls Claude Desktop Device Check After &#x27;Umber Finch&#x27; Backlash</a><a href="/google-deepmind-gemini-safeguards-encryption-breaking/"><time>Dec 28</time>Google DeepMind Adds Gemini Safeguards to Block Encryption Breaking</a><a href="/openai-claims-ai-proved-stronger-birch-swinnerton-dyer-conjecture/"><time>Dec 27</time>OpenAI Claims AI Solved Stronger Birch and Swinnerton-Dyer Conjecture</a><a href="/inclusionai-ling-3-3-flash-560b-multimodal-moe/"><time>Dec 26</time>inclusionAI Releases Ling-3.3-flash, a 560B Open Multimodal Model That Activates Only 25B</a><a href="/new-models-rewrite-ai-text-to-evade-detectors/"><time>Dec 25</time>Three New Models Rewrite AI Text to Slip Past Detectors</a><a href="/metr-audit-anthropic-no-subversion-monitoring-harder/"><time>Dec 24</time>METR Audit of Anthropic Finds No AI Subversion, but Watching Gets Harder</a><a href="/anthropic-claude-opus-5-6-sonnet-5-6-launch/"><time>Dec 23</time>Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Flat Prices</a><a href="/openai-voyager-program-gpt-ada-partner-access/"><time>Dec 22</time>OpenAI&#x27;s Voyager Program Gives Partners Early Access to Unreleased GPT-Ada</a><a href="/anthropic-pulls-claude-desktop-umber-finch-device-check/"><time>Dec 29</time>Anthropic Pulls Claude Desktop Device Check After &#x27;Umber Finch&#x27; Backlash</a><a href="/google-deepmind-gemini-safeguards-encryption-breaking/"><time>Dec 28</time>Google DeepMind Adds Gemini Safeguards to Block Encryption Breaking</a><a href="/openai-claims-ai-proved-stronger-birch-swinnerton-dyer-conjecture/"><time>Dec 27</time>OpenAI Claims AI Solved Stronger Birch and Swinnerton-Dyer Conjecture</a><a href="/inclusionai-ling-3-3-flash-560b-multimodal-moe/"><time>Dec 26</time>inclusionAI Releases Ling-3.3-flash, a 560B Open Multimodal Model That Activates Only 25B</a><a href="/new-models-rewrite-ai-text-to-evade-detectors/"><time>Dec 25</time>Three New Models Rewrite AI Text to Slip Past Detectors</a><a href="/metr-audit-anthropic-no-subversion-monitoring-harder/"><time>Dec 24</time>METR Audit of Anthropic Finds No AI Subversion, but Watching Gets Harder</a><a href="/anthropic-claude-opus-5-6-sonnet-5-6-launch/"><time>Dec 23</time>Anthropic Launches Claude Opus 5.6 and Sonnet 5.6 at Flat Prices</a><a href="/openai-voyager-program-gpt-ada-partner-access/"><time>Dec 22</time>OpenAI&#x27;s Voyager Program Gives Partners Early Access to Unreleased GPT-Ada</a></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-label="Menu">
+  <div class="mast__row"><a class="logo" href="/"><span class="logo__a">SMART</span><span class="logo__b">CHUNKS</span></a>
+  <div class="mast__tools"><button class="icon-btn" data-menu aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div></div>
+  <nav aria-label="Menu"><a href="/ai-news/">AI News<span>What shipped, what changed and what the numbers actually say. Daily.</span></a><a href="/analysis/">Analysis<span>Longer reads on how AI systems behave in the real world, and why.</span></a><a href="/guides/">Guides<span>Worked examples you can follow, with every number shown.</span></a><a href="/about/">About<span>Who writes Smart Chunks and how stories are checked.</span></a><a href="/contact/">Contact<span>Tips, corrections and questions.</span></a></nav>
+</div>
+<div class="search" id="search" role="dialog" aria-label="Search">
+  <button class="icon-btn search__close" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+  <div class="search__box"><label class="sr" for="q">Search Smart Chunks</label>
+  <input id="q" type="search" placeholder="Search stories" autocomplete="off"><ul id="results"></ul></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<main id="main">
+  <article>
+    <header class="wrap art-head">
+      <a class="kicker" href="/guides/">Guides</a>
+      <h1 class="art-title">Temperature 0 Won&#x27;t Make Your AI Accurate, Just Consistently Wrong</h1>
+      <p class="art-dek">Temperature and top-p don&#x27;t make a model smarter or more creative. They change how it rolls the dice on each word. Here&#x27;s what each setting does, and the short list of cases where changing it pays off.</p>
+      <div class="art-meta">
+        <div class="author"><span class="avatar" aria-hidden="true">SC</span><div><b>Sanket Chaukiyal</b><span>Editor, Smart Chunks</span></div></div>
+        <div class="art-meta__facts"><time datetime="2026-12-30T07:00:02">Dec 30, 2026</time><span>9 min read</span></div>
+        <div class="share">
+          <button class="icon-btn" data-copy aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <a class="icon-btn" href="https://x.com/intent/post?url=https%3A%2F%2Fsmartchunks.com%2Ftemperature-top-p-settings-explained%2F&amp;text=Temperature%200%20Won%27t%20Make%20Your%20AI%20Accurate%2C%20Just%20Consistently%20Wrong" target="_blank" rel="noopener" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+          <a class="icon-btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsmartchunks.com%2Ftemperature-top-p-settings-explained%2F" target="_blank" rel="noopener" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4M3 9h3v12H3zm6 0h2.9v1.7c.4-.8 1.4-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4V21h-3v-6c0-1.4 0-3.2-2-3.2s-2.4 1.5-2.4 3.1V21H9z"/></svg></a>
+        </div>
+      </div>
+    </header>
+    <figure class="wrap art-figure"><img src="/posters/1798632002.webp" width="1376" height="768" alt="" fetchpriority="high"></figure>
+    <div class="wrap art-body">
+      <nav class="toc" aria-label="On this page"><details open><summary>On this page</summary><h2>On this page</h2><ol><li><a href="#the-model-doesn-t-pick-words-it-rolls-weighted-dice">The model doesn&#x27;t pick words. It rolls weighted dice.</a></li><li><a href="#what-temperature-actually-does-to-the-odds">What temperature actually does to the odds</a></li><li><a href="#top-p-cutting-off-the-weird-tail">Top-p: cutting off the weird tail</a></li><li><a href="#why-you-shouldn-t-turn-both-dials-at-once">Why you shouldn&#x27;t turn both dials at once</a></li><li><a href="#the-other-settings-on-the-panel">The other settings on the panel</a></li><li><a href="#when-to-touch-temperature-and-top-p">When to touch temperature and top-p</a></li><li><a href="#temperature-0-is-not-an-accuracy-switch">Temperature 0 is not an accuracy switch</a></li><li><a href="#the-order-of-operations">The order of operations</a></li></ol></details></nav>
+      <div data-view="full">
+        
+        <div class="prose"><p>Picture a support bot telling one customer, confidently and politely, that they qualify for a refund. It tells the next customer, with the same question and the same policy document, that they don't. Nobody changed the prompt. Somebody changed the temperature, because "higher feels more human."</p>
+
+<p>That is the most common way temperature and top-p get misused. Neither setting makes a model smarter, more accurate or more creative in any deep sense. They control one thing: how the model chooses the next word from a list of candidates it has already ranked. Once you see that mechanism, the rule for when to touch them becomes obvious, and for most work the answer is "rarely."</p>
+
+<h2 id="the-model-doesn-t-pick-words-it-rolls-weighted-dice">The model doesn&#x27;t pick words. It rolls weighted dice.</h2>
+
+<p>A language model writes one token at a time. A token is a word or a chunk of one. At every step, the model produces a score for every token in its vocabulary, and those scores get converted into probabilities that add up to 100%.</p>
+
+<p>Take a hypothetical product description that has reached the words "Our new coffee blend tastes". The model's ranked list for the next token might look like this:</p>
+
+<ul>
+<li><strong>rich</strong>: 45%</li>
+<li><strong>smooth</strong>: 25%</li>
+<li><strong>bold</strong>: 15%</li>
+<li><strong>like</strong>: 10%</li>
+<li><strong>purple</strong>: 5%</li>
+</ul>
+
+<p>Real lists have tens of thousands of entries with a long tail of near-zero options, but five is enough to see the mechanics. The model then samples from this list. "Rich" wins most of the time, "smooth" wins about a quarter of the time, and once in twenty draws you get purple coffee.</p>
+
+<p>Every sampling setting you see in an API or a playground reshapes or trims that list before the dice roll. That's the whole job. The ranking itself, which reflects what the model actually knows, stays the same.</p>
+
+<h2 id="what-temperature-actually-does-to-the-odds">What temperature actually does to the odds</h2>
+
+<p>Temperature stretches or flattens the probability list. Low temperature makes the favorite more dominant. High temperature spreads the odds toward the underdogs.</p>
+
+<p>Mathematically, the model's raw scores are divided by the temperature before they become probabilities. You don't need the formula. You need the effect, so here is the same illustrative coffee example at three settings:</p>
+
+<div class="table"><table>
+<thead>
+<tr>
+<th>Next token</th>
+<th>Temperature 0.5</th>
+<th>Temperature 1.0</th>
+<th>Temperature 2.0</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>rich</td><td>67.5%</td><td>45%</td><td>32%</td></tr>
+<tr><td>smooth</td><td>20.8%</td><td>25%</td><td>24%</td></tr>
+<tr><td>bold</td><td>7.5%</td><td>15%</td><td>18%</td></tr>
+<tr><td>like</td><td>3.3%</td><td>10%</td><td>15%</td></tr>
+<tr><td>purple</td><td>0.8%</td><td>5%</td><td>11%</td></tr>
+</tbody>
+</table></div>
+
+<p>At 0.5, "rich" goes from likely to near-certain. At 2.0, purple coffee more than doubles its chances. Now picture that happening at every single token across a 600-word answer. A few odd picks early on change the context for every word that follows, which is why very high temperatures don't produce "slightly more adventurous" text. They produce text that drifts, then derails.</p>
+
+<p>At temperature 0, the model simply takes the top token every time. This is called greedy decoding. It's the closest thing to a "same input, same output" mode, though hosted APIs can still return slightly different results at 0 because of how requests get batched and computed on shared hardware.</p>
+
+<p>Ranges differ by provider. OpenAI's API accepts temperature from 0 to 2, while Anthropic's has accepted 0 to 1, and both default to 1. That means "temperature 0.8" is not the same instruction across vendors, so don't copy settings between them blindly. As of December 2026 there's a bigger catch on Anthropic's side: its newest models return an error for non-default sampling values, and on API version 2026-10-21 temperature and top-p are rejected on every Claude model.</p>
+
+<h2 id="top-p-cutting-off-the-weird-tail">Top-p: cutting off the weird tail</h2>
+
+<p>Top-p, also called nucleus sampling, doesn't reshape the odds. It deletes the unlikely options, then rolls the dice among what's left.</p>
+
+<p>You set a threshold, say 0.9. The model walks down its ranked list, adding up probabilities, and stops as soon as the running total reaches 90%. Everything below that line is discarded for this token.</p>
+
+<p>Run it on the coffee example at the default temperature:</p>
+
+<ul>
+<li>rich: running total 45%</li>
+<li>smooth: running total 70%</li>
+<li>bold: running total 85%</li>
+<li>like: running total 95%, threshold passed, stop here</li>
+</ul>
+
+<p>Purple is gone. The remaining four get their odds rescaled to fill 100%. Drop top-p to 0.5 and only "rich" and "smooth" survive.</p>
+
+<p>The clever part is that top-p adapts to how sure the model is. When the model is confident (the next token after "The capital of France is" will be "Paris" with overwhelming probability), the surviving set might be a single token. When it's genuinely uncertain, as with an adjective for coffee, more candidates make the cut. A fixed temperature can't do that. It applies the same stretch whether the model is sure or guessing.</p>
+
+<h3>Top-k: the blunt cousin</h3>
+
+<p>Top-k keeps a fixed number of candidates, regardless of their probabilities. With top-k set to 3, the coffee example keeps rich, smooth and bold, every time, even on tokens where the fourth option was a perfectly good word or the second option was already junk.</p>
+
+<p>That rigidity is why top-p mostly replaced it in practice. Some APIs still expose top-k. Anthropic's has long done so, though as of December 2026 it is removing sampling controls from its newest models and latest API version. OpenAI's Chat Completions and Responses APIs do not offer it. Local runtimes almost always do.</p>
+
+<h2 id="why-you-shouldn-t-turn-both-dials-at-once">Why you shouldn&#x27;t turn both dials at once</h2>
+
+<p>Temperature and top-p interact. Raise temperature and the tail gets fatter, so a fixed top-p threshold suddenly lets more strange tokens through. Lower top-p while raising temperature and you're stretching the odds and trimming them at the same time, which makes the outcome hard to reason about.</p>
+
+<p>Provider documentation generally recommends adjusting one or the other, not both. Anthropic goes further: since Claude Opus 4.1, its API rejects requests that set both. Pick temperature as your main control. It's more intuitive, and most guidance is written around it. Leave top-p at its default unless you have a specific tail-pruning problem.</p>
+
+<p>There's a newer wrinkle too. Many reasoning models fix their sampling settings and reject custom temperature and top-p values entirely. OpenAI's o3 and GPT-5-era reasoning models return an error for a non-default temperature, and Claude's extended thinking doesn't work with changes to temperature, top-p or top-k. If you're working with one of those, the dial isn't yours to turn, and that is a hint about how much the labs think it matters.</p>
+
+<h2 id="the-other-settings-on-the-panel">The other settings on the panel</h2>
+
+<p>Playgrounds and API docs list several more parameters. A few are worth knowing. Most are worth leaving alone.</p>
+
+<p><strong>Max tokens</strong> is a ceiling, not a target. It caps how long the response can be. Set it too low and the model gets cut off mid-sentence, sometimes mid-JSON, which breaks any code parsing the output. It doesn't make the model write more concisely. If you want shorter answers, say so in the prompt and keep max tokens as a safety net.</p>
+
+<p><strong>Stop sequences</strong> tell the model to halt when it produces a specific string, such as a closing tag or a line like "###". They're useful for structured output and for preventing the model from writing both sides of a conversation.</p>
+
+<p><strong>Frequency and presence penalties</strong> discourage repetition. Frequency penalty grows each time a token reappears; presence penalty applies once a token has appeared at all. OpenAI exposes both, on a range from -2 to 2 with a default of 0. Small positive values can help with long-form text that keeps reusing the same phrase. Large values cause odd synonym-hunting, because the model starts avoiding words it genuinely needs, like the product name.</p>
+
+<p><strong>Seed</strong> asks for repeatable sampling. Where it's offered, it's best-effort: same seed and same settings usually give the same output, but not guaranteed. Useful for debugging, not something to build a system on.</p>
+
+<p><strong>Min-p and repetition penalty</strong> show up mostly in local tools. Min-p keeps any token whose probability is at least some fraction of the top token's. Like top-p, it adapts to how confident the model is, and its authors report it holds up better at high temperatures. If you run open-weight models on your own machine, as covered in <a href="/open-source-vs-closed-source-ai-2026-gap-closed/">our breakdown of open-source versus closed-source AI</a>, you'll meet these in tools that serve GGUF files, like the setup described in <a href="/transformers-llama-cpp-gguf-quants-support/">Hugging Face Transformers' new llama.cpp GGUF support</a>. Local models are also where defaults vary most, so it pays to check what your runtime ships with.</p>
+
+<h2 id="when-to-touch-temperature-and-top-p">When to touch temperature and top-p</h2>
+
+<p>The decision is about one question: does this task have a right answer, or a range of good answers?</p>
+
+<p><strong>Tasks with one right answer: go low.</strong> Extracting fields from an invoice, classifying support tickets, converting a spreadsheet to JSON, writing code that has to compile, answering from a fixed policy document. Temperature between 0 and 0.3 makes the model stick to its best guess every time. That refund bot from the opening belongs here. Consistency is the feature.</p>
+
+<p><strong>Tasks with many good answers: leave the default.</strong> General chat, drafting emails, summarizing, explaining a concept. Models are trained and tuned with their default settings in mind, so the default is usually the setting their output quality was judged at. Moving away from it is an experiment, not an upgrade.</p>
+
+<p><strong>Tasks where you want variety: raise it a little, or don't raise it at all.</strong> Brainstorming names, generating ad variations, writing ten different hooks. A modest bump can help. But there's a better lever: ask for twenty options in one response. The model will spread them out deliberately, and each option still comes from a sensible part of the probability list. Cranking temperature for variety mostly buys you more purple coffee.</p>
+
+<p><strong>Comparing models: fix the settings.</strong> If you're testing two models against each other, use the same temperature for both and run each prompt several times. A single run at temperature 1 tells you about one dice roll, not about the model. The same discipline applies to reading public scores, which is why <a href="/how-to-read-ai-benchmark-without-being-fooled/">reading an AI benchmark without being fooled</a> starts with asking how the test was run.</p>
+
+<p>And if output quality is genuinely the problem, sampling is usually the wrong place to look. The fix is the prompt, the context you provide, or the model itself. <a href="/ai-model-selection-framework-which-frontier-for-which-job/">Our framework for matching frontier models to jobs</a> will move quality far more than any decimal on a slider.</p>
+
+<h2 id="temperature-0-is-not-an-accuracy-switch">Temperature 0 is not an accuracy switch</h2>
+
+<p>This misconception does real damage, so it gets its own section. Setting temperature to 0 makes a model pick its highest-ranked token. If the model's highest-ranked answer is wrong, you now get the wrong answer every single time, delivered with perfect consistency.</p>
+
+<p>Low temperature reduces random drift. It does nothing for a model that doesn't know the fact, misreads the document or invents a citation. Run this test on any setup you care about: ask a question just outside the model's knowledge at temperature 0, five times. You'll likely get the same confident fabrication five times. Consistency can make errors look more trustworthy, not less.</p>
+
+<p>For accuracy, give the model the source material, ask it to quote what it relies on, and verify the outputs that matter. Then set temperature low so that once it's right, it stays right.</p>
+
+<h2 id="the-order-of-operations">The order of operations</h2>
+
+<p>When output isn't what you want, work down this list and stop as soon as the problem is fixed: rewrite the prompt, add better context, try a different model, and only then adjust temperature, in small steps, one dial at a time. Judge every change on at least ten runs of the same input, because a setting that controls randomness can only be evaluated by looking at many samples. If you can't see a difference across ten runs, put the dial back where it was.</p></div>
+        <div class="art-end">
+          <div class="tags"></div>
+          <button class="btn" data-copy>Copy link</button>
+        </div>
+      </div>
+      <div class="art-aside"></div>
+    </div>
+  </article>
+  <section class="wrap sec"><div class="sec__head"><h2 class="sec__title">More in Guides</h2></div><div class="posters"><a class="poster" href="/structured-outputs-json-mode-mistakes/"><div class="poster__img"><img src="/posters/1798200002.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Dec 25, 2026</span><span>11 min read</span></div><h3 class="poster__title">Every Response Passed the Schema. The Data Was Still Wrong.</h3></a><a class="poster" href="/rag-explained-ai-answers-your-documents/"><div class="poster__img"><img src="/wp-content/uploads/2026/10/rag-explained-ai-answers-your-documents.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Oct 23, 2026</span><span>12 min read</span></div><h3 class="poster__title">Your Docs Chatbot Cited the Handbook and Still Got It Wrong</h3></a><a class="poster" href="/estimate-ai-api-costs-worked-example/"><div class="poster__img"><img src="/posters/1798459203.webp" width="1376" height="768" alt="" loading="lazy" decoding="async"></div><div class="row__meta" style="margin-top:16px"><span class="row__cat">Guides</span><span>Dec 28, 2026</span><span>12 min read</span></div><h3 class="poster__title">Your $24 Chatbot Really Costs $136. Here&#x27;s Where the Money Goes</h3></a></div></section>
+</main>
+<footer class="foot" id="about">
+  <div class="wrap">
+    <div class="foot__mark" aria-hidden="true"><span>SMART</span><span>CHUNKS</span></div>
+    <div class="foot__grid">
+      <div><h4>About</h4><p>Smart Chunks explains artificial intelligence in pieces you can use: the news, what it means, and how to put it to work. Written and edited by Sanket Chaukiyal.</p></div>
+      <div><h4>Read</h4><ul><li><a href="/ai-news/">AI News</a></li><li><a href="/analysis/">Analysis</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+      <div><h4>Follow</h4><ul><li><a href="/feed/">RSS feed</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms-of-service/">Terms</a></li><li><a href="/disclaimer/">Disclaimer</a></li></ul></div>
+    </div>
+    <div class="foot__base"><span>&copy; 2026 Smart Chunks</span><span>Independent AI coverage.</span></div>
+  </div>
+</footer>
+<div class="toast" role="status">Link copied</div>
+<script src="/assets/site.js?v=c2793f5037b2" defer></script>
+</body>
+</html>
